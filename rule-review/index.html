@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASME 2027 規則矛盾與疑義整理</title><style>
+:root{--ink:#1a1a1a;--mut:#5b5b5b;--acc:#8a1c1c;--lnk:#1f4e8c;--bg:#fff;--soft:#f5f5f2;--line:#ddd}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Serif TC","Noto Serif CJK TC","PingFang TC","Microsoft JhengHei",serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+h1,h2,h3,nav,.loc,.ql,.qh,.chip,.btn,.toc,.sub,.kick{font-family:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:inherit}
+a.pl{color:var(--lnk);text-decoration:underline;text-underline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 80px}
+nav.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:820px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;font-size:14px;overflow-x:auto;white-space:nowrap}
+nav.top b{color:var(--acc)}
+nav.top a{text-decoration:none;color:var(--mut)}
+.kick{color:var(--mut);font-size:13px;margin-top:22px}
+h1{font-size:26px;line-height:1.3;margin:4px 0 6px}
+.sub{color:var(--mut);font-size:13.5px;margin-bottom:18px}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+.box h4{margin:0 0 6px;font-family:inherit;font-size:16px}
+.box p{margin:6px 0;font-size:15px}
+.box ol{padding-left:22px;margin:6px 0}
+.box li{margin:4px 0;font-size:15px}
+.toc a{text-decoration:none;display:block;padding:3px 0;font-size:14.5px}
+.toc .ts{font-weight:700;margin-top:10px;font-size:14.5px}
+.toc a .n{color:var(--acc);display:inline-block;width:2.3em}
+h2{font-size:20px;border-bottom:2px solid var(--ink);padding-bottom:4px;margin:34px 0 14px}
+.item{margin:0 0 30px;padding-top:4px}
+.item:target{animation:hl 2s ease-out}
+@keyframes hl{0%{background:#fff3c4}100%{background:transparent}}
+h3{font-size:18px;margin:0 0 4px;line-height:1.4}
+h3 .no{color:var(--acc);margin-right:8px}
+.loc{font-size:13.5px;color:var(--mut);margin-bottom:6px}
+.qs{border-left:3px solid #999;background:#fafaf8;padding:6px 12px;margin:8px 0 10px;border-radius:0 6px 6px 0}
+.qh{font-size:11.5px;color:#888;letter-spacing:.15em}
+.q{margin:6px 0 10px}
+.ql{font-size:13.5px;font-weight:700;color:#333}
+.qt{font-size:15px;color:#333}
+.item>p{margin:6px 0}
+ul.edits li{margin-bottom:8px}
+.small{font-size:14px;color:#333}
+/* rules / drawings pages */
+.pg{margin:18px 0 34px;padding-top:6px}
+.pg h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px}
+.pg h2 small{font-size:13px;color:var(--mut);font-weight:400}
+.pg img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block;background:#fff}
+.refs{font-size:13.5px;margin:8px 0 6px;color:var(--mut)}
+.chip{display:inline-block;max-width:100%;font-size:13.5px;text-decoration:none;border:1px solid #9fb3d1;background:#f3f6fb;border-radius:14px;padding:3px 10px;margin:3px 4px 3px 0;color:var(--ink)}
+.chip b{color:var(--acc)}
+.pnav{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}
+.pnav a{color:var(--lnk);text-decoration:none}
+#back{position:fixed;right:14px;bottom:16px;z-index:20;display:none;font-size:15px;text-decoration:none;color:#fff;background:var(--lnk);border-radius:24px;padding:10px 16px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.jump a{font-family:sans-serif;font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--lnk)}
+footer{color:var(--mut);font-size:13px;margin-top:40px}
+</style></head><body>
+<nav class="top"><div class="in"><b>ASME 2027 規則疑義</b><a href="index.html#toc">報告目錄</a><a href="rules.html">規則原文</a><a href="drawings.html">工程圖</a><a href="files/report_with_rules.pdf">PDF</a></div></nav>
+<div class="wrap"><div class="kick">ASME 2027 台灣國內賽</div>
+<h1>規則矛盾與疑義整理</h1>
+<div class="sub">供隊伍設計決策與官方 Q&amp;A 使用｜整理日期：2026 年 12 月 2 日｜共 61 條，另附編輯問題 16 處</div>
+<div class="box"><h4>閱讀說明</h4>
+<p>本報告彙整已發現的規則衝突、圖文差異與判定疑義。依使用者指定，場地幾何與配置以提供的 SLDPRT CAD 模型為準；工程圖作為模型的標註參考，規則示意圖與文字若不同則列為差異。計分、資格與操作判定仍須向官方確認。</p>
+<p>點藍色頁碼可看規則原文那一頁；看完按手機的「返回」，或點右下角的「↩ 回到 #」按鈕，就會回到原本的條目。標示「估量」的尺寸是從工程圖等比例量得，誤差約 ±10 mm。</p></div>
+<div class="box"><h4>優先提問</h4><ol><li><a class="pl" href="#i23"><b>#23 一台機器人、模組化與重大修改</b></a>：項目間能否更換模組，決定整台車的架構。</li><li><a class="pl" href="#i21"><b>#21 Ascent 沒有工程圖與握點配置</b></a>：沒有握點資料就無法設計攀爬機構。</li><li><a class="pl" href="#i43"><b>#43 攀登牆可用結構與緩衝墊</b></a>：平台、支架、牆頂可否使用。</li><li><a class="pl" href="#i44"><b>#44 吸附式爬牆是否違反禁止推力</b></a>：決定能否採用負壓吸附。</li><li><a class="pl" href="#i09"><b>#09 文字、規則示意圖、工程圖與 CAD 衝突時以何為準</b></a>：其他圖文差異都取決於這一題。</li><li><a class="pl" href="#i41"><b>#41 罰則與上限的順序</b></a>：影響各項目的得分策略。</li><li><a class="pl" href="#i50"><b>#50 Marksman 壓線、重疊與計分時間</b></a>：現行判定幾乎無法得分。</li><li><a class="pl" href="#i04"><b>#04 儲能只需能恢復，或必須實際恢復</b></a>：影響彈簧與絞盤類機構。</li><li><a class="pl" href="#i22"><b>#22 半日賽程與第 2 天季後賽</b></a>：決定是否需要考慮配對與季後賽。</li></ol></div>
+<div class="box toc" id="toc"><h4>目錄</h4><div class="ts">一、直接衝突與明顯落差</div><a href="#i01"><span class="n">01</span>Sprint 跨欄是否橫跨賽道</a><a href="#i02"><span class="n">02</span>Cycle 起點是否位於裝載區</a><a href="#i03"><span class="n">03</span>高分門高度：門底還是圓心在 1.0 m</a><a href="#i04"><span class="n">04</span>儲能只需能恢復，或必須實際恢復</a><a href="#i05"><span class="n">05</span>識別標記：二選一或兩項都需</a><a href="#i06"><span class="n">06</span>動力：允許氣動與機械能，檢查表卻寫僅限電力</a><a href="#i07"><span class="n">07</span>評審只評報告，部分獎項卻需評估機器人與行為</a><a href="#i08"><span class="n">08</span>設計報告是「需」保留還是可選</a><div class="ts">二、規則與圖面、物件文件的差異</div><a href="#i09"><span class="n">09</span>文字、規則示意圖、工程圖與 CAD 衝突時以何為準</a><a href="#i10"><span class="n">10</span>沙包尺寸與形狀</a><a href="#i11"><span class="n">11</span>啞鈴規格不足以設計夾爪</a><a href="#i12"><span class="n">12</span>Sprint 總長與起終點距離</a><a href="#i13"><span class="n">13</span>閘門間距與閘門位置</a><a href="#i14"><span class="n">14</span>Marksman 起點與裝填區</a><a href="#i15"><span class="n">15</span>Marksman 得分環內徑未載於文字</a><a href="#i16"><span class="n">16</span>Marksman 靶距後牆過近</a><a href="#i17"><span class="n">17</span>Lift 置物台的形式與高度配置</a><a href="#i18"><span class="n">18</span>Lift 跨兩個置物台的判分</a><a href="#i19"><span class="n">19</span>Cycle 球門與後牆的關係</a><a href="#i20"><span class="n">20</span>Cycle 球數與球池規格未規定</a><a href="#i21"><span class="n">21</span>Ascent 沒有工程圖與握點配置</a><div class="ts">三、賽制、處罰與操作流程</div><a href="#i22"><span class="n">22</span>半日賽程與第 2 天季後賽</a><a href="#i23"><span class="n">23</span>一台機器人、模組化與重大修改</a><a href="#i24"><span class="n">24</span>離開場地：停用或回合無效</a><a href="#i25"><span class="n">25</span>Sprint 重置與回合期間接觸</a><a href="#i26"><span class="n">26</span>Sprint 計時方式與精度</a><a href="#i27"><span class="n">27</span>Sprint「通過閘門」與撞倒障礙的判定</a><a href="#i28"><span class="n">28</span>設置逾時是否同時損失時間並受罰</a><a href="#i29"><span class="n">29</span>不得靠近場地與回合前放置機器人</a><a href="#i30"><span class="n">30</span>場地損壞或移位後的復原</a><a href="#i31"><span class="n">31</span>操作團隊站位未定義</a><a href="#i32"><span class="n">32</span>自主與人員操作階段交界的計分</a><a href="#i33"><span class="n">33</span>Sprint 自主完成後的回合狀態</a><a href="#i34"><span class="n">34</span>有線控制與繫繩連接</a><a href="#i35"><span class="n">35</span>繫繩可否供電；攀登時繫繩垂掛</a><a href="#i36"><span class="n">36</span>安全停止後的得分</a><a href="#i37"><span class="n">37</span>「比賽取消資格」的範圍</a><a href="#i38"><span class="n">38</span>沒有練習場地</a><a href="#i39"><span class="n">39</span>參賽資格與台灣學制的對應</a><a href="#i40"><span class="n">40</span>回合呼叫時「不在場且未準備好」</a><div class="ts">四、計分與機構設計的關鍵疑義</div><a href="#i41"><span class="n">41</span>罰則與上限的順序</a><a href="#i42"><span class="n">42</span>攀登自主加成與掉落重爬</a><a href="#i43"><span class="n">43</span>攀登牆可用結構與緩衝墊</a><a href="#i44"><span class="n">44</span>吸附式爬牆是否違反禁止推力</a><a href="#i45"><span class="n">45</span>攀登的「穩定維持」與安全繩受力</a><a href="#i46"><span class="n">46</span>Lift 自主 1.5 倍啞鈴被移動或疊上</a><a href="#i47"><span class="n">47</span>Lift「如果沒有機器人的存在」的判定方式</a><a href="#i48"><span class="n">48</span>Cycle 控制三球及重複穿門</a><a href="#i49"><span class="n">49</span>Cycle 用機構把球「送」過球門是否計分</a><a href="#i50"><span class="n">50</span>Marksman 壓線、重疊與計分時間</a><a href="#i51"><span class="n">51</span>Marksman 禁止跨越線的判定與罰則</a><a href="#i52"><span class="n">52</span>Marksman 裝填手的權限與「鼓勵駕駛移動」</a><a href="#i53"><span class="n">53</span>開賽預載遊戲物件</a><a href="#i54"><span class="n">54</span>沙包或球被打出場外</a><a href="#i55"><span class="n">55</span>尺寸、容器與電壓定義</a><a href="#i56"><span class="n">56</span>發射器初始能量與安全門檻</a><a href="#i57"><span class="n">57</span>氣動儲氣與液壓的安全要求</a><a href="#i58"><span class="n">58</span>攀登錨點強度沒有驗證標準</a><a href="#i59"><span class="n">59</span>「可能損壞場地」的範圍</a><a href="#i60"><span class="n">60</span>自主階段可否使用場外運算</a><a href="#i61"><span class="n">61</span>平手判定時雙方都未完成 Sprint</a><div class="ts"><a href="#edits">五、編輯與交叉引用問題</a></div><div class="ts">附錄</div><a href="rules.html?from=toc">規則原文（30 頁）</a><a href="drawings.html?from=toc">工程圖（Sprint、Lift、Cycle、Marksman）</a></div>
+<h2>一、直接衝突與明顯落差</h2><section class="item" id="i01">
+<h3><span class="no">01</span>Sprint 跨欄是否橫跨賽道</h3>
+<div class="loc">原文位置：3.3，<a class="pl" href="rules.html?from=01#p8">p.8</a>；12.1，<a class="pl" href="rules.html?from=01#p19">p.19</a>；ASME_12.1_Sprint.SLDPRT</div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">3.3 跨欄 (Hurdle)（<a class="pl" href="rules.html?from=01#p8">p.8</a>）</div><div class="qt">在「短跑」中，橫跨賽道的 5 公分高障礙物，機器人應駛過它。</div></div><div class="q"><div class="ql">12.1 場地與佈局（<a class="pl" href="rules.html?from=01#p19">p.19</a>）</div><div class="qt">一條 2.0 公尺寬、7.0 公尺長的賽道，起點線和終點線相距 7.0 公尺。四個閘門（各為 60 公分寬的開口）沿賽道每隔約 1.4 公尺交替設置在兩側，形成繞錐賽道。兩個跨欄（各 60 公分寬，5 公分高）交替放置在賽道兩側而非橫跨賽道，因此機器人可選擇駛過跨欄或從開放側繞過。起點區位於起點線。</div></div><div class="q"><div class="ql">12.1 競賽規則（<a class="pl" href="rules.html?from=01#p20">p.20</a>）</div><div class="qt">計時從啟動訊號開始，直到機器人完全越過終點線，最多到 2 分 30 秒的回合時間結束。必須依序在兩側交替通過四個閘門，且應藉由駛過的方式越過兩個跨欄。錯過閘門、繞過跨欄以及任何重置機器人至上一個通過的閘門皆會罰分，罰分規則如下表所示。若機器人在自主階段自行通過第一個閘門，該隊將獲得 10 分加分。未在回合時間內越過終點線的機器人，其此項目得分為 0 分。</div></div></div>
+<p><b>問題：</b>一處說橫跨，一處明說不橫跨；以 CAD 場地配置為準，模型中跨欄留有開放側，12.1 另規定繞過扣分。</p>
+<p><b>建議確認：</b>依 CAD 規劃路線；確認繞過或跨越的裁判判定及跨欄實際固定方式。</p></section><section class="item" id="i02">
+<h3><span class="no">02</span>Cycle 起點是否位於裝載區</h3>
+<div class="loc">原文位置：12.3，<a class="pl" href="rules.html?from=02#p23">p.23</a>；ASME_12.3_Cycle.SLDPRT 及<a class="pl" href="drawings.html?from=02#d3">工程圖</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.3 場地與佈局（<a class="pl" href="rules.html?from=02#p23">p.23</a>）</div><div class="qt">在 3.6 m x 3.6 m 的場地內，起始區域對面的場地底邊設有一個開口 40 公分寬放置於地面的正方形得分門，以及一個中心位於 1.0 公尺高、開口直徑 30 公分的圓形得分門。球供應區位於距離球門約 1.8 公尺處。起點區位於裝載區。兩個球門皆為穿透式：球完全穿過開口時即計分。</div></div></div>
+<p><b>問題：</b>按 CAD 所示配置，起點框與球供應區分開（工程圖標示相距約 690 mm）；規則文字與 CAD 不一致。此外 12.3 從未定義「裝載區」一詞。</p>
+<p><b>建議確認：</b>以 CAD 起點與球池配置規劃路徑；確認裁判是否依模型標示區域放置。</p></section><section class="item" id="i03">
+<h3><span class="no">03</span>高分門高度：門底還是圓心在 1.0 m</h3>
+<div class="loc">原文位置：3.3，<a class="pl" href="rules.html?from=03#p9">p.9</a>；12.3，<a class="pl" href="rules.html?from=03#p23">p.23</a>；<a class="pl" href="drawings.html?from=03#d3">12.3 Cycle 工程圖</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">3.3 高分門 (High Goal)（<a class="pl" href="rules.html?from=03#p9">p.9</a>）</div><div class="qt">在「循環」中，1.0 公尺高的穿透式球門，每球 5 分。</div></div><div class="q"><div class="ql">12.3 場地與佈局（<a class="pl" href="rules.html?from=03#p23">p.23</a>）</div><div class="qt">在 3.6 m x 3.6 m 的場地內，起始區域對面的場地底邊設有一個開口 40 公分寬放置於地面的正方形得分門，以及一個中心位於 1.0 公尺高、開口直徑 30 公分的圓形得分門。球供應區位於距離球門約 1.8 公尺處。起點區位於裝載區。兩個球門皆為穿透式：球完全穿過開口時即計分。</div></div></div>
+<p><b>問題：</b>定義未說明 1.0 m 量到哪裡；若指門底，圓心會高 15 cm。工程圖與 12.3 一致標示圓心 1000 mm。</p>
+<p><b>建議確認：</b>確認以圓心 1.0 m 為準，並提供圓環管徑與安裝公差。</p></section><section class="item" id="i04">
+<h3><span class="no">04</span>儲能只需能恢復，或必須實際恢復</h3>
+<div class="loc">原文位置：7.3-3，<a class="pl" href="rules.html?from=04#p12">p.12</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">7.3-3（<a class="pl" href="rules.html?from=04#p12">p.12</a>）</div><div class="qt">7.3-3 可使用儲存的機械能（彈簧、彈性體等）。儲能裝置可在回合前預先載入，條件是其勢能可在回合期間由機器人自行完全恢復（例如，藉由重新捲起絞盤或重新壓縮彈簧）回合開始前的總勢能必須在回合結束時全部回收到機器人上。裝置預先載入的能量不得超過機器人從其起始狀態所能再生的能量。</div></div><div class="q"><div class="ql">8.1 檢查表（<a class="pl" href="rules.html?from=04#p14">p.14</a>）</div><div class="qt">儲能預載能由機器人自行恢復｜規則 7.3-3</div></div></div>
+<p><b>問題：</b>前句似要求有恢復能力，後句似要求每次結束前實際恢復。</p>
+<p><b>建議確認：</b>如何認定恢復、何時計量？最後一刻動作而未完全復位是否違規？</p></section><section class="item" id="i05">
+<h3><span class="no">05</span>識別標記：二選一或兩項都需</h3>
+<div class="loc">原文位置：7.4-1，<a class="pl" href="rules.html?from=05#p13">p.13</a>；8.1 檢查表，<a class="pl" href="rules.html?from=05#p15">p.15</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">7.4-1（<a class="pl" href="rules.html?from=05#p13">p.13</a>）</div><div class="qt">7.4-1 機器人需清晰展示其隊伍識別，或提供至少 3 cm x 3 cm 的平坦區域，讓官方人員貼上彩色標記（膠帶）</div></div><div class="q"><div class="ql">8.1 檢查表（<a class="pl" href="rules.html?from=05#p15">p.15</a>）</div><div class="qt">展示隊伍識別；有平坦區域供貼配對標記｜規則 7.4-1</div></div></div>
+<p><b>問題：</b>正文用「或」，檢查表看起來兩者都要求。</p>
+<p><b>建議確認：</b>檢查時二選一還是兩者都需？設計上可先同時準備。</p></section><section class="item" id="i06">
+<h3><span class="no">06</span>動力：允許氣動與機械能，檢查表卻寫僅限電力</h3>
+<div class="loc">原文位置：7.3-1、7.3-6，<a class="pl" href="rules.html?from=06#p12">p.12-13</a>；8.1，<a class="pl" href="rules.html?from=06#p14">p.14</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">7.3-1（<a class="pl" href="rules.html?from=06#p12">p.12</a>）</div><div class="qt">7.3-1 機器人由機載電池的電力運行，加上允許的氣動和儲存的機械能。禁止使用任何內燃機、燃料或任何類型的燃燒。</div></div><div class="q"><div class="ql">7.3-6（<a class="pl" href="rules.html?from=06#p13">p.13</a>）</div><div class="qt">7.3-6 氣動系統可使用商業組件。機器人上任何位置的最大工作壓力為 60 psi，這低於常見氣動零件的額定值。機器人必須搭載可見的壓力計和洩壓閥。液壓系統（若使用）的運行壓力必須低於 100 psi，並使用不可燃、食品級的液壓油。</div></div><div class="q"><div class="ql">8.1 檢查表（<a class="pl" href="rules.html?from=06#p14">p.14</a>）</div><div class="qt">僅限電力；無燃燒｜規則 7.3-1</div></div></div>
+<p><b>問題：</b>檢查表可能被解讀為禁止正文允許的其他動力或儲能方式。液壓系統另有壓力及流體限制。</p>
+<p><b>建議確認：</b>請確認符合各別條件的氣動、液壓與儲存機械能是否可用。</p></section><section class="item" id="i07">
+<h3><span class="no">07</span>評審只評報告，部分獎項卻需評估機器人與行為</h3>
+<div class="loc">原文位置：3.2，<a class="pl" href="rules.html?from=07#p7">p.7</a>；14.3，<a class="pl" href="rules.html?from=07#p27">p.27-28</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">3.2 官方人員（<a class="pl" href="rules.html?from=07#p7">p.7</a>）</div><div class="qt">官方人員負責執行競賽中的所有規則，其中只有裁判長有權進行規則解釋及說明，評審僅負責評估工程設計報告</div></div><div class="q"><div class="ql">3.2 評審 (Judge)（<a class="pl" href="rules.html?from=07#p8">p.8</a>）</div><div class="qt">評估工程設計報告以頒發獎項的志工（第 15 和 16 節）。</div></div><div class="q"><div class="ql">14.3 評審表彰（<a class="pl" href="rules.html?from=07#p27">p.27</a>）</div><div class="qt">評審表彰基於工程設計報告及其評分標準（第 16 節）。桂冠獎：表現強勁、設計報告傑出且行為舉止堪稱典範的整體最佳隊伍。活動中最佳的完整計畫。獨創性獎：機器人上最原創或巧妙的工程解決方案。運動會精神獎：專業行為與情誼：努力競賽並幫助他人的隊伍。</div></div></div>
+<p><b>問題：</b>這三項需要觀察實機、現場行為或比賽成績，超出「只評報告」的範圍；未說明由誰、用什麼依據評定，未交報告的隊伍能否獲得運動會精神獎也不明。</p>
+<p><b>建議確認：</b>各評審獎項的評定者、依據與參加資格為何？是否有現場評審或訪談？</p></section><section class="item" id="i08">
+<h3><span class="no">08</span>設計報告是「需」保留還是可選</h3>
+<div class="loc">原文位置：15-1、15-2，<a class="pl" href="rules.html?from=08#p29">p.29</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">15-1（<a class="pl" href="rules.html?from=08#p29">p.29</a>）</div><div class="qt">15-1 每個團隊需在賽季期間保留一份工程設計報告，涵蓋問題分析、概念生成與選擇、設計決策與權衡、分析與計算、測試與迭代，以及團隊和專案管理。</div></div><div class="q"><div class="ql">15-2（<a class="pl" href="rules.html?from=08#p29">p.29</a>）</div><div class="qt">15-2 提交設計報告是可選的：未提交的隊伍仍可正常參賽，但無資格獲得第 15.3 節的評審表彰。欲參加的隊伍須在公佈的截止日期前（活動第一天前 30 天）透過官方線上表單提交設計報告；逾期不予受理。</div></div></div>
+<p><b>問題：</b>保留與提交可分開理解，但「需保留」是否會被檢查、未保留有無後果，並未說明。</p>
+<p><b>建議確認：</b>確認 15-1 是否僅為建議；不提交報告是否完全不影響參賽與表現獎項。</p></section><h2>二、規則與圖面、物件文件的差異</h2><section class="item" id="i09">
+<h3><span class="no">09</span>文字、規則示意圖、工程圖與 CAD 衝突時以何為準</h3>
+<div class="loc">原文位置：11.1，<a class="pl" href="rules.html?from=09#p17">p.17</a>；12.1-12.5 圖示；另附工程圖與 SLDPRT</div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">11.1 場地（<a class="pl" href="rules.html?from=09#p17">p.17</a>）</div><div class="qt">每個項目皆設置於專屬賽站，尺寸適合一般體育館或比賽大廳，並在每次活動中以相同方式搭建。「舉重」、「循環」、「射手」和「攀登」皆使用約 3.6 公尺 x 3.6 公尺的低矮圍牆場地。「短跑」使用自身賽道，2.0 公尺 x 7.0 公尺，可配置在其他場地旁邊。第 12 節中的各項目包含附有尺寸的圖解及其關鍵尺寸；這些圖解和尺寸是比賽的官方佈局。</div></div><div class="q"><div class="ql">4-1（<a class="pl" href="rules.html?from=09#p9">p.9</a>）</div><div class="qt">4-1 官方聯絡管道。 規則、場地圖、日程表和所有更新皆會發佈於 ASME SDC 台灣國內賽粉絲專頁上。各隊有責任定期查看。</div></div></div>
+<p><b>問題：</b>11.1 只指定規則書第 12 節的圖解為官方佈局，未提及另行提供的工程圖與 SLDPRT；本報告列出的多項圖文差異，都需要先知道優先順序才能判斷。本報告依使用者指定以 CAD 為準，但官方並未如此宣告。</p>
+<p><b>建議確認：</b>請公告優先順序（例如 CAD ＞ 工程圖 ＞ 規則圖解 ＞ 文字），以及現場搭建的容許公差。</p></section><section class="item" id="i10">
+<h3><span class="no">10</span>沙包尺寸與形狀</h3>
+<div class="loc">原文位置：3.3，<a class="pl" href="rules.html?from=10#p9">p.9</a>；11.2，<a class="pl" href="rules.html?from=10#p18">p.18</a>；比賽物件.docx</div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">3.3 沙包 (Bean Bag)（<a class="pl" href="rules.html?from=10#p9">p.9</a>）</div><div class="qt">在「射手」中，直徑約 13 公分的柔軟圓形沙包，落地後會停留在靜止處。</div></div><div class="q"><div class="ql">11.2 遊戲物件：沙包（<a class="pl" href="rules.html?from=10#p18">p.18</a>）</div><div class="qt">射手｜直徑約 13 公分的柔軟圓形沙包，重量約 150 至 200 克，落地後會停留在靜止處。（標準體育課用沙包。）</div></div><div class="q"><div class="ql">比賽物件.docx（附件）</div><div class="qt">沙包:10x10cm, 150g</div></div></div>
+<p><b>問題：</b>尺寸描述不同；物件文件未明寫形狀，不能只憑長寬斷定一定為方形。形狀直接影響夾持機構與第 [[Marksman 壓線、重疊與計分時間]] 條的計分判定。</p>
+<p><b>建議確認：</b>提供實物照片、外形、尺寸、厚度、質量容差和指定型號。</p></section><section class="item" id="i11">
+<h3><span class="no">11</span>啞鈴規格不足以設計夾爪</h3>
+<div class="loc">原文位置：3.3，<a class="pl" href="rules.html?from=11#p8">p.8</a>；11.2，<a class="pl" href="rules.html?from=11#p18">p.18</a>；比賽物件.docx</div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">3.3 啞鈴 (Dumbbell)（<a class="pl" href="rules.html?from=11#p8">p.8</a>）</div><div class="qt">在「舉重」中，具有中心握把的塗層重物：輕 (1 kg)、標準 (2 kg) 或 重 (4 kg)。</div></div><div class="q"><div class="ql">11.2 遊戲物件：啞鈴（<a class="pl" href="rules.html?from=11#p18">p.18</a>）</div><div class="qt">舉重｜具有中心握把的塗層重物，分為三種質量：輕 1 kg、標準 2 kg、重 4 kg，直徑約 15 至 20 公分，依質量標示顏色。（標準乙烯基或橡膠塗層健身舉重塊。）</div></div><div class="q"><div class="ql">11.2 遊戲物件（<a class="pl" href="rules.html?from=11#p17">p.17</a>）</div><div class="qt">遊戲物件為常見、廉價、全球可購得的物品，選用原則為安全易操作且可承受機器人撞擊。每個賽站皆提供共用供應品。</div></div></div>
+<p><b>問題：</b>「中心握把」配「直徑」的描述可能指啞鈴、槓片或壺鈴，三者夾持方式完全不同；未給握把直徑與長度、整體長度、顏色對應，物件文件也沒有附啞鈴的購買連結。</p>
+<p><b>建議確認：</b>請提供指定型號或購買連結、外形照片與握把尺寸，以及三種質量的顏色。</p></section><section class="item" id="i12">
+<h3><span class="no">12</span>Sprint 總長與起終點距離</h3>
+<div class="loc">原文位置：11.1，<a class="pl" href="rules.html?from=12#p17">p.17</a>；12.1，<a class="pl" href="rules.html?from=12#p19">p.19</a>；ASME_12.1_Sprint.SLDPRT 及<a class="pl" href="drawings.html?from=12#d1">工程圖</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.1 場地與佈局（<a class="pl" href="rules.html?from=12#p19">p.19</a>）</div><div class="qt">一條 2.0 公尺寬、7.0 公尺長的賽道，起點線和終點線相距 7.0 公尺。四個閘門（各為 60 公分寬的開口）沿賽道每隔約 1.4 公尺交替設置在兩側，形成繞錐賽道。兩個跨欄（各 60 公分寬，5 公分高）交替放置在賽道兩側而非橫跨賽道，因此機器人可選擇駛過跨欄或從開放側繞過。起點區位於起點線。</div></div><div class="q"><div class="ql">11.1 場地（<a class="pl" href="rules.html?from=12#p17">p.17</a>）</div><div class="qt">「短跑」使用自身賽道，2.0 公尺 x 7.0 公尺，可配置在其他場地旁邊。</div></div></div>
+<p><b>問題：</b>場地以 CAD 為準；先前 API 取得整體外接長度約 7920 mm，含模型邊緣。依工程圖等比例估量：起點框前緣到終點線約 6.96 m、底牆到終點線約 7.4 m，終點線後只剩約 0.5 m 終點區即撞牆，高速機器人必須在約 50 cm 內煞停。</p>
+<p><b>建議確認：</b>「起點線」是指起點框前緣還是賽道端牆？撞到終點區端牆是否視為損壞場地？</p></section><section class="item" id="i13">
+<h3><span class="no">13</span>閘門間距與閘門位置</h3>
+<div class="loc">原文位置：12.1，<a class="pl" href="rules.html?from=13#p19">p.19</a>；<a class="pl" href="drawings.html?from=13#d1">12.1 Sprint 工程圖</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.1 場地與佈局（<a class="pl" href="rules.html?from=13#p19">p.19</a>）</div><div class="qt">一條 2.0 公尺寬、7.0 公尺長的賽道，起點線和終點線相距 7.0 公尺。四個閘門（各為 60 公分寬的開口）沿賽道每隔約 1.4 公尺交替設置在兩側，形成繞錐賽道。兩個跨欄（各 60 公分寬，5 公分高）交替放置在賽道兩側而非橫跨賽道，因此機器人可選擇駛過跨欄或從開放側繞過。起點區位於起點線。</div></div><div class="q"><div class="ql">3.3 閘門 (Gate)（<a class="pl" href="rules.html?from=13#p8">p.8</a>）</div><div class="qt">在「短跑」中，機器人必須按順序在兩側交替通過的 60 公分寬開口。</div></div><div class="q"><div class="ql">12.1 計分（<a class="pl" href="rules.html?from=13#p20">p.20</a>）</div><div class="qt">從 100 分開始。每花費 1 秒完成時間扣除 1 分，並扣除下列罰則。若獲得自主階段加分則加上去。分數絕不低於 0 分，也絕不超過 100 分。</div></div></div>
+<p><b>問題：</b>工程圖的 1400 為相鄰閘門之間的淨距；依圖面估量，閘門中心距約 1.64 m。閘門柱與兩側牆之間各約 30 cm 空隙，窄車可從閘門外側通過。</p>
+<p><b>建議確認：</b>以圖面座標為準；從閘門外側通過是否只算「錯過閘門」扣 15 分，或另有處罰？</p></section><section class="item" id="i14">
+<h3><span class="no">14</span>Marksman 起點與裝填區</h3>
+<div class="loc">原文位置：12.4，<a class="pl" href="rules.html?from=14#p24">p.24</a>；ASME_12.4_Marksman.SLDPRT 及<a class="pl" href="drawings.html?from=14#d4">工程圖</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.4 場地與佈局（<a class="pl" href="rules.html?from=14#p24">p.24</a>）</div><div class="qt">在 3.6 m x 3.6 m 的場地內，地板上放置一個直徑 60 公分、具有五個同心圓的扁平環形靶，其圓心距離禁止跨越區 (No-Cross Zone) 界線 2.5 公尺。此距離過遠，無法透過放置沙包得分，因此必須發射、投擲或滑動沙包。環的分數從靶心向外分別為 20、16、12、8 和 4 分。放有 8 個沙包的裝填區位於禁止跨越區後方，也就是起點區所在位置。</div></div><div class="q"><div class="ql">12.4 競賽規則（<a class="pl" href="rules.html?from=14#p24">p.24</a>）</div><div class="qt">機器人從禁止跨越區後方將沙包投遞到靶上。接觸地板的機器人零件必須留在界線後方；機器人的手臂或發射器可以在空中伸過界線。為了鼓勵駕駛移動，機器人開始回合時最多可持有一個沙包，在人員操作階段，裝填手一次將一個沙包遞給機器人。在自主階段，任何人都不得觸碰機器人或沙包；機器人可自行發射一開始持有的沙包，並從裝填站收集額外的沙包進行發射，全程不得有人力協助。謹慎起見，此項目為規則 7.3-3 的例外，任何發射機構在每次回合開始時必須處於未搭載任何形式能量的狀態；此項目不允許預先拉緊的發射器。在自主階段得分的沙包計算為兩倍。</div></div></div>
+<p><b>問題：</b>依 CAD 與工程圖，起點區（2700 x 700 mm）、裝填區（900 x 700 mm）為相鄰區塊；文字亦可能只想表達均在界線後方。</p>
+<p><b>建議確認：</b>依 CAD 分區配置；確認機器人的允許放置範圍，以及裝填手位置和合法動作。</p></section><section class="item" id="i15">
+<h3><span class="no">15</span>Marksman 得分環內徑未載於文字</h3>
+<div class="loc">原文位置：12.4，<a class="pl" href="rules.html?from=15#p24">p.24</a>；ASME_12.4_Marksman.SLDPRT 及<a class="pl" href="drawings.html?from=15#d4">工程圖</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.4 場地與佈局（<a class="pl" href="rules.html?from=15#p24">p.24</a>）</div><div class="qt">在 3.6 m x 3.6 m 的場地內，地板上放置一個直徑 60 公分、具有五個同心圓的扁平環形靶，其圓心距離禁止跨越區 (No-Cross Zone) 界線 2.5 公尺。此距離過遠，無法透過放置沙包得分，因此必須發射、投擲或滑動沙包。環的分數從靶心向外分別為 20、16、12、8 和 4 分。放有 8 個沙包的裝填區位於禁止跨越區後方，也就是起點區所在位置。</div></div><div class="q"><div class="ql">3.3 靶 (Target)（<a class="pl" href="rules.html?from=15#p9">p.9</a>）</div><div class="qt">在「射手」中，地板上的扁平環形靶。沙包根據其靜止所在的環（超過一半在內）計分。</div></div></div>
+<p><b>問題：</b>場地幾何以 CAD 為準；工程圖為已提供的尺寸標註。圖面提供文字未列出的尺寸，並非直接矛盾。各環寬度並不相等（半徑差 50、60、70、60、60 mm）。</p>
+<p><b>建議確認：</b>依 CAD 設計；確認標線寬度及沙包跨線的計分方式（見第 [[Marksman 壓線、重疊與計分時間]] 條）。</p></section><section class="item" id="i16">
+<h3><span class="no">16</span>Marksman 靶距後牆過近</h3>
+<div class="loc">原文位置：12.4，<a class="pl" href="rules.html?from=16#p24">p.24</a>；<a class="pl" href="drawings.html?from=16#d4">12.4 Marksman 工程圖</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.4 場地與佈局（<a class="pl" href="rules.html?from=16#p24">p.24</a>）</div><div class="qt">在 3.6 m x 3.6 m 的場地內，地板上放置一個直徑 60 公分、具有五個同心圓的扁平環形靶，其圓心距離禁止跨越區 (No-Cross Zone) 界線 2.5 公尺。此距離過遠，無法透過放置沙包得分，因此必須發射、投擲或滑動沙包。環的分數從靶心向外分別為 20、16、12、8 和 4 分。放有 8 個沙包的裝填區位於禁止跨越區後方，也就是起點區所在位置。</div></div><div class="q"><div class="ql">3.3 靶 (Target)（<a class="pl" href="rules.html?from=16#p9">p.9</a>）</div><div class="qt">在「射手」中，地板上的扁平環形靶。沙包根據其靜止所在的環（超過一半在內）計分。</div></div></div>
+<p><b>問題：</b>依工程圖，界線距底牆 700 mm，圓心距遠端牆約 0.4 m，靶外緣距牆僅約 10 cm。打得稍遠的沙包會撞牆彈回靶上，規則未說明是否計分。</p>
+<p><b>建議確認：</b>撞牆或撞其他物件後停在靶上的沙包是否計分？</p></section><section class="item" id="i17">
+<h3><span class="no">17</span>Lift 置物台的形式與高度配置</h3>
+<div class="loc">原文位置：12.2，<a class="pl" href="rules.html?from=17#p21">p.21</a>；ASME_12.2_Lift.SLDPRT 及<a class="pl" href="drawings.html?from=17#d2">工程圖</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.2 場地與佈局（<a class="pl" href="rules.html?from=17#p21">p.21</a>）</div><div class="qt">在 3.6 m x 3.6 m 的場地內，一個具有 20 公分、40 公分和 60 公分三個平坦層的置物台靠遠端邊緣站立。每層頂部表面約 40 cm x 40 cm。一個容納啞鈴供應（每種質量至少 6 個）的裝載區位於頒獎台前方 1.0 公尺處。起點區在裝載區後方。</div></div><div class="q"><div class="ql">12.2 目標（<a class="pl" href="rules.html?from=17#p21">p.21</a>）</div><div class="qt">目標： 將校準過的啞鈴放置在三個不同高度的置物台上。越重的啞鈴放得越高，得分越多。最高可得 120 分。</div></div><div class="q"><div class="ql">3.3 層 (Tier)（<a class="pl" href="rules.html?from=17#p8">p.8</a>）</div><div class="qt">在「舉重」中，載物台共有三個高度（20、40、60 公分），從低到高分別有 1、2 、3 倍的獎勵分數乘區。</div></div></div>
+<p><b>問題：</b>CAD 為三個分開的 400 x 400 mm 台座，間距約 19 cm，距後牆約 10 cm；平面圖未標示哪一座是 20/40/60 cm。文字另混用「置物台」與「頒獎台」。</p>
+<p><b>建議確認：</b>請確認三座台的左右順序、是否分開放置，以及台座是否固定。</p></section><section class="item" id="i18">
+<h3><span class="no">18</span>Lift 跨兩個置物台的判分</h3>
+<div class="loc">原文位置：12.2，<a class="pl" href="rules.html?from=18#p21">p.21</a>；<a class="pl" href="drawings.html?from=18#d2">12.2 Lift 工程圖</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.2 競賽規則（<a class="pl" href="rules.html?from=18#p21">p.21</a>）</div><div class="qt">機器人從裝載區搬運啞鈴並將其放置在置物台上。若在最後蜂鳴器響起時，啞鈴停留在某層上且由頒獎台而非機器人支撐，即為得分。啞鈴可以堆疊；穩定堆疊中的每個啞鈴皆得分，整個堆疊的分數依其底部啞鈴所在的層數計算。堆疊必須穩定：如果沒有機器人的存在，堆疊中的任何啞鈴會掉落，則整個堆疊不得分。在自主階段放置的啞鈴，其價值為 1.5 倍。</div></div><div class="q"><div class="ql">12.2 場地與佈局（<a class="pl" href="rules.html?from=18#p21">p.21</a>）</div><div class="qt">在 3.6 m x 3.6 m 的場地內，一個具有 20 公分、40 公分和 60 公分三個平坦層的置物台靠遠端邊緣站立。每層頂部表面約 40 cm x 40 cm。一個容納啞鈴供應（每種質量至少 6 個）的裝載區位於頒獎台前方 1.0 公尺處。起點區在裝載區後方。</div></div></div>
+<p><b>問題：</b>工程圖畫出分開的台面；啞鈴若同時由兩個不同高度台面支撐，層數未定義。</p>
+<p><b>建議確認：</b>按較高層、較低層、主要支撐位置或接觸面積判定？</p></section><section class="item" id="i19">
+<h3><span class="no">19</span>Cycle 球門與後牆的關係</h3>
+<div class="loc">原文位置：12.3，<a class="pl" href="rules.html?from=19#p23">p.23</a>；ASME_12.3_Cycle.SLDPRT 及<a class="pl" href="drawings.html?from=19#d3">工程圖</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.3 場地與佈局（<a class="pl" href="rules.html?from=19#p23">p.23</a>）</div><div class="qt">在 3.6 m x 3.6 m 的場地內，起始區域對面的場地底邊設有一個開口 40 公分寬放置於地面的正方形得分門，以及一個中心位於 1.0 公尺高、開口直徑 30 公分的圓形得分門。球供應區位於距離球門約 1.8 公尺處。起點區位於裝載區。兩個球門皆為穿透式：球完全穿過開口時即計分。</div></div><div class="q"><div class="ql">12.3 競賽方式（<a class="pl" href="rules.html?from=19#p23">p.23</a>）</div><div class="qt">機器人收集球並透過球門得分。球完全穿過球門開口時即計分。機器人的總進球數沒有限制，但此項目的總得分上限維持 140 分。機器人一次最多只能控制三個球；蓄意趕球或推動超過三個球將被處以輕微罰則。在自主階段得分的球以兩倍分數計分。</div></div></div>
+<p><b>問題：</b>依工程圖，兩個球門都在後牆前約 10 cm；CAD 顯示低分門後方牆面有開口。穿過低分門的球會離場，穿過高分門的球會撞牆彈回，可能反向再穿一次，或卡在球門與牆之間。</p>
+<p><b>建議確認：</b>離場的球是否由官方放回？卡住的球如何處理？彈回反穿是否計分（見第 [[Cycle 控制三球及重複穿門]] 條）？</p></section><section class="item" id="i20">
+<h3><span class="no">20</span>Cycle 球數與球池規格未規定</h3>
+<div class="loc">原文位置：12.3，<a class="pl" href="rules.html?from=20#p23">p.23</a>；<a class="pl" href="drawings.html?from=20#d3">12.3 Cycle 工程圖</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.3 場地與佈局（<a class="pl" href="rules.html?from=20#p23">p.23</a>）</div><div class="qt">在 3.6 m x 3.6 m 的場地內，起始區域對面的場地底邊設有一個開口 40 公分寬放置於地面的正方形得分門，以及一個中心位於 1.0 公尺高、開口直徑 30 公分的圓形得分門。球供應區位於距離球門約 1.8 公尺處。起點區位於裝載區。兩個球門皆為穿透式：球完全穿過開口時即計分。</div></div><div class="q"><div class="ql">12.3 競賽方式（<a class="pl" href="rules.html?from=20#p23">p.23</a>）</div><div class="qt">機器人收集球並透過球門得分。球完全穿過球門開口時即計分。機器人的總進球數沒有限制，但此項目的總得分上限維持 140 分。機器人一次最多只能控制三個球；蓄意趕球或推動超過三個球將被處以輕微罰則。在自主階段得分的球以兩倍分數計分。</div></div><div class="q"><div class="ql">11.2 遊戲物件：球（<a class="pl" href="rules.html?from=20#p18">p.18</a>）</div><div class="qt">循環｜標準塑膠球池遊戲球，直徑約 65 mm，中空且柔軟，每顆重數克。</div></div></div>
+<p><b>問題：</b>未規定球池內的球數；工程圖的球池為 1600 x 400 mm 帶邊框的淺槽，邊框高度未標，也未說明機器人能否駛入球池。球數不足時，滿分 140 分可能根本無法達成。</p>
+<p><b>建議確認：</b>請公布球數、球池邊框高度，以及機器人能否進入球池。</p></section><section class="item" id="i21">
+<h3><span class="no">21</span>Ascent 沒有工程圖與握點配置</h3>
+<div class="loc">原文位置：12.5，<a class="pl" href="rules.html?from=21#p25">p.25</a>；ASME_12.5_Ascent.SLDPRT</div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.5 場地與佈局（<a class="pl" href="rules.html?from=21#p25">p.25</a>）</div><div class="qt">在 3.6 m x 3.6 m 的場地內，遠端邊緣立有一面至少 2.2 公尺高的垂直攀岩牆，牆上裝有橫桿 、把手和握桿，底部有緩衝墊。牆上標記三個高度綁帶(Height Bands)：0.5 公尺、1.0 公尺和 1.5 公尺，從地板測量到機器人最低點。當機器人最低點保持在 2.0 公尺或更高且無任何部分接觸地板時，即達到頂峰 (Summit)。起點區位於牆前方的地板上。</div></div><div class="q"><div class="ql">3.3 結構 (Structure)（<a class="pl" href="rules.html?from=21#p9">p.9</a>）</div><div class="qt">在「攀登」中，機器人攀爬的垂直牆面，裝有橫槓、把手和握桿。機器人可抓握並附著在上面。</div></div><div class="q"><div class="ql">11.1 場地（<a class="pl" href="rules.html?from=21#p17">p.17</a>）</div><div class="qt">第 12 節中的各項目包含附有尺寸的圖解及其關鍵尺寸；這些圖解和尺寸是比賽的官方佈局。</div></div></div>
+<p><b>問題：</b>只提供 SLDPRT，沒有工程圖；規則未給握點的位置、管徑、間距與牆高（只寫「至少」）。CAD 預覽另顯示多塊水平平台（呈階梯狀）及兩側三角支架，文字均未提及。緩衝墊未出現在模型中。</p>
+<p><b>建議確認：</b>請公布 Ascent 工程圖（握點座標、管徑、平台尺寸、牆高、緩衝墊厚度與範圍）。</p></section><h2>三、賽制、處罰與操作流程</h2><section class="item" id="i22">
+<h3><span class="no">22</span>半日賽程與第 2 天季後賽</h3>
+<div class="loc">原文位置：6.1，<a class="pl" href="rules.html?from=22#p10">p.10</a>；14.1，<a class="pl" href="rules.html?from=22#p27">p.27</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">6.1 賽程（<a class="pl" href="rules.html?from=22#p10">p.10</a>）</div><div class="qt">競賽時長將為半日左右。 報到、機器人檢查（第 8 節），並在五個項目中各進行一次回合。結束時，公佈總得分並對隊伍進行排名。</div></div><div class="q"><div class="ql">14.1 兩種類型的冠軍（<a class="pl" href="rules.html?from=22#p27">p.27</a>）</div><div class="qt">設立兩項頂級表現榮譽，因為它們獎勵不同的特質。「全能 (All-Around)」榮譽頒發給在資格賽所有五個項目中表現持續、全面，最佳的全能者。「PODIUM 冠軍」是第 2 天季後賽的獲勝者，是在正面淘汰賽中的最佳隊伍。隊伍可以瞄準其中之一或兩者兼顧。</div></div><div class="q"><div class="ql">3.1 配對 (Pair)（<a class="pl" href="rules.html?from=22#p7">p.7</a>）</div><div class="qt">兩支隊伍合併以共同參加季後賽（第 14 節）。</div></div></div>
+<p><b>問題：</b>文件未完整交代台灣賽是否有第二天及其晉級、配對和計分程序。</p>
+<p><b>建議確認：</b>是否舉行季後賽、配對冠軍與獎金？若有請提供完整賽制。</p></section><section class="item" id="i23">
+<h3><span class="no">23</span>一台機器人、模組化與重大修改</h3>
+<div class="loc">原文位置：1.2，<a class="pl" href="rules.html?from=23#p4">p.4</a>；7.1-1，<a class="pl" href="rules.html?from=23#p12">p.12</a>；8-3，<a class="pl" href="rules.html?from=23#p14">p.14</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">1.2 單一平台（<a class="pl" href="rules.html?from=23#p4">p.4</a>）</div><div class="qt">單一平台。 兩個賽季都使用同一種類型的學生自製機器人參賽。機器人的尺寸、重量和安全規則預計在下個賽季將保持不變（最多只有小幅澄清），因此今年打造的優良平台明年依然合法。鼓勵隊伍打造模組化、可升級的機器人，而不是重新開始。</div></div><div class="q"><div class="ql">8-3（<a class="pl" href="rules.html?from=23#p14">p.14</a>）</div><div class="qt">8-3 維修與重新檢查。在回合之間，隊伍可在其隊伍桌進行輕微的維修和調整，包括使用等效零件替換損壞零件以及更改筆記型電腦上的程式碼。不允許進行重大修改：重大修改是指對機器人配合、外形或功能的任何變更。任何可能影響機器人符合第 7、9 或 10 節（包括尺寸、重量或安全狀態）的變更，皆需在機器人再次參賽前重新檢查。期望隊伍保持競賽精神，不要在回合之間進行完全重新設計。符合性的最終判定由檢查員決定；爭議由裁判長解決。筆記型電腦不屬於機器人的一部分，除了作為操作員控制台外，不得在回合期間控制或協助機器人。</div></div><div class="q"><div class="ql">7.1-1（<a class="pl" href="rules.html?from=23#p12">p.12</a>）</div><div class="qt">7.1-1 每支隊伍在本賽事中僅能使用一台機器人參賽。</div></div></div>
+<p><b>問題：</b>鼓勵模組化不必然允許比賽期間換模組；但換夾爪、折疊、展開或切換功能的界線未定。</p>
+<p><b>建議確認：</b>項目間能否更換事先檢查的模組？預裝機構切換是否需重新檢查？</p></section><section class="item" id="i24">
+<h3><span class="no">24</span>離開場地：停用或回合無效</h3>
+<div class="loc">原文位置：10-5、10.1，<a class="pl" href="rules.html?from=24#p16">p.16</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">10-5（<a class="pl" href="rules.html?from=24#p16">p.16</a>）</div><div class="qt">10-5 在回合期間離開場地的機器人，官方人員可能會在該回合剩餘時間內將其停用。</div></div><div class="q"><div class="ql">10.1 罰則架構：無效回合（<a class="pl" href="rules.html?from=24#p16">p.16</a>）</div><div class="qt">影響：該回合得 0 分。典型觸發條件：不安全操作、對場地或另一隊伍造成重大干擾、在不允許時接觸機器人、離開場地。</div></div><div class="q"><div class="ql">10.1 罰則架構（<a class="pl" href="rules.html?from=24#p16">p.16</a>）</div><div class="qt">官方人員會施加適用的最輕罰則，並視需要升級。</div></div></div>
+<p><b>問題：</b>表格是典型條件，不必然代表每次離場都零分；但裁量標準未寫明。</p>
+<p><b>建議確認：</b>部分及全部離場如何判定？停用是否保留既有得分？</p></section><section class="item" id="i25">
+<h3><span class="no">25</span>Sprint 重置與回合期間接觸</h3>
+<div class="loc">原文位置：12.1，<a class="pl" href="rules.html?from=25#p20">p.20</a>；10-6，<a class="pl" href="rules.html?from=25#p16">p.16</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">3.3 重置 (Reset)（<a class="pl" href="rules.html?from=25#p8">p.8</a>）</div><div class="qt">在「短跑」中，將停滯或偏離路線的機器人退回其通過的最後一個閘門；每次重置都會帶來扣分（第 12.1 節）。</div></div><div class="q"><div class="ql">12.1 競賽規則（<a class="pl" href="rules.html?from=25#p20">p.20</a>）</div><div class="qt">計時從啟動訊號開始，直到機器人完全越過終點線，最多到 2 分 30 秒的回合時間結束。必須依序在兩側交替通過四個閘門，且應藉由駛過的方式越過兩個跨欄。錯過閘門、繞過跨欄以及任何重置機器人至上一個通過的閘門皆會罰分，罰分規則如下表所示。若機器人在自主階段自行通過第一個閘門，該隊將獲得 10 分加分。未在回合時間內越過終點線的機器人，其此項目得分為 0 分。</div></div><div class="q"><div class="ql">10-6（<a class="pl" href="rules.html?from=25#p16">p.16</a>）</div><div class="qt">10-6 回合一旦開始，除非官方人員允許（例如安全停止），否則操作團隊不得接觸機器人。安全停止即結束該回合。</div></div></div>
+<p><b>問題：</b>官方許可可使兩條相容，但文件未列出誰搬、何時申請、是否停表與首閘前重置位置。</p>
+<p><b>建議確認：</b>請公布完整重置流程及計時方式。</p></section><section class="item" id="i26">
+<h3><span class="no">26</span>Sprint 計時方式與精度</h3>
+<div class="loc">原文位置：12.1，<a class="pl" href="rules.html?from=26#p20">p.20</a>；10.1-1，<a class="pl" href="rules.html?from=26#p17">p.17</a>；13-3，<a class="pl" href="rules.html?from=26#p26">p.26</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.1 競賽規則（<a class="pl" href="rules.html?from=26#p20">p.20</a>）</div><div class="qt">計時從啟動訊號開始，直到機器人完全越過終點線，最多到 2 分 30 秒的回合時間結束。必須依序在兩側交替通過四個閘門，且應藉由駛過的方式越過兩個跨欄。錯過閘門、繞過跨欄以及任何重置機器人至上一個通過的閘門皆會罰分，罰分規則如下表所示。若機器人在自主階段自行通過第一個閘門，該隊將獲得 10 分加分。未在回合時間內越過終點線的機器人，其此項目得分為 0 分。</div></div><div class="q"><div class="ql">12.1 計分（<a class="pl" href="rules.html?from=26#p20">p.20</a>）</div><div class="qt">從 100 分開始。每花費 1 秒完成時間扣除 1 分，並扣除下列罰則。若獲得自主階段加分則加上去。分數絕不低於 0 分，也絕不超過 100 分。</div></div><div class="q"><div class="ql">10.1-1（<a class="pl" href="rules.html?from=26#p17">p.17</a>）</div><div class="qt">10.1-1 官方人員在場上做出最終裁決。應在確認分數前（第 6 節）有禮地提出疑慮。不使用重播影像。</div></div><div class="q"><div class="ql">13-3（<a class="pl" href="rules.html?from=26#p26">p.26</a>）</div><div class="qt">13-3 平手判定，依序為：(1) 其最佳項目得分較高的隊伍獲勝；若仍平手，比較第二佳的項目得分，以此類推；(2) 若仍平手，「短跑」中最佳完成時間較快者獲勝；(3) 若仍平手，由裁判長擲硬幣決定。</div></div></div>
+<p><b>問題：</b>未說明用碼表或感測器、秒數取整還是保留小數、如何判定「完全越過」終點線。13-3 平手時要比 Sprint 時間，精度不明會直接影響排名。</p>
+<p><b>建議確認：</b>計時工具、取整方式與終點判定方法為何？</p></section><section class="item" id="i27">
+<h3><span class="no">27</span>Sprint「通過閘門」與撞倒障礙的判定</h3>
+<div class="loc">原文位置：3.3，<a class="pl" href="rules.html?from=27#p8">p.8</a>；12.1，<a class="pl" href="rules.html?from=27#p19">p.19-20</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">3.3 閘門 (Gate)（<a class="pl" href="rules.html?from=27#p8">p.8</a>）</div><div class="qt">在「短跑」中，機器人必須按順序在兩側交替通過的 60 公分寬開口。</div></div><div class="q"><div class="ql">12.1 競賽規則（<a class="pl" href="rules.html?from=27#p20">p.20</a>）</div><div class="qt">計時從啟動訊號開始，直到機器人完全越過終點線，最多到 2 分 30 秒的回合時間結束。必須依序在兩側交替通過四個閘門，且應藉由駛過的方式越過兩個跨欄。錯過閘門、繞過跨欄以及任何重置機器人至上一個通過的閘門皆會罰分，罰分規則如下表所示。若機器人在自主階段自行通過第一個閘門，該隊將獲得 10 分加分。未在回合時間內越過終點線的機器人，其此項目得分為 0 分。</div></div><div class="q"><div class="ql">10-2（<a class="pl" href="rules.html?from=27#p15">p.15</a>）</div><div class="qt">10-2 隊伍和機器人不得蓄意破壞場地、遊戲物件或其他機器人。</div></div></div>
+<p><b>問題：</b>未定義通過是整台車在兩柱之間，還是任何部分越過即可；閘門柱和跨欄的高度、是否固定、被撞倒或推移後如何計分，均未說明。</p>
+<p><b>建議確認：</b>請給出通過判定標準，以及撞倒、推移閘門或跨欄的處理方式。</p></section><section class="item" id="i28">
+<h3><span class="no">28</span>設置逾時是否同時損失時間並受罰</h3>
+<div class="loc">原文位置：6.3-1，<a class="pl" href="rules.html?from=28#p11">p.11</a>；10.1，<a class="pl" href="rules.html?from=28#p16">p.16</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">6.3-1（<a class="pl" href="rules.html?from=28#p11">p.11</a>）</div><div class="qt">6.3-1 當被呼叫至某項目時，隊伍有 60 秒時間將機器人放置在起點區並準備就緒。若隊伍在 60 秒內未準備好，計分人員仍可開始回合；隊伍必須放置機器人並立即開始，損失的時間不予補償。一個回合為 2 分 30 秒，前 30 秒是自主階段，接著是 2 分鐘的人員操作階段。然後清空賽站以供下一隊使用。</div></div><div class="q"><div class="ql">10.1 罰則架構：輕微罰則（<a class="pl" href="rules.html?from=28#p16">p.16</a>）</div><div class="qt">影響：從該回合項目得分中扣除 10 分，或移除受影響的得分。典型觸發條件：短暫意外接觸場地、超過設置時間限制、單一處理不當的競賽物件。</div></div></div>
+<p><b>問題：</b>是否同時適用時間損失與扣分，及何時裁量處罰，尚未說清。</p>
+<p><b>建議確認：</b>超過 60 秒是否必扣 10 分？計時已開始後是否仍另行處罰？</p></section><section class="item" id="i29">
+<h3><span class="no">29</span>不得靠近場地與回合前放置機器人</h3>
+<div class="loc">原文位置：6.4-1，<a class="pl" href="rules.html?from=29#p11">p.11</a>；11.3-2，<a class="pl" href="rules.html?from=29#p18">p.18</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">6.4-1（<a class="pl" href="rules.html?from=29#p11">p.11</a>）</div><div class="qt">6.4-1 在項目的首次回合之前，隊伍可從裁判長指定的觀看區觀看該場地。隊伍在任何時候都不得靠近或觸碰場地。對場地的任何疑慮必須在該項目首次回合開始前提出。一旦首次回合開始，即視為接受場地現況至活動結束，不得因場地狀況重賽。</div></div><div class="q"><div class="ql">11.3-2（<a class="pl" href="rules.html?from=29#p18">p.18</a>）</div><div class="qt">11.3-2 將裝在容器內的機器人帶到賽站。回合前，操作團隊將機器人從容器中取出並自行放置在項目的起點區，符合 40 公分起始尺寸，然後後退。在啟動訊號發出時，一名操作團隊成員可按下機器人或操作員控制台上的一個啟動控制鍵來開始自主階段，然後必須退開。若機器人不打算執行自主階段動作，則保持靜止直到人員操作階段即可。</div></div></div>
+<p><b>問題：</b>字面上難以同時遵守；前者可能僅限制未經允許時，但未寫明例外。</p>
+<p><b>建議確認：</b>回合前放置、裝填與重置時的許可範圍為何？</p></section><section class="item" id="i30">
+<h3><span class="no">30</span>場地損壞或移位後的復原</h3>
+<div class="loc">原文位置：6.4-1，<a class="pl" href="rules.html?from=30#p11">p.11</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">6.4-1（<a class="pl" href="rules.html?from=30#p11">p.11</a>）</div><div class="qt">6.4-1 在項目的首次回合之前，隊伍可從裁判長指定的觀看區觀看該場地。隊伍在任何時候都不得靠近或觸碰場地。對場地的任何疑慮必須在該項目首次回合開始前提出。一旦首次回合開始，即視為接受場地現況至活動結束，不得因場地狀況重賽。</div></div><div class="q"><div class="ql">6.4-2（<a class="pl" href="rules.html?from=30#p11">p.11</a>）</div><div class="qt">6.4-2 補償回合僅在計分或計時設備出現明顯故障、明顯的官方人員錯誤，或在特定回合中被證實受到外部無線干擾時提供，由裁判長酌情決定。</div></div><div class="q"><div class="ql">11.1 場地（<a class="pl" href="rules.html?from=30#p17">p.17</a>）</div><div class="qt">每個項目皆設置於專屬賽站，尺寸適合一般體育館或比賽大廳，並在每次活動中以相同方式搭建。</div></div></div>
+<p><b>問題：</b>前一隊可能撞移閘門、推動跨欄或置物台、讓球卡在球門。規則只禁止因場地狀況重賽，未規定每回合之間由誰、依何標準把場地與遊戲物件復原。</p>
+<p><b>建議確認：</b>每回合前是否依 CAD 位置重新擺放場地與遊戲物件？發現未復原時如何處理？</p></section><section class="item" id="i31">
+<h3><span class="no">31</span>操作團隊站位未定義</h3>
+<div class="loc">原文位置：10.1，<a class="pl" href="rules.html?from=31#p16">p.16</a>；11.4，<a class="pl" href="rules.html?from=31#p18">p.18</a>；12.4，<a class="pl" href="rules.html?from=31#p24">p.24</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">10.1 罰則架構：警告（<a class="pl" href="rules.html?from=31#p16">p.16</a>）</div><div class="qt">影響：口頭警告，不影響分數。典型觸發條件：輕微延遲、操作團隊成員短暫越位、首次小違規。</div></div><div class="q"><div class="ql">11.4-1（<a class="pl" href="rules.html?from=31#p18">p.18</a>）</div><div class="qt">11.4-1 每回合一支隊伍最多可帶四名操作團隊成員進入場地。各回合之間可以更換成員，但必須始終為該隊的註冊成員。</div></div><div class="q"><div class="ql">11.4-2（<a class="pl" href="rules.html?from=31#p18">p.18</a>）</div><div class="qt">11.4-2 只有操作團隊成員可在回合期間操作控制台、在允許時處理機器人，或與場邊官方人員交談。歡迎其他團隊成員在場地外歡呼吶喊；鼓勵這種精神。導師和其他非團隊成年人不得在回合期間操作機器人或進行指導。</div></div><div class="q"><div class="ql">3.3 裝填手 (Loader)（<a class="pl" href="rules.html?from=31#p9">p.9</a>）</div><div class="qt">在「射手」中，於人員操作階段一次將一個沙包遞給機器人的一名操作團隊成員。</div></div></div>
+<p><b>問題：</b>規則與圖面都沒有標示操作團隊區或裝填手位置，「越位」無從判定；Marksman 的裝填手站在哪裡尤其影響機構設計。</p>
+<p><b>建議確認：</b>請在各場地圖標示操作團隊區與裝填手位置。</p></section><section class="item" id="i32">
+<h3><span class="no">32</span>自主與人員操作階段交界的計分</h3>
+<div class="loc">原文位置：3.1，<a class="pl" href="rules.html?from=32#p6">p.6-7</a>；12.3，<a class="pl" href="rules.html?from=32#p23">p.23</a>；12.4，<a class="pl" href="rules.html?from=32#p24">p.24-25</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">3.1 自主階段 (Autonomous Phase)（<a class="pl" href="rules.html?from=32#p6">p.6</a>）</div><div class="qt">回合的前 30 秒，期間機器人僅在自身內建程式或儲存能量的控制下運作，無任何人為輸入。</div></div><div class="q"><div class="ql">12.3 競賽方式（<a class="pl" href="rules.html?from=32#p23">p.23</a>）</div><div class="qt">機器人收集球並透過球門得分。球完全穿過球門開口時即計分。機器人的總進球數沒有限制，但此項目的總得分上限維持 140 分。機器人一次最多只能控制三個球；蓄意趕球或推動超過三個球將被處以輕微罰則。在自主階段得分的球以兩倍分數計分。</div></div><div class="q"><div class="ql">12.4 競賽規則（<a class="pl" href="rules.html?from=32#p24">p.24</a>）</div><div class="qt">機器人從禁止跨越區後方將沙包投遞到靶上。接觸地板的機器人零件必須留在界線後方；機器人的手臂或發射器可以在空中伸過界線。為了鼓勵駕駛移動，機器人開始回合時最多可持有一個沙包，在人員操作階段，裝填手一次將一個沙包遞給機器人。在自主階段，任何人都不得觸碰機器人或沙包；機器人可自行發射一開始持有的沙包，並從裝填站收集額外的沙包進行發射，全程不得有人力協助。謹慎起見，此項目為規則 7.3-3 的例外，任何發射機構在每次回合開始時必須處於未搭載任何形式能量的狀態；此項目不允許預先拉緊的發射器。在自主階段得分的沙包計算為兩倍。</div></div><div class="q"><div class="ql">12.4 計分（<a class="pl" href="rules.html?from=32#p25">p.25</a>）</div><div class="qt">分數 = 所有得分沙包的環值總和，自主階段的沙包得分以兩倍計分。最高為 160 分。最終分數不會超過 160 分。</div></div></div>
+<p><b>問題：</b>第 30 秒前射出、之後才穿門或停住的球與沙包算哪一階段？自主階段停在靶上的沙包，在人員操作階段被撞到別的環，以最終位置計算時是否仍算兩倍？</p>
+<p><b>建議確認：</b>以發射時刻、穿門時刻或最終靜止時刻判定階段？</p></section><section class="item" id="i33">
+<h3><span class="no">33</span>Sprint 自主完成後的回合狀態</h3>
+<div class="loc">原文位置：3.1，<a class="pl" href="rules.html?from=33#p6">p.6</a>；11.3-1，<a class="pl" href="rules.html?from=33#p18">p.18</a>；12.1，<a class="pl" href="rules.html?from=33#p20">p.20</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">3.1 回合 (Run)（<a class="pl" href="rules.html?from=33#p6">p.6</a>）</div><div class="qt">單一機器人在單一項目中的一次計分嘗試，包含自主階段及隨後的人員操作階段。每一次回合都計分；沒有練習回合。</div></div><div class="q"><div class="ql">11.3-1（<a class="pl" href="rules.html?from=33#p18">p.18</a>）</div><div class="qt">11.3-1 每回合為 2 分 30 秒：30 秒自動控制階段接著 2 分鐘人員操作階段。「短跑」和「攀登」皆使用此時段；「短跑」依時段內的完成時間計分，「攀登」則依最後蜂鳴器響起時的狀態計分。</div></div><div class="q"><div class="ql">12.1 競賽規則（<a class="pl" href="rules.html?from=33#p20">p.20</a>）</div><div class="qt">計時從啟動訊號開始，直到機器人完全越過終點線，最多到 2 分 30 秒的回合時間結束。必須依序在兩側交替通過四個閘門，且應藉由駛過的方式越過兩個跨欄。錯過閘門、繞過跨欄以及任何重置機器人至上一個通過的閘門皆會罰分，罰分規則如下表所示。若機器人在自主階段自行通過第一個閘門，該隊將獲得 10 分加分。未在回合時間內越過終點線的機器人，其此項目得分為 0 分。</div></div></div>
+<p><b>問題：</b>自主階段內完成時，可以停止計時，但整個回合是否立即結束沒有明說；這是流程疑義，不必然構成直接衝突。</p>
+<p><b>建議確認：</b>自主完成後是否立即結束？機器人何時必須停止？</p></section><section class="item" id="i34">
+<h3><span class="no">34</span>有線控制與繫繩連接</h3>
+<div class="loc">原文位置：7.3-5，<a class="pl" href="rules.html?from=34#p13">p.13</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">7.3-5（<a class="pl" href="rules.html?from=34#p13">p.13</a>）</div><div class="qt">7.3-5 隊伍自備控制系統。機器人使用單一控制連結：繫繩或單一無線連結。無線控制必須僅在合法功率下使用合法的消費者免授權頻段（例如 2.4 GHz 或 5 GHz）。隊伍有責任確保其連結不會干擾場地或其他隊伍，並能在要求時停用機器人。造成干擾的隊伍必須解決問題，否則將被停用。若使用繫繩，它必須完全鬆弛並拖在機器人後方，且不得連接到任何靜止物體或人員。繫繩不屬於機器人的一部分，不計入重量，在攀登項目中也不計入高度。任何觀察到繫繩拉扯、抬起或穩定機器人的行為皆屬違規，並將被處以輕微罰則；鼓勵使用無線控制。官方人員在攀登項目中連接的安全繩（規則 7.4-3）不屬於本規則規範下的繫繩。自主控制可使用機載處理器或規則 7.3-3 的儲能方法。</div></div><div class="q"><div class="ql">3.1 操作員控制設備 (Operator Console)（<a class="pl" href="rules.html?from=34#p7">p.7</a>）</div><div class="qt">操作團隊用來操作機器人的控制器及相關設備。可以是有線或無線的。由隊伍自備；ASME 不提供控制系統。</div></div></div>
+<p><b>問題：</b>文字未清楚說明有線控制台與繫繩可如何連接及放置。</p>
+<p><b>建議確認：</b>控制線如何連接操作台才符合要求？</p></section><section class="item" id="i35">
+<h3><span class="no">35</span>繫繩可否供電；攀登時繫繩垂掛</h3>
+<div class="loc">原文位置：7.3-1，<a class="pl" href="rules.html?from=35#p12">p.12</a>；7.3-5，<a class="pl" href="rules.html?from=35#p13">p.13</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">7.3-1（<a class="pl" href="rules.html?from=35#p12">p.12</a>）</div><div class="qt">7.3-1 機器人由機載電池的電力運行，加上允許的氣動和儲存的機械能。禁止使用任何內燃機、燃料或任何類型的燃燒。</div></div><div class="q"><div class="ql">7.3-5（<a class="pl" href="rules.html?from=35#p13">p.13</a>）</div><div class="qt">7.3-5 隊伍自備控制系統。機器人使用單一控制連結：繫繩或單一無線連結。無線控制必須僅在合法功率下使用合法的消費者免授權頻段（例如 2.4 GHz 或 5 GHz）。隊伍有責任確保其連結不會干擾場地或其他隊伍，並能在要求時停用機器人。造成干擾的隊伍必須解決問題，否則將被停用。若使用繫繩，它必須完全鬆弛並拖在機器人後方，且不得連接到任何靜止物體或人員。繫繩不屬於機器人的一部分，不計入重量，在攀登項目中也不計入高度。任何觀察到繫繩拉扯、抬起或穩定機器人的行為皆屬違規，並將被處以輕微罰則；鼓勵使用無線控制。官方人員在攀登項目中連接的安全繩（規則 7.4-3）不屬於本規則規範下的繫繩。自主控制可使用機載處理器或規則 7.3-3 的儲能方法。</div></div><div class="q"><div class="ql">7.1-4（<a class="pl" href="rules.html?from=35#p12">p.12</a>）</div><div class="qt">7.1-4 機器人在競賽時的重量不得超過 15 公斤，包括機載電池與儲存空氣。操作員控制台、任何繫繩、工具、備用零件和隊伍的筆記型電腦不計入重量。</div></div></div>
+<p><b>問題：</b>未明說繫繩能否傳輸電力（7.3-1 的「機載」似乎排除）。攀登時繫繩垂直懸吊，自重必然向下拉住機器人，也無法「拖在機器人後方」。</p>
+<p><b>建議確認：</b>繫繩是否只能傳訊號？攀登時使用繫繩的合規方式為何？</p></section><section class="item" id="i36">
+<h3><span class="no">36</span>安全停止後的得分</h3>
+<div class="loc">原文位置：10-6，<a class="pl" href="rules.html?from=36#p16">p.16</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">10-6（<a class="pl" href="rules.html?from=36#p16">p.16</a>）</div><div class="qt">10-6 回合一旦開始，除非官方人員允許（例如安全停止），否則操作團隊不得接觸機器人。安全停止即結束該回合。</div></div><div class="q"><div class="ql">9-1（<a class="pl" href="rules.html?from=36#p15">p.15</a>）</div><div class="qt">9-1 安全優先於表現與競賽。官方人員可隨時停止任何機器人、回合或活動。</div></div><div class="q"><div class="ql">9-4（<a class="pl" href="rules.html?from=36#p15">p.15</a>）</div><div class="qt">9-4 每台機器人皆可透過其主開關或控制連結快速安全地停止，且當官方人員要求時，操作團隊必須能停用其機器人。</div></div></div>
+<p><b>問題：</b>條文未統一說明保留或歸零；依項目即時計分或最終狀態計分，可能有不同結果。</p>
+<p><b>建議確認：</b>安全停止後各項目如何結算？</p></section><section class="item" id="i37">
+<h3><span class="no">37</span>「比賽取消資格」的範圍</h3>
+<div class="loc">原文位置：10.1，<a class="pl" href="rules.html?from=37#p16">p.16</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">10.1 罰則架構：正式警告／比賽取消資格（<a class="pl" href="rules.html?from=37#p16">p.16</a>）</div><div class="qt">正式警告——影響：事件記錄中記下正式警告；第二次正式警告將變為比賽取消資格。典型觸發條件：重複輕微違規或違反體育道德行為。比賽取消資格——影響：取消當前回合或比賽資格，得 0 分。典型觸發條件：嚴重安全或行為違規，或第二次正式警告。</div></div></div>
+<p><b>問題：</b>國內賽是單回合制，規則未定義「比賽」；可能指當前回合、該項目或整場賽事。</p>
+<p><b>建議確認：</b>比賽取消資格影響的是單一回合、單一項目還是總得分？</p></section><section class="item" id="i38">
+<h3><span class="no">38</span>沒有練習場地</h3>
+<div class="loc">原文位置：6.2-5，<a class="pl" href="rules.html?from=38#p11">p.11</a>；9-5，<a class="pl" href="rules.html?from=38#p15">p.15</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">6.2-5（<a class="pl" href="rules.html?from=38#p11">p.11</a>）</div><div class="qt">6.2-5 沒有練習回合。每次回合都計分。</div></div><div class="q"><div class="ql">9-5（<a class="pl" href="rules.html?from=38#p15">p.15</a>）</div><div class="qt">9-5 在獲得官方人員批准的情況下，機器人僅能在排定的回合期間於場地上操作。在隊伍桌，機器人可通電進行維修和檢查，但不得駕駛。在搬運和運輸過程中，儲存的能量和壓力必須保持在安全狀態。</div></div></div>
+<p><b>問題：</b>隊伍無法在正式場地上校正自主程式，在隊伍桌也不能駕駛，現場完全沒有地方測試。</p>
+<p><b>建議確認：</b>是否設有練習場地或試跑時段？</p></section><section class="item" id="i39">
+<h3><span class="no">39</span>參賽資格與台灣學制的對應</h3>
+<div class="loc">原文位置：5-1，<a class="pl" href="rules.html?from=39#p10">p.10</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">5-1（<a class="pl" href="rules.html?from=39#p10">p.10</a>）</div><div class="qt">5-1 每隊人數不限。每位成員在比賽時必須是大學部學生。在比賽當天，成員必須尚未取得工程學士或同等學位；尚未完成大學學業的學生（包括社區大學和副學士學位學生）皆符合資格。</div></div></div>
+<p><b>問題：</b>沿用美國用語；台灣的五專、二技、在職專班，或已有非工程學士學位、正在讀大學部的學生是否符合資格，均不明確。</p>
+<p><b>建議確認：</b>請以台灣學制列出符合資格的學籍類別。</p></section><section class="item" id="i40">
+<h3><span class="no">40</span>回合呼叫時「不在場且未準備好」</h3>
+<div class="loc">原文位置：6.2-3，<a class="pl" href="rules.html?from=40#p11">p.11</a>；6.3-1，<a class="pl" href="rules.html?from=40#p11">p.11</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">6.2-3（<a class="pl" href="rules.html?from=40#p11">p.11</a>）</div><div class="qt">6.2-3 當呼叫隊伍前往某項目時，若隊伍不在場且未準備好，將被取消該次回合的資格。</div></div><div class="q"><div class="ql">6.3-1（<a class="pl" href="rules.html?from=40#p11">p.11</a>）</div><div class="qt">6.3-1 當被呼叫至某項目時，隊伍有 60 秒時間將機器人放置在起點區並準備就緒。若隊伍在 60 秒內未準備好，計分人員仍可開始回合；隊伍必須放置機器人並立即開始，損失的時間不予補償。一個回合為 2 分 30 秒，前 30 秒是自主階段，接著是 2 分鐘的人員操作階段。然後清空賽站以供下一隊使用。</div></div></div>
+<p><b>問題：</b>「且」字面上要兩者同時成立才取消資格；但 6.3-1 又給 60 秒準備，在場但未準備好的情況應適用哪一條並不清楚。</p>
+<p><b>建議確認：</b>取消資格的條件是「不在場」還是「不在場或未準備好」？</p></section><h2>四、計分與機構設計的關鍵疑義</h2><section class="item" id="i41">
+<h3><span class="no">41</span>罰則與上限的順序</h3>
+<div class="loc">原文位置：3.1，<a class="pl" href="rules.html?from=41#p7">p.7</a>；10.1，<a class="pl" href="rules.html?from=41#p16">p.16</a>；13-1，<a class="pl" href="rules.html?from=41#p26">p.26</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">13-1（<a class="pl" href="rules.html?from=41#p26">p.26</a>）</div><div class="qt">13-1 每個項目皆使用其專屬公式產生項目得分（第 12 節），最高不超過該項目的最高分：短跑 100，舉重 120，循環 140，射手 160，攀登 180。任何項目得分皆不得超過其項目最高分；最高分限制是在所有加分與加分乘區使用之後套用。</div></div><div class="q"><div class="ql">3.1 項目得分 (Discipline Score)（<a class="pl" href="rules.html?from=41#p7">p.7</a>）</div><div class="qt">機器人在其回合的單一項目中獲得的分數（分數的計算:套用該項目的公式與得分上限）。</div></div><div class="q"><div class="ql">10.1 罰則架構：輕微罰則（<a class="pl" href="rules.html?from=41#p16">p.16</a>）</div><div class="qt">影響：從該回合項目得分中扣除 10 分，或移除受影響的得分。典型觸發條件：短暫意外接觸場地、超過設置時間限制、單一處理不當的競賽物件。</div></div></div>
+<p><b>問題：</b>例：原始 150 分、上限 120 分、罰 10 分；先扣再封頂得 120，先封頂再扣得 110。項目得分定義包含上限，因此不能直接假定超額分可抵罰。</p>
+<p><b>建議確認：</b>請公布計分、加成、封頂、罰則及最低零分的完整順序。</p></section><section class="item" id="i42">
+<h3><span class="no">42</span>攀登自主加成與掉落重爬</h3>
+<div class="loc">原文位置：12.5，<a class="pl" href="rules.html?from=42#p26">p.26</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.5 競賽規則（<a class="pl" href="rules.html?from=42#p25">p.25-26</a>）</div><div class="qt">每回合前，官方人員會用登山扣將場館的安全繩夾在機器人的錨點（規則 7.4- 3）上；安全繩保持鬆弛，不屬於機器人的一部分，不計入高度，且不得用於輔助攀爬。機器人攀爬牆壁且必須由牆壁支撐，而非地板。在最後蜂鳴器響起時由地板起算至機器人穩定維持住之最低位置所屬的最高高度帶計分，蜂鳴器響起時接觸地板的機器人得 0 分。攀爬是唯一的任務；機器人身上不攜帶任何物品。如果在蜂鳴器響起時握住的最高高度帶是在自主階段首次達到的，則攀登分數乘以 1.5。</div></div><div class="q"><div class="ql">12.5 計分（<a class="pl" href="rules.html?from=42#p26">p.26</a>）</div><div class="qt">依蜂鳴器響起時機器人最低點通過的最高高度帶計分，若該高度於自主階段達到則乘以 1.5。最高為 180 分。最終分數不會超過 180 分。</div></div></div>
+<p><b>問題：</b>若自主到達後掉落、人工重新爬回，是否保留加成及短暫越線算否達到，均未明說。</p>
+<p><b>建議確認：</b>自主到 1.5 m、掉落後人工回到並維持 1.5 m，是否得 135 分？</p></section><section class="item" id="i43">
+<h3><span class="no">43</span>攀登牆可用結構與緩衝墊</h3>
+<div class="loc">原文位置：12.5，<a class="pl" href="rules.html?from=43#p25">p.25-26</a>；ASME_12.5_Ascent.SLDPRT</div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.5 場地與佈局（<a class="pl" href="rules.html?from=43#p25">p.25</a>）</div><div class="qt">在 3.6 m x 3.6 m 的場地內，遠端邊緣立有一面至少 2.2 公尺高的垂直攀岩牆，牆上裝有橫桿 、把手和握桿，底部有緩衝墊。牆上標記三個高度綁帶(Height Bands)：0.5 公尺、1.0 公尺和 1.5 公尺，從地板測量到機器人最低點。當機器人最低點保持在 2.0 公尺或更高且無任何部分接觸地板時，即達到頂峰 (Summit)。起點區位於牆前方的地板上。</div></div><div class="q"><div class="ql">12.5 競賽規則（<a class="pl" href="rules.html?from=43#p25">p.25-26</a>）</div><div class="qt">每回合前，官方人員會用登山扣將場館的安全繩夾在機器人的錨點（規則 7.4- 3）上；安全繩保持鬆弛，不屬於機器人的一部分，不計入高度，且不得用於輔助攀爬。機器人攀爬牆壁且必須由牆壁支撐，而非地板。在最後蜂鳴器響起時由地板起算至機器人穩定維持住之最低位置所屬的最高高度帶計分，蜂鳴器響起時接觸地板的機器人得 0 分。攀爬是唯一的任務；機器人身上不攜帶任何物品。如果在蜂鳴器響起時握住的最高高度帶是在自主階段首次達到的，則攀登分數乘以 1.5。</div></div><div class="q"><div class="ql">3.3 結構 (Structure)（<a class="pl" href="rules.html?from=43#p9">p.9</a>）</div><div class="qt">在「攀登」中，機器人攀爬的垂直牆面，裝有橫槓、把手和握桿。機器人可抓握並附著在上面。</div></div><div class="q"><div class="ql">10-4（<a class="pl" href="rules.html?from=43#p16">p.16</a>）</div><div class="qt">10-4 當項目要求時（例如「攀登」中的攀爬），機器人可附著或抓握場地結構。機器人絕不得擒抱、附著、推翻或纏繞另一台機器人。</div></div></div>
+<p><b>問題：</b>場地幾何以 CAD 為準，但模型本身不能決定哪些平台、支架或牆頂允許接觸及承重；整體外接尺寸不等於可用抓點尺寸。若水平平台可以站立，履帶式「爬樓梯」也成為可行路線。</p>
+<p><b>建議確認：</b>以 CAD 量測抓點；確認平台、支架、牆頂可否使用，及緩衝墊是否視為地板。</p></section><section class="item" id="i44">
+<h3><span class="no">44</span>吸附式爬牆是否違反禁止推力</h3>
+<div class="loc">原文位置：7.3-4，<a class="pl" href="rules.html?from=44#p12">p.12-13</a>；12.5，<a class="pl" href="rules.html?from=44#p25">p.25</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">7.3-4（<a class="pl" href="rules.html?from=44#p12">p.12-13</a>）</div><div class="qt">7.3-4 禁止飛行。禁止任何形式的空中推進，無論是否繫繩。機器人不得使用推力、旋翼、輕於空氣的方法或類似方式。</div></div><div class="q"><div class="ql">3.3 結構 (Structure)（<a class="pl" href="rules.html?from=44#p9">p.9</a>）</div><div class="qt">在「攀登」中，機器人攀爬的垂直牆面，裝有橫槓、把手和握桿。機器人可抓握並附著在上面。</div></div><div class="q"><div class="ql">10-4（<a class="pl" href="rules.html?from=44#p16">p.16</a>）</div><div class="qt">10-4 當項目要求時（例如「攀登」中的攀爬），機器人可附著或抓握場地結構。</div></div></div>
+<p><b>問題：</b>爬牆機器人常用風扇或渦輪產生負壓貼牆，其目的是吸附而非飛行；但同樣是轉子產生氣流，是否屬於「推力…或類似方式」未說明。吸盤或真空泵是否允許也未提。</p>
+<p><b>建議確認：</b>負壓風扇、真空吸盤、磁吸是否允許？</p></section><section class="item" id="i45">
+<h3><span class="no">45</span>攀登的「穩定維持」與安全繩受力</h3>
+<div class="loc">原文位置：12.5，<a class="pl" href="rules.html?from=45#p25">p.25-26</a>；7.4-3，<a class="pl" href="rules.html?from=45#p13">p.13</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.5 競賽規則（<a class="pl" href="rules.html?from=45#p25">p.25-26</a>）</div><div class="qt">每回合前，官方人員會用登山扣將場館的安全繩夾在機器人的錨點（規則 7.4- 3）上；安全繩保持鬆弛，不屬於機器人的一部分，不計入高度，且不得用於輔助攀爬。機器人攀爬牆壁且必須由牆壁支撐，而非地板。在最後蜂鳴器響起時由地板起算至機器人穩定維持住之最低位置所屬的最高高度帶計分，蜂鳴器響起時接觸地板的機器人得 0 分。攀爬是唯一的任務；機器人身上不攜帶任何物品。如果在蜂鳴器響起時握住的最高高度帶是在自主階段首次達到的，則攀登分數乘以 1.5。</div></div><div class="q"><div class="ql">7.4-3（<a class="pl" href="rules.html?from=45#p13">p.13</a>）</div><div class="qt">7.4-3 攀登錨點。機器人必須在靠近其頂部包含一個可觸及的錨點（例如環或吊環螺栓），能夠支撐機器人的全部重量。在每次攀登回合前，官方人員會用登山扣將場館的安全繩連接到此錨點（第 12.5 節）。</div></div><div class="q"><div class="ql">3.3 頂峰 (Summit)（<a class="pl" href="rules.html?from=45#p9">p.9</a>）</div><div class="qt">在「攀登」中的最佳狀態：機器人的最低點保持在 2.0 公尺或更高處，且未接觸地板。</div></div></div>
+<p><b>問題：</b>「穩定」要維持多久、擺盪中算不算未說明。機器人脫落後被安全繩吊在半空、沒碰地板，應得幾分？起點區與緩衝墊、牆面的相對位置，以及開賽時能否已接觸牆面，也未說明。</p>
+<p><b>建議確認：</b>請定義「穩定」的判定方式，以及由安全繩承重時的計分。</p></section><section class="item" id="i46">
+<h3><span class="no">46</span>Lift 自主 1.5 倍啞鈴被移動或疊上</h3>
+<div class="loc">原文位置：12.2，<a class="pl" href="rules.html?from=46#p21">p.21</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.2 競賽規則（<a class="pl" href="rules.html?from=46#p21">p.21</a>）</div><div class="qt">機器人從裝載區搬運啞鈴並將其放置在置物台上。若在最後蜂鳴器響起時，啞鈴停留在某層上且由頒獎台而非機器人支撐，即為得分。啞鈴可以堆疊；穩定堆疊中的每個啞鈴皆得分，整個堆疊的分數依其底部啞鈴所在的層數計算。堆疊必須穩定：如果沒有機器人的存在，堆疊中的任何啞鈴會掉落，則整個堆疊不得分。在自主階段放置的啞鈴，其價值為 1.5 倍。</div></div><div class="q"><div class="ql">12.2 計分（<a class="pl" href="rules.html?from=46#p21">p.21</a>）</div><div class="qt">從下表為不同啞鈴數量在不同高度置物台的對應得分表，如果是在自主階段放置的，則乘以 1.5。最高為 120 分。最終分數不會超過 120 分。</div></div></div>
+<p><b>問題：</b>自主階段放上的啞鈴，若在人員操作階段被移到別層、被撞下又放回，或上面疊了人工放的啞鈴，是否仍算 1.5 倍？裁判需要逐顆記錄放置階段。</p>
+<p><b>建議確認：</b>1.5 倍是依放置當下還是最終狀態判定？裁判如何追蹤？</p></section><section class="item" id="i47">
+<h3><span class="no">47</span>Lift「如果沒有機器人的存在」的判定方式</h3>
+<div class="loc">原文位置：12.2，<a class="pl" href="rules.html?from=47#p21">p.21</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.2 競賽規則（<a class="pl" href="rules.html?from=47#p21">p.21</a>）</div><div class="qt">機器人從裝載區搬運啞鈴並將其放置在置物台上。若在最後蜂鳴器響起時，啞鈴停留在某層上且由頒獎台而非機器人支撐，即為得分。啞鈴可以堆疊；穩定堆疊中的每個啞鈴皆得分，整個堆疊的分數依其底部啞鈴所在的層數計算。堆疊必須穩定：如果沒有機器人的存在，堆疊中的任何啞鈴會掉落，則整個堆疊不得分。在自主階段放置的啞鈴，其價值為 1.5 倍。</div></div></div>
+<p><b>問題：</b>蜂鳴器響起時機器人仍接觸啞鈴，裁判是目測推斷，還是把機器人移開後再看？移開時造成掉落由誰負責？</p>
+<p><b>建議確認：</b>請說明終局判定流程。</p></section><section class="item" id="i48">
+<h3><span class="no">48</span>Cycle 控制三球及重複穿門</h3>
+<div class="loc">原文位置：12.3，<a class="pl" href="rules.html?from=48#p23">p.23</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.3 競賽方式（<a class="pl" href="rules.html?from=48#p23">p.23</a>）</div><div class="qt">機器人收集球並透過球門得分。球完全穿過球門開口時即計分。機器人的總進球數沒有限制，但此項目的總得分上限維持 140 分。機器人一次最多只能控制三個球；蓄意趕球或推動超過三個球將被處以輕微罰則。在自主階段得分的球以兩倍分數計分。</div></div><div class="q"><div class="ql">12.3 計分（<a class="pl" href="rules.html?from=48#p23">p.23</a>）</div><div class="qt">分數 = (通過地面得分門球數 x 2) + (通過高得分門球數 x 5)，在自主階段進球者分數以兩倍計分。最高為 140 分。最終分數不會超過 140 分。</div></div></div>
+<p><b>問題：</b>控制、非蓄意碰到第四球、穿門方向、同球重複穿門和回收方式均未明確定義。</p>
+<p><b>建議確認：</b>控制從何時開始？反向或同球再次穿越是否得分？</p></section><section class="item" id="i49">
+<h3><span class="no">49</span>Cycle 用機構把球「送」過球門是否計分</h3>
+<div class="loc">原文位置：12.3，<a class="pl" href="rules.html?from=49#p23">p.23</a>；3.3，<a class="pl" href="rules.html?from=49#p9">p.9</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">3.3 低分門 (Low Goal)（<a class="pl" href="rules.html?from=49#p9">p.9</a>）</div><div class="qt">在「循環」中，地板高度的穿透式球門，每球 2 分。</div></div><div class="q"><div class="ql">3.3 高分門 (High Goal)（<a class="pl" href="rules.html?from=49#p9">p.9</a>）</div><div class="qt">在「循環」中，1.0 公尺高的穿透式球門，每球 5 分。</div></div><div class="q"><div class="ql">12.3 場地與佈局（<a class="pl" href="rules.html?from=49#p23">p.23</a>）</div><div class="qt">在 3.6 m x 3.6 m 的場地內，起始區域對面的場地底邊設有一個開口 40 公分寬放置於地面的正方形得分門，以及一個中心位於 1.0 公尺高、開口直徑 30 公分的圓形得分門。球供應區位於距離球門約 1.8 公尺處。起點區位於裝載區。兩個球門皆為穿透式：球完全穿過開口時即計分。</div></div></div>
+<p><b>問題：</b>規則沒有要求發射。機器人可把手臂伸進或穿過高分門圓環後放球，或直接推球穿過低分門；機構進入球門開口是否允許、這樣進的球算不算分，均未說明。</p>
+<p><b>建議確認：</b>機構可否伸入或穿過球門開口？非發射的進球是否計分？</p></section><section class="item" id="i50">
+<h3><span class="no">50</span>Marksman 壓線、重疊與計分時間</h3>
+<div class="loc">原文位置：3.3，<a class="pl" href="rules.html?from=50#p9">p.9</a>；12.4，<a class="pl" href="rules.html?from=50#p24">p.24-25</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">3.3 靶 (Target)（<a class="pl" href="rules.html?from=50#p9">p.9</a>）</div><div class="qt">在「射手」中，地板上的扁平環形靶。沙包根據其靜止所在的環（超過一半在內）計分。</div></div><div class="q"><div class="ql">12.4 場地與佈局（<a class="pl" href="rules.html?from=50#p24">p.24</a>）</div><div class="qt">在 3.6 m x 3.6 m 的場地內，地板上放置一個直徑 60 公分、具有五個同心圓的扁平環形靶，其圓心距離禁止跨越區 (No-Cross Zone) 界線 2.5 公尺。此距離過遠，無法透過放置沙包得分，因此必須發射、投擲或滑動沙包。環的分數從靶心向外分別為 20、16、12、8 和 4 分。放有 8 個沙包的裝填區位於禁止跨越區後方，也就是起點區所在位置。</div></div><div class="q"><div class="ql">12.4 計分（<a class="pl" href="rules.html?from=50#p25">p.25</a>）</div><div class="qt">分數 = 所有得分沙包的環值總和，自主階段的沙包得分以兩倍計分。最高為 160 分。最終分數不會超過 160 分。</div></div></div>
+<p><b>問題：</b>未說明以單一環帶或圈內累積面積計算；沙包跨多圈、重疊、剛好一半或被撞移時亦不清楚。依工程圖環徑試算：13 cm 圓形沙包即使位置最佳，單一環內最多也只有 57–67%；10 cm 方形為 60–78%。只要稍微偏離環帶中線，就會沒有任何一環超過一半。</p>
+<p><b>建議確認：</b>請提供壓線範例與標準（例如改以「沙包中心所在環」或「接觸到的最高環」計分）；何時記錄最終位置？</p></section><section class="item" id="i51">
+<h3><span class="no">51</span>Marksman 禁止跨越線的判定與罰則</h3>
+<div class="loc">原文位置：3.3，<a class="pl" href="rules.html?from=51#p9">p.9</a>；12.4，<a class="pl" href="rules.html?from=51#p24">p.24</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">3.3 禁止跨越區 (No-Cross Zone)（<a class="pl" href="rules.html?from=51#p9">p.9</a>）</div><div class="qt">在「射手」中，機器人不可跨越的地板界線。接觸地板的零件必須留在界線後；手臂或發射器可在空中伸過界線。</div></div><div class="q"><div class="ql">12.4 競賽規則（<a class="pl" href="rules.html?from=51#p24">p.24</a>）</div><div class="qt">機器人從禁止跨越區後方將沙包投遞到靶上。接觸地板的機器人零件必須留在界線後方；機器人的手臂或發射器可以在空中伸過界線。為了鼓勵駕駛移動，機器人開始回合時最多可持有一個沙包，在人員操作階段，裝填手一次將一個沙包遞給機器人。在自主階段，任何人都不得觸碰機器人或沙包；機器人可自行發射一開始持有的沙包，並從裝填站收集額外的沙包進行發射，全程不得有人力協助。謹慎起見，此項目為規則 7.3-3 的例外，任何發射機構在每次回合開始時必須處於未搭載任何形式能量的狀態；此項目不允許預先拉緊的發射器。在自主階段得分的沙包計算為兩倍。</div></div><div class="q"><div class="ql">7.1-3（<a class="pl" href="rules.html?from=51#p12">p.12</a>）</div><div class="qt">7.1-3 啟動訊號發出後，機器人可展開，但任何水平方向絕不得超過 75 公分，高度絕不得超過 120 公分，且不得有不安全的展開。</div></div></div>
+<p><b>問題：</b>壓在線上算不算越線？越線的處罰（警告、扣分、該發不計、無效回合）未寫。伸過界線的手臂仍受 7.1-3 的 75 cm 水平限制，量測基準也未說明。</p>
+<p><b>建議確認：</b>請說明壓線判定與越線罰則。</p></section><section class="item" id="i52">
+<h3><span class="no">52</span>Marksman 裝填手的權限與「鼓勵駕駛移動」</h3>
+<div class="loc">原文位置：3.3，<a class="pl" href="rules.html?from=52#p9">p.9</a>；12.4，<a class="pl" href="rules.html?from=52#p24">p.24</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.4 競賽規則（<a class="pl" href="rules.html?from=52#p24">p.24</a>）</div><div class="qt">機器人從禁止跨越區後方將沙包投遞到靶上。接觸地板的機器人零件必須留在界線後方；機器人的手臂或發射器可以在空中伸過界線。為了鼓勵駕駛移動，機器人開始回合時最多可持有一個沙包，在人員操作階段，裝填手一次將一個沙包遞給機器人。在自主階段，任何人都不得觸碰機器人或沙包；機器人可自行發射一開始持有的沙包，並從裝填站收集額外的沙包進行發射，全程不得有人力協助。謹慎起見，此項目為規則 7.3-3 的例外，任何發射機構在每次回合開始時必須處於未搭載任何形式能量的狀態；此項目不允許預先拉緊的發射器。在自主階段得分的沙包計算為兩倍。</div></div><div class="q"><div class="ql">3.3 裝填手 (Loader)（<a class="pl" href="rules.html?from=52#p9">p.9</a>）</div><div class="qt">在「射手」中，於人員操作階段一次將一個沙包遞給機器人的一名操作團隊成員。</div></div><div class="q"><div class="ql">10-6（<a class="pl" href="rules.html?from=52#p16">p.16</a>）</div><div class="qt">10-6 回合一旦開始，除非官方人員允許（例如安全停止），否則操作團隊不得接觸機器人。安全停止即結束該回合。</div></div></div>
+<p><b>問題：</b>沒有條文要求機器人在兩次遞送之間移動，機器人可整場停在裝填區旁。裝填手能否把沙包直接放進發射槽、能否在遞送時接觸機器人（10-6）、裝填站上 8 個沙包如何擺放，都未說明。</p>
+<p><b>建議確認：</b>裝填手的合法動作與位置？是否要求機器人每次往返裝填站？</p></section><section class="item" id="i53">
+<h3><span class="no">53</span>開賽預載遊戲物件</h3>
+<div class="loc">原文位置：11.3-2，<a class="pl" href="rules.html?from=53#p18">p.18</a>；12.2-12.4，<a class="pl" href="rules.html?from=53#p21">p.21-24</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">12.4 競賽規則（<a class="pl" href="rules.html?from=53#p24">p.24</a>）</div><div class="qt">機器人從禁止跨越區後方將沙包投遞到靶上。接觸地板的機器人零件必須留在界線後方；機器人的手臂或發射器可以在空中伸過界線。為了鼓勵駕駛移動，機器人開始回合時最多可持有一個沙包，在人員操作階段，裝填手一次將一個沙包遞給機器人。在自主階段，任何人都不得觸碰機器人或沙包；機器人可自行發射一開始持有的沙包，並從裝填站收集額外的沙包進行發射，全程不得有人力協助。謹慎起見，此項目為規則 7.3-3 的例外，任何發射機構在每次回合開始時必須處於未搭載任何形式能量的狀態；此項目不允許預先拉緊的發射器。在自主階段得分的沙包計算為兩倍。</div></div><div class="q"><div class="ql">11.3-2（<a class="pl" href="rules.html?from=53#p18">p.18</a>）</div><div class="qt">11.3-2 將裝在容器內的機器人帶到賽站。回合前，操作團隊將機器人從容器中取出並自行放置在項目的起點區，符合 40 公分起始尺寸，然後後退。在啟動訊號發出時，一名操作團隊成員可按下機器人或操作員控制台上的一個啟動控制鍵來開始自主階段，然後必須退開。若機器人不打算執行自主階段動作，則保持靜止直到人員操作階段即可。</div></div><div class="q"><div class="ql">12.2 競賽規則（<a class="pl" href="rules.html?from=53#p21">p.21</a>）</div><div class="qt">機器人從裝載區搬運啞鈴並將其放置在置物台上。若在最後蜂鳴器響起時，啞鈴停留在某層上且由頒獎台而非機器人支撐，即為得分。啞鈴可以堆疊；穩定堆疊中的每個啞鈴皆得分，整個堆疊的分數依其底部啞鈴所在的層數計算。堆疊必須穩定：如果沒有機器人的存在，堆疊中的任何啞鈴會掉落，則整個堆疊不得分。在自主階段放置的啞鈴，其價值為 1.5 倍。</div></div></div>
+<p><b>問題：</b>Lift 與 Cycle 未明確允許或禁止預載；遊戲物件是否可預置仍需裁判解釋。射手裝填區八個是否包含手上一個也不明。</p>
+<p><b>建議確認：</b>能否預載啞鈴或球？射手預載一個是否算在八個之內？</p></section><section class="item" id="i54">
+<h3><span class="no">54</span>沙包或球被打出場外</h3>
+<div class="loc">原文位置：7.4-2，<a class="pl" href="rules.html?from=54#p13">p.13</a>；12.3，<a class="pl" href="rules.html?from=54#p23">p.23</a>；12.4，<a class="pl" href="rules.html?from=54#p24">p.24</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">7.4-2（<a class="pl" href="rules.html?from=54#p13">p.13</a>）</div><div class="qt">7.4-2 禁止事項：任何意圖或可能損壞場地、遊戲物件或其他機器人的事物；超過低/安全能量或將競賽物件發射出坦地的發射；尖銳或危險的邊緣；高於第 1 類的雷射；會產生危險碎片的材料；汞或危險化學品；煙火或爆炸物；以及任何會干擾活動運作或其他隊伍的無線設備。</div></div><div class="q"><div class="ql">10.1 罰則架構：輕微罰則（<a class="pl" href="rules.html?from=54#p16">p.16</a>）</div><div class="qt">影響：從該回合項目得分中扣除 10 分，或移除受影響的得分。典型觸發條件：短暫意外接觸場地、超過設置時間限制、單一處理不當的競賽物件。</div></div></div>
+<p><b>問題：</b>7.4-2 屬於設計禁止事項；比賽中偶發把沙包或球打出圍牆是否處罰、物件是否放回，未說明。</p>
+<p><b>建議確認：</b>偶發飛出場外如何處理？</p></section><section class="item" id="i55">
+<h3><span class="no">55</span>尺寸、容器與電壓定義</h3>
+<div class="loc">原文位置：7.1-2、7.1-3、7.3-2，<a class="pl" href="rules.html?from=55#p12">p.12</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">7.1-2（<a class="pl" href="rules.html?from=55#p12">p.12</a>）</div><div class="qt">7.1-2 在每回合開始及檢查時，機器人必須能依靠自身放入 40 cm x 40 cm x 40 cm 的立方體中，且無任何部分需由手持保留。每支隊伍需自備一個單邊不大於 40 公分的堅固容器，用於測量尺寸及在回合間裝載機器人。堅固意指容器能自我支撐並在清空時保持形狀和尺寸；當由角落提起時，不能因自身側邊重量而塌陷，且不接受紙板或布料等柔性材料。在難以取得堅固材料的活動中，裁判長可批准使用當地可用材料（例如紙箱）製成的容器。</div></div><div class="q"><div class="ql">7.1-3（<a class="pl" href="rules.html?from=55#p12">p.12</a>）</div><div class="qt">7.1-3 啟動訊號發出後，機器人可展開，但任何水平方向絕不得超過 75 公分，高度絕不得超過 120 公分，且不得有不安全的展開。</div></div><div class="q"><div class="ql">7.3-2（<a class="pl" href="rules.html?from=55#p12">p.12</a>）</div><div class="qt">7.3-2 單一電池的標稱電壓不得超過 24 V，且控制系統必須在標稱 24 V 或以下運行。電池必須是商業製造的，在其額定範圍內使用，無損壞，且安裝牢固，並設有易於觸及的主電源開關或斷路器。允許任何化學成分的電池，但每支隊伍必須在防火充電袋中存放和充電其電池（第 9 節）。</div></div><div class="q"><div class="ql">3.1 起點區 (Starting Zone)（<a class="pl" href="rules.html?from=55#p7">p.7</a>）</div><div class="qt">回合開始前放置機器人的場地標記區域。機器人在此處必須能放入 40 公分的立方體內（第 7 節）。</div></div></div>
+<p><b>問題：</b>內外尺寸、斜向包絡、馬達驅動是否屬控制系統及串聯電池組的認定均不清楚。若容器以外尺寸計，扣掉壁厚後機器人實際須小於 40 cm；起點框正好是 400 x 400 mm，壓線是否算在框內亦未說明。</p>
+<p><b>建議確認：</b>公布量測基準，並明確答覆串聯電池及動力電壓的限制；不能直接推定 48 V 合法。</p></section><section class="item" id="i56">
+<h3><span class="no">56</span>發射器初始能量與安全門檻</h3>
+<div class="loc">原文位置：7.4-2，<a class="pl" href="rules.html?from=56#p13">p.13</a>；12.4，<a class="pl" href="rules.html?from=56#p24">p.24</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">7.4-2（<a class="pl" href="rules.html?from=56#p13">p.13</a>）</div><div class="qt">7.4-2 禁止事項：任何意圖或可能損壞場地、遊戲物件或其他機器人的事物；超過低/安全能量或將競賽物件發射出坦地的發射；尖銳或危險的邊緣；高於第 1 類的雷射；會產生危險碎片的材料；汞或危險化學品；煙火或爆炸物；以及任何會干擾活動運作或其他隊伍的無線設備。</div></div><div class="q"><div class="ql">12.4 競賽規則（<a class="pl" href="rules.html?from=56#p24">p.24</a>）</div><div class="qt">機器人從禁止跨越區後方將沙包投遞到靶上。接觸地板的機器人零件必須留在界線後方；機器人的手臂或發射器可以在空中伸過界線。為了鼓勵駕駛移動，機器人開始回合時最多可持有一個沙包，在人員操作階段，裝填手一次將一個沙包遞給機器人。在自主階段，任何人都不得觸碰機器人或沙包；機器人可自行發射一開始持有的沙包，並從裝填站收集額外的沙包進行發射，全程不得有人力協助。謹慎起見，此項目為規則 7.3-3 的例外，任何發射機構在每次回合開始時必須處於未搭載任何形式能量的狀態；此項目不允許預先拉緊的發射器。在自主階段得分的沙包計算為兩倍。</div></div><div class="q"><div class="ql">7.3-3（<a class="pl" href="rules.html?from=56#p12">p.12</a>）</div><div class="qt">7.3-3 可使用儲存的機械能（彈簧、彈性體等）。儲能裝置可在回合前預先載入，條件是其勢能可在回合期間由機器人自行完全恢復（例如，藉由重新捲起絞盤或重新壓縮彈簧）回合開始前的總勢能必須在回合結束時全部回收到機器人上。裝置預先載入的能量不得超過機器人從其起始狀態所能再生的能量。</div></div></div>
+<p><b>問題：</b>沒有量化的發射安全門檻；初始能量是否包含已充氣氣瓶及供電電池，需結合機構判定。</p>
+<p><b>建議確認：</b>請公布檢查方式，並針對具體彈簧、氣壓、飛輪及電池方案確認。</p></section><section class="item" id="i57">
+<h3><span class="no">57</span>氣動儲氣與液壓的安全要求</h3>
+<div class="loc">原文位置：7.3-6，<a class="pl" href="rules.html?from=57#p13">p.13</a>；8.1，<a class="pl" href="rules.html?from=57#p15">p.15</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">7.3-6（<a class="pl" href="rules.html?from=57#p13">p.13</a>）</div><div class="qt">7.3-6 氣動系統可使用商業組件。機器人上任何位置的最大工作壓力為 60 psi，這低於常見氣動零件的額定值。機器人必須搭載可見的壓力計和洩壓閥。液壓系統（若使用）的運行壓力必須低於 100 psi，並使用不可燃、食品級的液壓油。</div></div><div class="q"><div class="ql">8.1 檢查表（<a class="pl" href="rules.html?from=57#p15">p.15</a>）</div><div class="qt">氣動：充氣時可見壓力計讀數 60 psi 或以下；設有洩壓閥｜規則 7.3-6</div></div></div>
+<p><b>問題：</b>「任何位置」排除高壓儲氣瓶加減壓閥的常見配置，但條文用的是「工作壓力」，儲氣壓力是否也受限並不明確。液壓沒有要求壓力計或洩壓閥，檢查表也沒有液壓項目。</p>
+<p><b>建議確認：</b>儲氣瓶壓力是否也不得超過 60 psi？液壓需要哪些安全配件與檢查？</p></section><section class="item" id="i58">
+<h3><span class="no">58</span>攀登錨點強度沒有驗證標準</h3>
+<div class="loc">原文位置：7.4-3，<a class="pl" href="rules.html?from=58#p13">p.13</a>；8.1，<a class="pl" href="rules.html?from=58#p15">p.15</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">7.4-3（<a class="pl" href="rules.html?from=58#p13">p.13</a>）</div><div class="qt">7.4-3 攀登錨點。機器人必須在靠近其頂部包含一個可觸及的錨點（例如環或吊環螺栓），能夠支撐機器人的全部重量。在每次攀登回合前，官方人員會用登山扣將場館的安全繩連接到此錨點（第 12.5 節）。</div></div><div class="q"><div class="ql">8.1 檢查表（<a class="pl" href="rules.html?from=58#p15">p.15</a>）</div><div class="qt">設有攀登錨點，可觸及且額定負載為機器人全重｜規則 7.4-3</div></div></div>
+<p><b>問題：</b>沒有安全係數或測試方法；機器人墜落時的衝擊負載遠大於靜重。</p>
+<p><b>建議確認：</b>檢查時如何驗證？是否要求額定強度或安全係數？</p></section><section class="item" id="i59">
+<h3><span class="no">59</span>「可能損壞場地」的範圍</h3>
+<div class="loc">原文位置：7.4-2，<a class="pl" href="rules.html?from=59#p13">p.13</a>；10-2，<a class="pl" href="rules.html?from=59#p15">p.15</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">7.4-2（<a class="pl" href="rules.html?from=59#p13">p.13</a>）</div><div class="qt">7.4-2 禁止事項：任何意圖或可能損壞場地、遊戲物件或其他機器人的事物；超過低/安全能量或將競賽物件發射出坦地的發射；尖銳或危險的邊緣；高於第 1 類的雷射；會產生危險碎片的材料；汞或危險化學品；煙火或爆炸物；以及任何會干擾活動運作或其他隊伍的無線設備。</div></div><div class="q"><div class="ql">10-2（<a class="pl" href="rules.html?from=59#p15">p.15</a>）</div><div class="qt">10-2 隊伍和機器人不得蓄意破壞場地、遊戲物件或其他機器人。</div></div></div>
+<p><b>問題：</b>「可能」範圍極廣：夾持攀岩牆的夾爪、高速撞擊 Sprint 端牆、Lift 中把啞鈴摔在置物台上都可能造成損壞。檢查時依何標準判定未說明。</p>
+<p><b>建議確認：</b>請舉例說明哪些機構或行為會被判為「可能損壞」。</p></section><section class="item" id="i60">
+<h3><span class="no">60</span>自主階段可否使用場外運算</h3>
+<div class="loc">原文位置：3.1，<a class="pl" href="rules.html?from=60#p6">p.6</a>；7.3-5，<a class="pl" href="rules.html?from=60#p13">p.13</a>；8-3，<a class="pl" href="rules.html?from=60#p14">p.14</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">3.1 自主階段 (Autonomous Phase)（<a class="pl" href="rules.html?from=60#p6">p.6</a>）</div><div class="qt">回合的前 30 秒，期間機器人僅在自身內建程式或儲存能量的控制下運作，無任何人為輸入。</div></div><div class="q"><div class="ql">8-3（<a class="pl" href="rules.html?from=60#p14">p.14</a>）</div><div class="qt">8-3 維修與重新檢查。在回合之間，隊伍可在其隊伍桌進行輕微的維修和調整，包括使用等效零件替換損壞零件以及更改筆記型電腦上的程式碼。不允許進行重大修改：重大修改是指對機器人配合、外形或功能的任何變更。任何可能影響機器人符合第 7、9 或 10 節（包括尺寸、重量或安全狀態）的變更，皆需在機器人再次參賽前重新檢查。期望隊伍保持競賽精神，不要在回合之間進行完全重新設計。符合性的最終判定由檢查員決定；爭議由裁判長解決。筆記型電腦不屬於機器人的一部分，除了作為操作員控制台外，不得在回合期間控制或協助機器人。</div></div><div class="q"><div class="ql">11.3-3（<a class="pl" href="rules.html?from=60#p18">p.18</a>）</div><div class="qt">11.3-3 在自主階段，任何人都不得觸碰機器人或操作員控制台，也不得在啟動控制後發送任何輸入。機器人靠自身程式或儲存能量運行。違反此規定將取消任何自主階段加分，並可能受到處罰。</div></div><div class="q"><div class="ql">7.3-5（<a class="pl" href="rules.html?from=60#p13">p.13</a>）</div><div class="qt">7.3-5 隊伍自備控制系統。機器人使用單一控制連結：繫繩或單一無線連結。無線控制必須僅在合法功率下使用合法的消費者免授權頻段（例如 2.4 GHz 或 5 GHz）。隊伍有責任確保其連結不會干擾場地或其他隊伍，並能在要求時停用機器人。造成干擾的隊伍必須解決問題，否則將被停用。若使用繫繩，它必須完全鬆弛並拖在機器人後方，且不得連接到任何靜止物體或人員。繫繩不屬於機器人的一部分，不計入重量，在攀登項目中也不計入高度。任何觀察到繫繩拉扯、抬起或穩定機器人的行為皆屬違規，並將被處以輕微罰則；鼓勵使用無線控制。官方人員在攀登項目中連接的安全繩（規則 7.4-3）不屬於本規則規範下的繫繩。自主控制可使用機載處理器或規則 7.3-3 的儲能方法。</div></div></div>
+<p><b>問題：</b>以筆電透過無線連結做影像運算、沒有人為輸入，是否算「自身內建程式」？場邊架設攝影機或定位信標是否允許？</p>
+<p><b>建議確認：</b>自主階段的運算是否必須全在機上？場邊感測器是否允許？</p></section><section class="item" id="i61">
+<h3><span class="no">61</span>平手判定時雙方都未完成 Sprint</h3>
+<div class="loc">原文位置：13-3，<a class="pl" href="rules.html?from=61#p26">p.26</a></div>
+<div class="qs"><div class="qh">原文</div><div class="q"><div class="ql">13-3（<a class="pl" href="rules.html?from=61#p26">p.26</a>）</div><div class="qt">13-3 平手判定，依序為：(1) 其最佳項目得分較高的隊伍獲勝；若仍平手，比較第二佳的項目得分，以此類推；(2) 若仍平手，「短跑」中最佳完成時間較快者獲勝；(3) 若仍平手，由裁判長擲硬幣決定。</div></div><div class="q"><div class="ql">12.1 競賽規則（<a class="pl" href="rules.html?from=61#p20">p.20</a>）</div><div class="qt">計時從啟動訊號開始，直到機器人完全越過終點線，最多到 2 分 30 秒的回合時間結束。必須依序在兩側交替通過四個閘門，且應藉由駛過的方式越過兩個跨欄。錯過閘門、繞過跨欄以及任何重置機器人至上一個通過的閘門皆會罰分，罰分規則如下表所示。若機器人在自主階段自行通過第一個閘門，該隊將獲得 10 分加分。未在回合時間內越過終點線的機器人，其此項目得分為 0 分。</div></div></div>
+<p><b>問題：</b>兩隊 Sprint 都未完成，或一隊未完成時，沒有時間可以比較。</p>
+<p><b>建議確認：</b>未完成者是否視為最慢？雙方都未完成時是否直接擲硬幣？</p></section>
+<h2 id="edits">五、編輯與交叉引用問題</h2><ul class="edits"><li>第 1.3 節，<a class="pl" href="rules.html?from=edits#p5">p.5</a>、第 3.2 節 <a class="pl" href="rules.html?from=edits#p8">p.8</a> 評審定義、第 13-4 條 <a class="pl" href="rules.html?from=edits#p26">p.26</a>：皆引用「第 15 與 16 節」的評審獎項；第 16 節實為 2028 年展望。</li><li>第 2 節，<a class="pl" href="rules.html?from=edits#p6">p.6</a>：違規行為引用第 11 節；罰則架構實際在第 10 節。</li><li>第 3.1 節，<a class="pl" href="rules.html?from=edits#p7">p.7</a>：配對指向第 14 節季後賽，但文件未提供完整季後賽辦法。</li><li>第 3.2 節，<a class="pl" href="rules.html?from=edits#p8">p.8</a>：檢查員驗證「第 8 至 10 節」；第 8-2 條 <a class="pl" href="rules.html?from=edits#p14">p.14</a> 寫核對「第 7、9 和 10 節」。</li><li>第 5-6 條，<a class="pl" href="rules.html?from=edits#p10">p.10</a>：「EFx 活動」為美國版殘留。</li><li>第 6.4 節，<a class="pl" href="rules.html?from=edits#p11">p.11</a>：標題為「替換回合」，6.4-2 內文為「補償回合」。</li><li>第 7.4-2 條，<a class="pl" href="rules.html?from=edits#p13">p.13</a>：「發射出坦地」疑為「發射出場地」。</li><li>第 8.1 節，<a class="pl" href="rules.html?from=edits#p14">p.14</a>：防火充電袋引用 9-2，文件已自行註明應為 9-3。</li><li>第 11.3-1 條，<a class="pl" href="rules.html?from=edits#p18">p.18</a>：「『短跑』和『攀登』皆使用此時段」語意不清；所有項目都是 2 分 30 秒。</li><li>第 12.2 節，<a class="pl" href="rules.html?from=edits#p21">p.21</a>：「置物台」與「頒獎台」混用。</li><li>第 12.5 節，<a class="pl" href="rules.html?from=edits#p25">p.25</a>：「高度綁帶」應為「高度帶」。</li><li>第 14.2 節，<a class="pl" href="rules.html?from=edits#p27">p.27</a>：PODIUM 冠軍依據引用「第 14 節」（自身所在節）；獎金幣別為美元，且「銀牌 500（375 / $125）」符號不一致。</li><li>第 14.3 節，<a class="pl" href="rules.html?from=edits#p27">p.27</a>：評分標準引用第 16 節；實際評分標準在 15.1 節。</li><li>第 15-2 條，<a class="pl" href="rules.html?from=edits#p29">p.29</a>：評審表彰引用「第 15.3 節」；評審表彰在 14.3 節。截止日「活動第一天前 30 天」與半日賽程用語不一致。</li><li>第 15.1 節，<a class="pl" href="rules.html?from=edits#p29">p.29</a>：「跟據」、「清析」為錯字。</li><li>目錄 <a class="pl" href="rules.html?from=edits#p2">p.2</a> 與第 1.2 節 <a class="pl" href="rules.html?from=edits#p4">p.4</a>：「ASME 工程運動會」與「ASME 工程競賽」名稱不一致。</li></ul>
+<h2>資料與限制</h2>
+<p class="small">資料：ASME台灣國內賽中文版規則.pdf（30 頁）；12.1–12.4 工程圖；比賽物件.docx；五個 SLDPRT 場地模型（Ascent 無工程圖）。頁碼使用規則 PDF 印刷頁碼。原文段落由規則 PDF 文字層擷取；表格類條文依欄位整理為「項目｜內容」形式。</p>
+<p class="small">場地幾何依使用者指定以 CAD 模型為準，並參考 SLDPRT 內嵌預覽圖與工程圖等比例量測。Marksman 覆蓋率以數值網格計算。圖面估量不作為精確製造尺寸。</p>
+<p class="small">下載：<a class="pl" href="files/report_with_rules.pdf">報告 PDF（附規則原文與工程圖）</a>｜<a class="pl" href="files/ASME2027_rules_zh.pdf">規則原文 PDF</a></p>
+<footer>本頁為非官方整理，規則以主辦單位公告為準。</footer></div></body></html>
