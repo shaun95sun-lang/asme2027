@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>策略規劃器｜ASME 2027</title>
+<style>
+:root{--ink:#1a1a1a;--mut:#5b5b5b;--acc:#8a1c1c;--lnk:#1f4e8c;--bg:#fff;--soft:#f5f5f2;--line:#ddd;--warn:#8a5a00;
+--auto:#c46a00;--crew:#1f4e8c;--c-drive:#1f4e8c;--c-act:#8a1c1c;--c-wait:#c9c9c4;--c-auto:#fff3c4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:14.5px}
+a{color:var(--lnk)}
+button,select,input{font:inherit}
+nav.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1320px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;font-size:14px;overflow-x:auto;white-space:nowrap}
+nav.top b{color:var(--acc)}
+nav.top a{text-decoration:none;color:var(--mut)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 16px 60px}
+h1{font-size:24px;margin:18px 0 2px;font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
+.sub{color:var(--mut);font-size:13.5px;margin-bottom:10px;max-width:900px}
+.tabs{position:sticky;top:41px;z-index:25;background:var(--bg);display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--ink);padding-top:6px}
+.tabs button{border:1px solid var(--line);border-bottom:0;background:var(--soft);padding:7px 14px;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap;color:var(--mut);font-size:15px}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs .s{font-size:12.5px;opacity:.8;margin-left:4px}
+.subtabs{display:flex;gap:6px;margin:12px 0 10px;align-items:center;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 14px;cursor:pointer;color:var(--mut)}
+.subtabs button[aria-pressed=true]{background:var(--lnk);border-color:var(--lnk);color:#fff}
+.subtabs .refs{font-size:13px;margin-left:auto}
+.subtabs .refs a{margin-left:8px;text-decoration:none}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}
+@media (max-width:1000px){.plan{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h3 small{font-weight:400;color:var(--mut);font-size:12.5px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;font-size:13px;color:var(--mut)}
+.toolbar .sp{flex:1}
+.b{border:1px solid #bbb;background:#fff;border-radius:7px;padding:4px 10px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+.b:hover{border-color:var(--lnk)}
+.b.pri{background:var(--lnk);border-color:var(--lnk);color:#fff}
+.b.dng{color:var(--acc)}
+.b:disabled{opacity:.4;cursor:default}
+.fieldbox{border:1px solid #bbb;border-radius:8px;background:#fbfbf8;position:relative;overflow:hidden}
+.fieldbox svg{display:block;width:100%;height:auto;max-height:68vh;touch-action:none;user-select:none;-webkit-user-select:none}
+.fieldbox .hint{position:absolute;left:8px;bottom:6px;font-size:12px;color:var(--mut);background:rgba(255,255,255,.85);padding:1px 6px;border-radius:4px;pointer-events:none}
+@media (max-width:700px){.fieldbox .hint{position:static;display:block;background:none;padding:4px 8px}}
+.player{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.player .time{font-variant-numeric:tabular-nums;font-size:15px;min-width:110px}
+.player .now{margin-left:auto;font-size:14px}
+.player .now b{font-size:22px;color:var(--acc)}
+.tl{position:relative;height:40px;margin:16px 0 2px;border:1px solid #bbb;border-radius:4px;background:#fafafa;cursor:pointer;touch-action:none}
+.tl .auto{position:absolute;top:0;bottom:0;left:0;width:20%;background:var(--c-auto);pointer-events:none}
+.tl .seg{position:absolute;top:9px;height:20px;pointer-events:none}
+.tl .seg.drive{background:var(--c-drive)}.tl .seg.act{background:var(--c-act)}.tl .seg.wait{background:var(--c-wait)}
+.tl .ev{position:absolute;top:-15px;transform:translateX(-50%);font-size:10.5px;white-space:nowrap;pointer-events:none}
+.tl .ev::after{content:"";position:absolute;left:50%;top:13px;height:28px;border-left:1px solid #444}
+.tl .cur{position:absolute;top:-4px;bottom:-4px;width:2px;background:#e00;pointer-events:none}
+.tlax{position:relative;height:15px;font-size:11px;color:var(--mut)}
+.tlax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tlax span:first-child{transform:none}.tlax span:last-child{transform:translateX(-100%)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut);margin-top:2px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.big .n{font-size:36px;font-weight:800;color:var(--acc);line-height:1}
+.big .of{color:var(--mut)}
+.big .alt{font-size:12.5px;color:var(--warn)}
+ul.bd{list-style:none;padding:0;margin:6px 0 0;font-size:13.5px}
+ul.bd li{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dotted #eee}
+ul.bd li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.warn{font-size:13px;color:var(--warn);background:#fff8e6;border:1px solid #f0d9a0;border-radius:6px;padding:5px 8px;margin:6px 0 0}
+.warn.bad{color:#8a1c1c;background:#fdeeee;border-color:#e8b4b4}
+.duty{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.duty div{background:var(--soft);border-radius:6px;padding:4px 8px;font-size:12px;color:var(--mut)}
+.duty b{display:block;font-size:17px;color:var(--ink)}
+table.steps{width:100%;border-collapse:collapse;font-size:13px}
+table.steps td,table.steps th{padding:4px 5px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+table.steps th{font-size:12px;color:var(--mut);font-weight:600}
+table.steps tr{cursor:pointer}
+table.steps tr.sel td{background:#eef3fb}
+table.steps tr.secrow td{background:var(--soft);font-size:12px;font-weight:700;color:var(--mut);cursor:default}
+table.steps td.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.f{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:3px 0;border-bottom:1px dotted #e6e6e6}
+.f label{font-size:13.5px}
+.f small{display:block;color:var(--mut);font-size:12px;line-height:1.3}
+.f .ctl{display:flex;align-items:center;gap:4px;justify-content:flex-end}
+.f input[type=number]{width:78px;font-size:14px;padding:4px 6px;border:1px solid #bbb;border-radius:6px;text-align:right}
+.f select{font-size:13.5px;padding:4px 6px;border:1px solid #bbb;border-radius:6px;max-width:210px}
+.f input[type=checkbox]{width:18px;height:18px}
+.f .u{font-size:12px;color:var(--mut);min-width:2em}
+.lg{font-size:12.5px;font-weight:700;color:var(--mut);margin:10px 0 2px;letter-spacing:.04em}
+details.cfg summary{cursor:pointer;font-weight:700;font-size:14px}
+details.cfg[open] summary{margin-bottom:4px}
+.stratbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.stratbar select{flex:1;min-width:120px;padding:5px 6px;border:1px solid #bbb;border-radius:6px}
+table.cmp{border-collapse:collapse;width:100%;font-size:13px;margin-top:4px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:4px 6px;text-align:right}
+table.cmp th{background:var(--soft);text-align:center;font-size:12px}
+table.cmp td:first-child{text-align:left}
+table.cmp tr.on td{background:#eef3fb;font-weight:700}
+.info{font-size:12.5px;color:var(--mut);margin-top:4px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media (max-width:900px){.mgrid{grid-template-columns:1fr}}
+table.g{border-collapse:collapse;width:100%;margin:6px 0;font-size:13.5px}
+table.g th,table.g td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+table.g th{background:var(--soft);font-weight:600;font-size:12.5px}
+table.g td input{width:54px;font-size:14px;padding:3px 4px;border:1px solid #bbb;border-radius:5px;text-align:right}
+table.g td.v,table.g .v{color:var(--mut);font-size:11.5px}
+.tot{width:100%;border-collapse:collapse;font-size:15px}
+.tot th,.tot td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.tot td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.tot tr.sum td{border-top:2px solid var(--ink);font-size:18px}
+.bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.notes{font-size:13.5px}
+.notes li{margin:3px 0}
+footer{color:var(--mut);font-size:12.5px;margin-top:30px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+svg text{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif}
+svg .wp{cursor:grab}
+svg .hold{cursor:pointer}
+svg .hold:hover{stroke:#e00;stroke-width:12}
+svg .leg{cursor:copy}
+svg .bot{pointer-events:none}
+#gR{pointer-events:none}
+</style></head><body>
+<nav class="top"><div class="in"><b>ASME 2027</b><a href="./">策略規劃器</a><a href="../rule-search/">條文搜尋</a><a href="../rule-review/">規則疑義整理</a><a href="../rule-review/rules.html">規則原文</a><a href="../rule-review/drawings.html">工程圖</a><a href="../">首頁</a></div></nav>
+<div class="wrap">
+<h1>策略規劃器</h1>
+<div class="sub">參考 FRC 的 PathPlanner：在依 CAD 尺寸繪製的場地上排路徑和動作，按播放看整場 2:30 怎麼跑、每一秒拿幾分、時間花在哪裡。每個項目可以存好幾套策略互相比較，也能把策略用連結分享給隊友。</div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="main"></div>
+<footer>非官方工具。計分依 ASME SDC 台灣賽 11/28 版規則與場地規格公告；場地座標取自主辦單位提供的 SLDPRT（以 SOLIDWORKS API 量測）。行駛時間用梯形速度曲線估算，動作時間依你填的機構參數；規則沒寫清楚的地方做成選項並附疑義條目，正式判定以主辦單位為準。資料只存在這台裝置的瀏覽器。</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
