@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>條文搜尋｜ASME 2027</title>
+<style>
+:root{--ink:#1a1a1a;--mut:#5b5b5b;--acc:#8a1c1c;--lnk:#1f4e8c;--bg:#fff;--soft:#f5f5f2;--line:#ddd;--hl:#fff3c4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Serif TC","Noto Serif CJK TC","PingFang TC","Microsoft JhengHei",serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px}
+nav,.sans,h1,input,button,.chip,.meta,.badge,.idx,th,.note,footer{font-family:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:inherit}
+nav.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:820px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;font-size:14px;overflow-x:auto;white-space:nowrap}
+nav.top b{color:var(--acc)}
+nav.top a{text-decoration:none;color:var(--mut)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 80px}
+h1{font-size:26px;line-height:1.3;margin:22px 0 4px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:14px}
+.search{position:sticky;top:43px;z-index:9;background:var(--bg);padding:8px 0 10px}
+.box{display:flex;align-items:center;border:2px solid var(--ink);border-radius:10px;background:#fff}
+.box input{flex:1;min-width:0;border:0;outline:0;font-size:19px;padding:11px 14px;background:transparent;color:var(--ink)}
+.box button{border:0;background:none;color:var(--mut);font-size:15px;padding:0 14px;cursor:pointer;min-height:44px}
+.box:focus-within{border-color:var(--lnk)}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+.hint kbd{font-family:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--soft);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chip{font-size:13.5px;border:1px solid #9fb3d1;background:#f3f6fb;border-radius:14px;padding:3px 11px;cursor:pointer;color:var(--ink);text-decoration:none}
+.chip:hover{border-color:var(--lnk)}
+.status{font-size:14px;color:var(--mut);margin:14px 0 6px}
+.status b{color:var(--ink)}
+.note{font-size:14px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0}
+.group{font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.08em;margin:26px 0 8px;border-bottom:1px solid var(--line);padding-bottom:3px}
+article{margin:0 0 22px;padding:14px 16px;border:1px solid var(--line);border-radius:10px}
+article.hit{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+article.child{border-style:dashed}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.no{font-family:"Noto Sans TC",sans-serif;font-size:22px;font-weight:700;color:var(--acc)}
+.badge{font-size:12px;border:1px solid currentColor;border-radius:4px;padding:0 5px;color:var(--mut)}
+.ttl{font-size:18px;font-weight:700}
+.meta{font-size:13px;color:var(--mut);margin:2px 0 8px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.meta a{color:var(--lnk);text-decoration:none}
+.meta button{font:inherit;color:var(--lnk);background:none;border:0;padding:0;cursor:pointer}
+.body p{margin:4px 0}
+.body .lb{font-family:"Noto Sans TC",sans-serif;font-weight:700;font-size:14.5px;margin-top:10px}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:13.5px;white-space:nowrap}
+td:first-child{white-space:nowrap}
+mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
+.refs{font-size:14px;margin-top:10px;padding-top:8px;border-top:1px dotted var(--line);color:var(--mut)}
+.refs a{color:var(--lnk);text-decoration:none;margin-right:10px;white-space:nowrap}
+.idx{columns:2;column-gap:28px;font-size:14.5px}
+.idx a{display:block;text-decoration:none;padding:2px 0;break-inside:avoid}
+.idx a .n{display:inline-block;min-width:3.6em;color:var(--acc);font-weight:700}
+.idx a.ch{margin-top:10px;font-weight:700}
+.idx a:hover{color:var(--lnk)}
+.more{font-size:14px;color:var(--mut);text-align:center;margin:10px 0}
+footer{color:var(--mut);font-size:13px;margin-top:40px}
+@media (max-width:560px){.idx{columns:1}.no{font-size:20px}td:first-child{white-space:normal}}
+</style></head><body>
+<nav class="top"><div class="in"><b>ASME 2027</b><a href="./">條文搜尋</a><a href="../rule-review/">規則疑義整理</a><a href="../rule-review/rules.html">規則原文</a><a href="../rule-review/drawings.html">工程圖</a><a href="../">首頁</a></div></nav>
+<div class="wrap">
+<h1>條文搜尋</h1>
+<div class="sub">11/28 版規則，共 <span id="count"></span> 條（含章、節）。可以用條號或關鍵字查。</div>
+<div class="search">
+<div class="box"><input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="輸入條號（13-2、13.2、13之2）或關鍵字" aria-label="搜尋條文"><button id="clear" type="button" aria-label="清除">清除</button></div>
+</div>
+<div class="hint">條號的分隔符號用 <kbd>-</kbd> <kbd>.</kbd> <kbd>之</kbd> 或空白都可以；也能把條號和關鍵字一起輸入，例如「12.1 閘門」。按 <kbd>/</kbd> 跳到搜尋框。</div>
+<div id="out"></div>
+<footer>非官方整理：條文由主辦單位 11/28 公告的規則 PDF 自動擷取，表格已逐字比對原文。如有出入，以<a href="../rule-review/files/ASME2027_rules_zh_1128.pdf">原始 PDF</a> 為準。</footer>
+</div>
+<script id="rules-data" type="application/json">[{"id":"","kind":"","title":"重要須知","page":3,"blocks":[{"p":"官方人員的權力。 本文件中的任何內容皆不能凌駕於賽事官方人員的判斷，或任何場館、地方或機構的安全要求之上。官方人員可隨時停止任何機器人或活動。裁判長擁有現場最終決定權。\n規則問題。 規則將在 ASME SDC 台灣賽粉絲專頁上發布的問答集 (Q&A) 闡明（見第 4 節）。發布的解答為官方解答，對所有隊伍一視同仁。安全至上。 在任何時候，安全都優先於表現與競賽。"}]},{"id":"","kind":"","title":"簡介與宗旨","page":4,"blocks":[{"p":"本節為學生、教職員和指導老師介紹本競賽。具約束力的規則從第 3 節開始。"}]},{"id":"1.1","kind":"節","title":"學生設計競賽 (The Student Design Competition)","page":4,"blocks":[{"p":"在 ASME 學生設計競賽 (SDC) 中，由 ASME 學生組成的隊伍將面臨一個工程問題，從一張白紙開始，最終打造出能在場地上競爭的實體機器人。每個賽季都圍繞一個設計挑戰展開。競賽歡迎所有工程學科參與，並獎勵真正的工程完整歷程：理解需求、產生概念、在限制下建造、測試、改進，以及在壓力下表現。"}]},{"id":"1.2","kind":"節","title":"雙賽季計畫：ASME 工程競賽","page":4,"blocks":[{"p":"2027 (CY2027) 與 2028 (CY2028) 賽季構成了一個兩階段的計畫：ASME 工程競賽。本賽季「PODIUM」為第一階段。這兩個階段的設計是相輔相成的。單一平台。 兩個賽季都使用同一種類型的學生自製機器人參賽。機器人的尺寸、重量和安全規則預計在下個賽季將保持不變（最多只有小幅澄清），因此今年打造的優良平台明年依然合法。鼓勵隊伍打造模組化、可升級的機器人，而不是重新開始。\n五大項目。 每個賽季包含五個計分項目，每一項都有一種適合的工程優勢。在第二階段，部分項目會回歸，部分項目會提高難度回歸，部分項目則是全新的，且至少會有一個項目保留原樣。第二階段的規則將確保全新參賽的隊伍也能具備完全的競爭力。\n由於學生會畢業且參賽名單會變動，本計畫絕不假設任何隊伍或學生會同時參加兩個賽季。"}]},{"id":"1.3","kind":"節","title":"PODIUM 的設計宗旨","page":4,"blocks":[{"p":"PODIUM 是一場多項目競賽，比起單一遊戲，它更像是一場田徑運動會。五個項目分別考驗力量、準確度、速度與敏捷性、吞吐量以及攀爬能力。沒有一台機器人能在所有五項中都表現完美，因此隊伍必須選擇專攻的領域。每個項目的門檻都很低，但上限很高，難度越高的項目分數也越高。總成績是取隊伍在各項目的最高得分總和，且沒有單一項目可以無限刷分，因此具競爭力的隊伍必須在五個項目中都有所表現。計分是客觀且迅速的，裁判在幾秒鐘內就能在場邊計算完畢；設計品質與文件將透過獨立的獎項計畫（第 15 與 16 節）進行表彰，不影響比賽表現的分數。\n簡而言之：短跑考驗速度與敏捷；舉重考驗力量與功率；循環考驗吞吐量與操控；射手考驗準確度與自主性；攀登考驗攀爬與自主性。五個賽站的場地配置如下圖所示（完整尺寸與細節見第 11 節）。"}]},{"id":"2","kind":"章","title":"競賽精神","page":5,"blocks":[{"p":"隊伍、導師、志工和官方人員應秉持以下原則。官方人員可依據第 11 節針對違規行為採取行動。\n追求卓越： 展現您最好的作品與表現。\n獨創性： 鼓勵原創、有充分理據的工程設計。SDC 獎勵理解其機器人為何能運作的隊伍。\n尊重： 尊重競爭對手、志工、裁判和設備。以專業的態度提出異議，並服從官方人員的決定。\n安全： 安全永遠優先於表現。\n體育精神： 努力競爭，然後幫助你身邊的隊伍。場上的對手是場下的隊友。季後賽會將優勢互補的兩支隊伍配對在一起。"}]},{"id":"3","kind":"章","title":"定義","page":6,"blocks":[{"p":"在這些規則中，首字母大寫的術語（中文以粗體表示）具有以下含義。"}]},{"id":"3.1","kind":"節","title":"一般用語","page":6,"blocks":[{"table":{"head":["用語","定義"],"rows":[["機器人 (Robot)","隊伍設計、建造和操作以參與競賽的單一裝置。"],["項目 (Discipline)","五個計分賽事之一：短跑、舉重、循環、射手和攀登。"],["回合 (Run)","單一機器人在單一項目中的一次計分嘗試，包含自主階段及隨後的人員操作階段。每一次回合都計分；沒有練習回合。"],["自主階段 (Autonomous Phase)","回合的前 30 秒，期間機器人僅在自身內建程式或儲存能量的控制下運作，無任何人為輸入。"],["人員操作階段 (Crewed Phase)","自主階段後的 2 分鐘，期間操作團隊使用操作員控制設備操作機器人。"],["操作團隊 (Crew)","回合期間允許在場地旁的最多四名團隊成員。各回合的操作團隊可更換，但必須始終為該隊的註冊成員。"],["操作員控制設備 (Operator Console)","操作團隊用來操作機器人的控制器及相關設備。可以是有線或無線的。由隊伍自備；ASME 不提供控制系統。"],["賽站 (Station)","設置並執行單一項目的區域，包含其場地以及接待、排隊和計分隊伍的相鄰空間。"],["起點區 (Starting Zone)","回合開始前放置機器人的場地標記區域。機器人在此處必須能放入 40 公分的立方體內（第 7 節）。"],["遊戲物件 (Game Object)","用於計分的遊戲物件：啞鈴（舉重）、球（循環）和沙包（射手）。"],["項目得分 (Discipline Score)","機器人在其回合的單一項目中獲得的分數（分數的計算:套用該項目的公式與得分上限）。"],["總得分 (All-Around Score)","隊伍在五個項目中最佳項目得分的總和。"],["隊伍識別 (Team Identifier)","隊伍提供並貼在機器人上的清晰標籤，顯示其註冊的隊伍名稱。ASME 不提供識別標籤。"]]}}]},{"id":"3.2","kind":"節","title":"官方人員","page":7,"blocks":[{"p":"官方人員負責執行競賽中的所有規則，其中只有裁判長有權進行規則解釋及說明，評審僅負責評估工程設計報告"},{"table":{"head":["角色","定義"],"rows":[["官方人員 (Official)","ASME 指定負責營運競賽的任何志工或工作人員。"],["裁判長 (Head Judge)","競賽的資深官方人員，擁有現場關於裁決、安全和日程安排的最終權力。"],["計分人員 (Scoring Official)","在賽站啟動回合、總結項目得分並與操作團隊確認的官方人員。"],["檢查員 (Inspector)","在機器人參賽前，驗證其是否符合第 8 至 10 節規定的官方人員。"],["評審 (Judge)","評估工程設計報告以頒發獎項的志工（第 15 和 16節）。"]]}}]},{"id":"3.3","kind":"節","title":"項目用語","page":8,"blocks":[{"table":{"head":["用語","定義"],"rows":[["閘門 (Gate)","在「短跑」中，機器人必須按順序在兩側交替通過的60 公分寬開口。"],["跨欄 (Hurdle)","在「短跑」中，橫跨賽道的 5 公分高障礙物，機器人應駛過它。"],["重置 (Reset)","在「短跑」中，將停滯或偏離路線的機器人退回其通過的最後一個閘門；每次重置都會帶來扣分（第 12.1節）。"],["重物","在「舉重」中，以兩公升寶特瓶裝入水或沙子製成的重物：輕 (1 kg)、標準 (2 kg) 或 重 (4 kg)。"],["層 (Tier)","在「舉重」中，載物台共有三個高度（20、40、60 公分），從低到高分別有 1、2 、3 倍的獎勵分數乘區。"],["球 (Ball)","在「循環」中，標準塑膠球池球，直徑約 69 mm，中空且柔軟。"],["低分門 (Low Goal)","在「循環」中，地板高度的穿透式球門，每球 2 分。"],["高分門 (High Goal)","在「循環」中，1.0 公尺高的穿透式球門，每球 5分。"],["沙包 (Bean Bag)","在「射手」中，10x10 公分的柔軟正方形沙包，落地後會停留在靜止處。"],["靶 (Target)","在「射手」中，地板上的扁平環形靶。沙包根據其靜止所在的環（超過一半在內）計分。"],["禁止跨越區 (No-Cross Zone)","在「射手」中，機器人不可跨越的地板界線。接觸地板的零件必須留在界線後；手臂或發射器可在空中伸過界線。"],["裝填手 (Loader)","在「射手」中，於人員操作階段一次將一個沙包遞給機器人的一名操作團隊成員。"],["結構 (Structure)","在「攀登」中，機器人攀爬的垂直牆面，裝有橫槓、把手和握桿。機器人可抓握並附著在上面。"],["高度帶 (Height Band)","在「攀登」中，從地板測量到機器人最低點的計分高度（0.5、1.0、1.5 公尺）。"],["頂峰 (Summit)","在「攀登」中的最佳狀態：機器人的最低點保持在 2.0公尺或更高處，且未接觸地板。"]]}}]},{"id":"4","kind":"章","title":"官方通訊與規則問答 (Q&A)","page":9,"blocks":[]},{"id":"4-1","kind":"條","title":"","page":9,"blocks":[{"p":"官方聯絡管道。 規則、場地圖、日程表和所有更新皆會發佈於 ASME SDC台灣國內賽粉絲專頁上。各隊有責任定期查看。"}]},{"id":"4-2","kind":"條","title":"","page":9,"blocks":[{"p":"提問。 隊伍可透過 ASME SDC 台灣國內賽粉絲專頁詢問規則問題。具有普遍重要性的解答將會公佈，以確保所有隊伍獲得相同資訊。"}]},{"id":"5","kind":"章","title":"參賽資格與隊伍","page":9,"blocks":[]},{"id":"5-1","kind":"條","title":"","page":9,"blocks":[{"p":"每隊人數不限。每位成員在比賽時必須是大學部學生。在比賽當天，成員必須尚未取得工程學士或同等學位；尚未完成大學學業的學生（包括社區大學和副學士學位學生）皆符合資格。"}]},{"id":"5-2","kind":"條","title":"","page":9,"blocks":[{"p":"每個學生在該賽季只能為一支隊伍做出貢獻，且不得參與其他隊伍的機器人製作。"}]},{"id":"5-3","kind":"條","title":"","page":9,"blocks":[{"p":"每支隊伍僅使用一台機器人參賽。一所學校可報名多支隊伍，但每支隊伍皆有其專屬的一台機器人。"}]},{"id":"5-4","kind":"條","title":"","page":10,"blocks":[{"p":"每支隊伍需指定一名學生隊長做為與官方人員的聯絡窗口。隊長必須是團隊成員。"}]},{"id":"5-5","kind":"條","title":"","page":10,"blocks":[{"p":"每支隊伍至少有一名記錄在案的教職員或專業導師，於註冊時指定。導師僅提供建議；機器人必須是學生自己的作品。"}]},{"id":"5-6","kind":"條","title":"","page":10,"blocks":[{"p":"隊伍需在公佈的截止日期前，透過網站提前註冊欲參加的 EFx 活動。學生必須在提交所有必要表格後，才能參加活動。"}]},{"id":"6","kind":"章","title":"競賽形式、日程安排與當日運作","page":10,"blocks":[]},{"id":"6.1","kind":"節","title":"賽程","page":10,"blocks":[{"p":"競賽時長將為半日左右。 報到、機器人檢查（第 8 節），並在五個項目中各進行一次回合。結束時，公佈總得分並對隊伍進行排名。\n競賽為單循環賽制，每一個隊伍會所有項目中進行一次比賽。所有項目結束後，每個隊伍會獲得一個總得分，最後將依總得分的高低進行排名。"}]},{"id":"6.2","kind":"節","title":"報到與排程","page":10,"blocks":[]},{"id":"6.2-1","kind":"條","title":"","page":10,"blocks":[{"p":"所有隊伍必須在競賽日程表公佈的時間內完成報到。未在報到時間內完成報到的隊伍將被取消比賽資格。在特殊情況下，裁判長可統一延長所有隊伍的報到時間並公開宣佈；絕不對個別隊伍給予延長。"}]},{"id":"6.2-2","kind":"條","title":"","page":10,"blocks":[{"p":"日程表依據報到名單制定。報到結束後，出席隊伍名單將被隨機排序，以分配各隊完成項目的順序。排程會在報到結束後立即公佈。隊伍必須從當天一開始就完成報到並準備好參賽，因為每一隊都可能被排在第一位。"}]},{"id":"6.2-3","kind":"條","title":"","page":10,"blocks":[{"p":"當呼叫隊伍前往某項目時，若隊伍不在場且未準備好，將被取消該次回合的資格。"}]},{"id":"6.2-4","kind":"條","title":"","page":10,"blocks":[{"p":"檢查整合在排程中：隊伍在其第一個項目之前進行檢查（第 8 節）。"}]},{"id":"6.2-5","kind":"條","title":"","page":10,"blocks":[{"p":"沒有練習回合。每次回合都計分。"}]},{"id":"6.3","kind":"節","title":"回合計時與嘗試","page":11,"blocks":[]},{"id":"6.3-1","kind":"條","title":"","page":11,"blocks":[{"p":"當被呼叫至某項目時，隊伍有 60 秒時間將機器人放置在起點區並準備就緒。若隊伍在 60 秒內未準備好，計分人員仍可開始回合；隊伍必須放置機器人並立即開始，損失的時間不予補償。一個回合為 2 分 30 秒，前30 秒是自主階段，接著是 2 分鐘的人員操作階段。然後清空賽站以供下一隊使用。"}]},{"id":"6.3-2","kind":"條","title":"","page":11,"blocks":[{"p":"每支隊伍在每個項目有一次回合機會，產生該隊的項目得分。如果時間允許，賽事可能會為所有隊伍安排額外回合，在這種情況下，取隊伍在各項目中的最高分。"}]},{"id":"6.4","kind":"節","title":"場地確認與替換回合","page":11,"blocks":[]},{"id":"6.4-1","kind":"條","title":"","page":11,"blocks":[{"p":"在項目的首次回合之前，隊伍可從裁判長指定的觀看區觀看該場地。隊伍在任何時候都不得靠近或觸碰場地。對場地的任何疑慮必須在該項目首次回合開始前提出。一旦首次回合開始，即視為接受場地現況至活動結束，不得因場地狀況重賽。"}]},{"id":"6.4-2","kind":"條","title":"","page":11,"blocks":[{"p":"補償回合僅在計分或計時設備出現明顯故障、明顯的官方人員錯誤，或在特定回合中被證實受到外部無線干擾時提供，由裁判長酌情決定。"}]},{"id":"6.5","kind":"節","title":"確認分數","page":11,"blocks":[]},{"id":"6.5-1","kind":"條","title":"","page":11,"blocks":[{"p":"計分人員在回合結束後立即在賽站加總項目得分，向操作團隊展示，並由他們在離開前確認。一旦確認，或隊伍離開賽站後，分數即為最終決定，不得提出異議。每個賽站皆保留標準計分表，以便在幾秒鐘內完成加總與展示。"}]},{"id":"7","kind":"章","title":"機器人","page":11,"blocks":[{"p":"這些規則定義了合法的機器人，同時保留了 SDC 開放設計的自由。"}]},{"id":"7.1","kind":"節","title":"單一機器人、尺寸與重量","page":11,"blocks":[]},{"id":"7.1-1","kind":"條","title":"","page":11,"blocks":[{"p":"每支隊伍在本賽事中僅能使用一台機器人參賽。"}]},{"id":"7.1-2","kind":"條","title":"","page":11,"blocks":[{"p":"在每回合開始及檢查時，機器人必須能依靠自身放入 40 cm x 40 cm x 40 cm 的立方體中，且無任何部分需由手持保留。每支隊伍需自備一個單邊不大於 40 公分的堅固容器，用於測量尺寸及在回合間裝載機器人。堅固意指容器能自我支撐並在清空時保持形狀和尺寸；當由角落提起時，不能因自身側邊重量而塌陷，且不接受紙板或布料等柔性材料。在難以取得堅固材料的活動中，裁判長可批准使用當地可用材料（例如紙箱）製成的容器。"}]},{"id":"7.1-3","kind":"條","title":"","page":12,"blocks":[{"p":"啟動訊號發出後，機器人可展開，但任何水平方向絕不得超過 75 公分，高度絕不得超過 120 公分，且不得有不安全的展開。"}]},{"id":"7.1-4","kind":"條","title":"","page":12,"blocks":[{"p":"機器人在競賽時的重量不得超過 15 公斤，包括機載電池與儲存空氣。操作員控制台、任何繫繩、工具、備用零件和隊伍的筆記型電腦不計入重量。"}]},{"id":"7.2","kind":"節","title":"材料與設計自由","page":12,"blocks":[]},{"id":"7.2-1","kind":"條","title":"","page":12,"blocks":[{"p":"在確保機器人安全的前提下，隊伍可使用任何材料製成的商業現成零件和客製化加工零件。"}]},{"id":"7.3","kind":"節","title":"動力、能量與控制","page":12,"blocks":[]},{"id":"7.3-1","kind":"條","title":"","page":12,"blocks":[{"p":"機器人由機載電池的電力運行，加上允許的氣動和儲存的機械能。禁止使用任何內燃機、燃料或任何類型的燃燒。"}]},{"id":"7.3-2","kind":"條","title":"","page":12,"blocks":[{"p":"單一電池的標稱電壓不得超過 24 V，且控制系統必須在標稱 24 V 或以下運行。電池必須是商業製造的，在其額定範圍內使用，無損壞，且安裝牢固，並設有易於觸及的主電源開關或斷路器。允許任何化學成分的電池，但每支隊伍必須在防火充電袋中存放和充電其電池（第 9 節）。"}]},{"id":"7.3-3","kind":"條","title":"","page":12,"blocks":[{"p":"可使用儲存的機械能（彈簧、彈性體等）。儲能裝置可在回合前預先載入，條件是其勢能可在回合期間由機器人自行完全恢復（例如，藉由重新捲起絞盤或重新壓縮彈簧）回合開始前的總勢能必須在回合結束時全部回收到機器人上。裝置預先載入的能量不得超過機器人從其起始狀態所能再生的能量。"}]},{"id":"7.3-4","kind":"條","title":"","page":12,"blocks":[{"p":"禁止飛行。禁止任何形式的空中推進，無論是否繫繩。機器人不得使用推力、旋翼、輕於空氣的方法或類似方式。"}]},{"id":"7.3-5","kind":"條","title":"","page":12,"blocks":[{"p":"隊伍自備控制系統。機器人使用單一控制連結：繫繩或單一無線連結。無線控制必須僅在合法功率下使用合法的消費者免授權頻段（例如 2.4 GHz 或5 GHz）。隊伍有責任確保其連結不會干擾場地或其他隊伍，並能在要求時停用機器人。造成干擾的隊伍必須解決問題，否則將被停用。若使用繫繩，它必須完全鬆弛並拖在機器人後方，且不得連接到任何靜止物體或人員。繫繩不屬於機器人的一部分，不計入重量，在攀登項目中也不計入高度。任何觀察到繫繩拉扯、抬起或穩定機器人的行為皆屬違規，並將被處以輕微罰則；鼓勵使用無線控制。官方人員在攀登項目中連接的安全繩（規則 7.4-3）不屬於本規則規範下的繫繩。自主控制可使用機載處理器或規則 7.3-3 的儲能方法。"}]},{"id":"7.3-6","kind":"條","title":"","page":13,"blocks":[{"p":"氣動系統可使用商業組件。機器人上任何位置的最大工作壓力為 60 psi，這低於常見氣動零件的額定值。機器人必須搭載可見的壓力計和洩壓閥。液壓系統（若使用）的運行壓力必須低於 100 psi，並使用不可燃、食品級的液壓油。"}]},{"id":"7.4","kind":"節","title":"標記、必要配件與禁止功能","page":13,"blocks":[]},{"id":"7.4-1","kind":"條","title":"","page":13,"blocks":[{"p":"機器人需清晰展示其隊伍識別，或提供至少 3 cm x 3 cm 的平坦區域，讓官方人員貼上彩色標記（膠帶）"}]},{"id":"7.4-2","kind":"條","title":"","page":13,"blocks":[{"p":"禁止事項：任何意圖或可能損壞場地、遊戲物件或其他機器人的事物；超過低/安全能量或將競賽物件發射出坦地的發射；尖銳或危險的邊緣；高於第1 類的雷射；會產生危險碎片的材料；汞或危險化學品；煙火或爆炸物；以及任何會干擾活動運作或其他隊伍的無線設備。"}]},{"id":"7.4-3","kind":"條","title":"","page":13,"blocks":[{"p":"攀登錨點。機器人必須在靠近其頂部包含一個可觸及的錨點（例如環或吊環螺栓），能夠支撐機器人的全部重量。在每次攀登回合前，官方人員會用登山扣將場館的安全繩連接到此錨點（第 12.5 節）。"}]},{"id":"8","kind":"章","title":"檢查","page":13,"blocks":[]},{"id":"8-1","kind":"條","title":"","page":13,"blocks":[{"p":"每台機器人在首次回合前必須通過檢查。未通過檢查的機器人不得參賽。檢查在隊伍的第一個項目由現場官方人員執行（第 6 節）；每隊預留 5 到 10分鐘。"}]},{"id":"8-2","kind":"條","title":"","page":13,"blocks":[{"p":"檢查將核對第 7、9 和 10 節的項目。以下檢查表為檢查員所使用；隊伍應先自行對照檢查。"}]},{"id":"8-3","kind":"條","title":"","page":13,"blocks":[{"p":"維修與重新檢查。在回合之間，隊伍可在其隊伍桌進行輕微的維修和調整，包括使用等效零件替換損壞零件以及更改筆記型電腦上的程式碼。不允許進行重大修改：重大修改是指對機器人配合、外形或功能的任何變更。任何可能影響機器人符合第 7、9 或 10 節（包括尺寸、重量或安全狀態）的變更，皆需在機器人再次參賽前重新檢查。期望隊伍保持競賽精神，不要在回合之間進行完全重新設計。符合性的最終判定由檢查員決定；爭議由裁判長解決。筆記型電腦不屬於機器人的一部分，除了作為操作員控制台外，不得在回合期間控制或協助機器人。"}]},{"id":"8.1","kind":"節","title":"檢查表","page":14,"blocks":[{"table":{"head":["項目","相關規則"],"rows":[["隊伍僅有一台機器人","規則 7.1-1"],["能依靠自身放入隊伍的 40 x 40 x 40 公分立方體中","規則 7.1-2"],["展開在限制內（寬 75 公分，高 120 公分）","規則 7.1-3"],["競賽時重量 15 公斤或以下","規則 7.1-4"],["僅限電力；無燃燒","規則 7.3-1"],["電池標稱電壓 24 V 或以下；牢固；無損壞；有主開關","規則 7.3-2"],["備有防火充電袋","規則 7.3-2, 9-2 (應為9-3)"],["儲能預載能由機器人自行恢復","規則 7.3-3"],["無飛行或空中推進","規則 7.3-4"],["在免授權頻段的單一控制連結；可停用；繫繩（若有）保持鬆弛","規則 7.3-5"],["氣動：充氣時可見壓力計讀數 60 psi 或以下；設有洩壓閥","規則 7.3-6"],["設有攀登錨點，可觸及且額定負載為機器人全重","規則 7.4-3"],["展示隊伍識別；有平坦區域供貼配對標記","規則 7.4-1"],["無禁止或危險功能；邊緣安全","規則 7.4-2"],["隊伍自備護目鏡，鏡框或鏡片上標有 Z87 或 EN166或等效標記","規則 9-2"]]}}]},{"id":"9","kind":"章","title":"安全","page":15,"blocks":[]},{"id":"9-1","kind":"條","title":"","page":15,"blocks":[{"p":"安全優先於表現與競賽。官方人員可隨時停止任何機器人、回合或活動。"}]},{"id":"9-2","kind":"條","title":"","page":15,"blocks":[{"p":"護目鏡。當維修或操作機器人時，任何人在隊伍與競賽區域內皆必須自備並佩戴安全護目鏡。護目鏡至少必須符合 ANSI/ISEA Z87.1-2020 或 EN 166 衝擊標準。檢查員將檢查鏡框或鏡片上的 Z87.1、Z87+、EN166 或等效標記。ASME 不提供護目鏡。"}]},{"id":"9-3","kind":"條","title":"","page":15,"blocks":[{"p":"電池安全。電池應存放於防火充電袋中並在其中充電，按照製造商指引處理，任何損壞或膨脹的電池需停止使用並立即向裁判長報告。"}]},{"id":"9-4","kind":"條","title":"","page":15,"blocks":[{"p":"每台機器人皆可透過其主開關或控制連結快速安全地停止，且當官方人員要求時，操作團隊必須能停用其機器人。"}]},{"id":"9-5","kind":"條","title":"","page":15,"blocks":[{"p":"在獲得官方人員批准的情況下，機器人僅能在排定的回合期間於場地上操作。在隊伍桌，機器人可通電進行維修和檢查，但不得駕駛。在搬運和運輸過程中，儲存的能量和壓力必須保持在安全狀態。"}]},{"id":"10","kind":"章","title":"行為規範、罰則與比賽進行","page":15,"blocks":[{"p":"這些規則確保比賽安全、公平和專業。"}]},{"id":"10-1","kind":"條","title":"","page":15,"blocks":[{"p":"隨時保持專業行為。"}]},{"id":"10-2","kind":"條","title":"","page":15,"blocks":[{"p":"隊伍和機器人不得蓄意破壞場地、遊戲物件或其他機器人。"}]},{"id":"10-3","kind":"條","title":"","page":15,"blocks":[{"p":"機器人不得干擾其他隊伍的回合或計分。不允許任何形式的防禦。"}]},{"id":"10-4","kind":"條","title":"","page":15,"blocks":[{"p":"當項目要求時（例如「攀登」中的攀爬），機器人可附著或抓握場地結構。機器人絕不得擒抱、附著、推翻或纏繞另一台機器人。"}]},{"id":"10-5","kind":"條","title":"","page":15,"blocks":[{"p":"在回合期間離開場地的機器人，官方人員可能會在該回合剩餘時間內將其停用。"}]},{"id":"10-6","kind":"條","title":"","page":16,"blocks":[{"p":"回合一旦開始，除非官方人員允許（例如安全停止），否則操作團隊不得接觸機器人。安全停止即結束該回合。"}]},{"id":"10-7","kind":"條","title":"","page":16,"blocks":[{"p":"不允許設計唯一目的是迫使對手犯規的策略，以此方式造成的罰則不計入被針對的隊伍。"}]},{"id":"10.1","kind":"節","title":"罰則架構","page":16,"blocks":[{"p":"官方人員會施加適用的最輕罰則，並視需要升級。"},{"table":{"head":["等級","影響","典型觸發條件"],"rows":[["警告 (Warning)","口頭警告，不影響分數。","輕微延遲、操作團隊成員短暫越位、首次小違規。"],["輕微罰則 (Minor Penalty)","從該回合項目得分中扣除 10 分，或移除受影響的得分。","短暫意外接觸場地、超過設置時間限制、單一處理不當的競賽物件。"],["無效回合 (Voided Run)","該回合得 0 分。","不安全操作、對場地或另一隊伍造成重大干擾、在不允許時接觸機器人、離開場地。"],["正式警告 (Formal Warning)","事件記錄中記下正式警告；第二次正式警告將變為比賽取消資格。","重複輕微違規或違反體育道德行為。"],["比賽取消資格 (Match Disqualification)","取消當前回合或比賽資格，得 0 分。","嚴重安全或行為違規，或第二次正式警告。"],["活動取消資格 (Event Disqualification)","從該項目或活動中除名。","嚴重或重複作弊、違反安全或體育道德的違規行為，由裁判長酌情決定。"]]}}]},{"id":"10.1-1","kind":"條","title":"","page":16,"blocks":[{"p":"官方人員在場上做出最終裁決。應在確認分數前（第 6 節）有禮地提出疑慮。不使用重播影像。"}]},{"id":"11","kind":"章","title":"場地、遊戲物件與回合運作方式","page":17,"blocks":[]},{"id":"11.1","kind":"節","title":"場地","page":17,"blocks":[{"p":"每個項目皆設置於專屬賽站，尺寸適合一般體育館或比賽大廳，並在每次活動中以相同方式搭建。「舉重」、「循環」、「射手」和「攀登」皆使用約 3.6 公尺x 3.6 公尺的低矮圍牆場地。「短跑」使用自身賽道，2.0 公尺 x 7.0 公尺，可配置在其他場地旁邊。第 12 節中的各項目包含附有尺寸的圖解及其關鍵尺寸；這些圖解和尺寸是比賽的官方佈局。"}]},{"id":"11.2","kind":"節","title":"遊戲物件","page":17,"blocks":[{"p":"遊戲物件為常見、廉價、全球可購得的物品，選用原則為安全易操作且可承受機器人撞擊。每個賽站皆提供共用供應品。"},{"table":{"head":["元素","用於","規格"],"rows":[["重物","舉重","以2 公升的寶特瓶裝填水或沙子而成的重物，分為三種質量：輕 1 kg、標準 2 kg、重 4 kg，直徑約 15 至 20 公分，依質量標示顏色。"],["球","循環","標準塑膠球池遊戲球，直徑約 69 mm，中空且柔軟，每顆重數克，共25 顆。"],["沙包","射手","10x10 公分的柔軟正方形沙包，重量約 150 克，落地後會停留在靜止處。"]]}}]},{"id":"11.3","kind":"節","title":"回合運作方式","page":18,"blocks":[]},{"id":"11.3-1","kind":"條","title":"","page":18,"blocks":[{"p":"每回合為 2 分 30 秒：30 秒自動控制階段接著 2 分鐘人員操作階段。「短跑」和「攀登」皆使用此時段；「短跑」依時段內的完成時間計分，「攀登」則依最後蜂鳴器響起時的狀態計分。"}]},{"id":"11.3-2","kind":"條","title":"","page":18,"blocks":[{"p":"將裝在容器內的機器人帶到賽站。回合前，操作團隊將機器人從容器中取出並自行放置在項目的起點區，符合 40 公分起始尺寸，然後後退。在啟動訊號發出時，一名操作團隊成員可按下機器人或操作員控制台上的一個啟動控制鍵來開始自主階段，然後必須退開。若機器人不打算執行自主階段動作，則保持靜止直到人員操作階段即可。"}]},{"id":"11.3-3","kind":"條","title":"","page":18,"blocks":[{"p":"在自主階段，任何人都不得觸碰機器人或操作員控制台，也不得在啟動控制後發送任何輸入。機器人靠自身程式或儲存能量運行。違反此規定將取消任何自主階段加分，並可能受到處罰。"}]},{"id":"11.3-4","kind":"條","title":"","page":18,"blocks":[{"p":"當人員操作階段開始時，操作團隊透過操作員控制台操作機器人。"}]},{"id":"11.4","kind":"節","title":"操作團隊 (The Crew)","page":18,"blocks":[]},{"id":"11.4-1","kind":"條","title":"","page":18,"blocks":[{"p":"每回合一支隊伍最多可帶四名操作團隊成員進入場地。各回合之間可以更換成員，但必須始終為該隊的註冊成員。"}]},{"id":"11.4-2","kind":"條","title":"","page":18,"blocks":[{"p":"只有操作團隊成員可在回合期間操作控制台、在允許時處理機器人，或與場邊官方人員交談。歡迎其他團隊成員在場地外歡呼吶喊；鼓勵這種精神。導師和其他非團隊成年人不得在回合期間操作機器人或進行指導。"}]},{"id":"12","kind":"章","title":"五大競賽項目 (The Five Disciplines)","page":18,"blocks":[{"p":"以下列出每個項目的目標、附有尺寸的場地與佈局、競賽方式及計分方式。項目按從最容易入門到最苛刻的順序排列，這也是各項目最高分值的順序。每個項目都有固定的最高分，因此沒有單一項目可以無限得分。"},{"table":{"head":["項目","靈感來源","工程焦點","最高分"],"rows":[["12.1 短跑 (The Sprint)","短跑與場地障礙賽","速度與敏捷","100"],["12.2 舉重 (The Lift)","舉重","力量與功率","120"],["12.3 循環 (The Cycle)","長曲棍球與腰旗美式足球","吞吐量與操控","140"],["12.4 射手 (The Marksman)","射箭","準確度與自主性","160"],["12.5 攀登 (The Ascent)","運動攀登","攀爬與自主性","180"]]}}]},{"id":"12.1","kind":"節","title":"短跑 (The Sprint)","page":19,"blocks":[{"p":"目標： 盡快通過包含閘門和跨欄的賽道。最高可得 100 分。\n場地與佈局：\n一條 2.0 公尺寬、7.0 公尺長的賽道，起點線和終點線相距 7.0 公尺。四個閘門（各為 60 公分寬的開口）沿賽道每隔約 1.4 公尺交替設置在兩側，形成繞錐賽道。閘門開口邊界以膠帶黏貼在地面區隔，機器人可壓在膠帶上，但不可超出膠帶的最外緣，超出者以錯過閘門項目扣分。兩個跨欄（各 60 公分寬，5公分高）交替放置在賽道兩側而非橫跨賽道，因此機器人可選擇駛過跨欄或從開放側繞過。起點區位於起點線。\n競賽規則：\n計時從啟動訊號開始，直到機器人完全越過終點線，最多到 2 分 30 秒的回合時間結束。必須依序在兩側交替通過四個閘門，且應藉由駛過的方式越過兩個跨欄。錯過閘門、繞過跨欄以及任何重置機器人至上一個通過的閘門皆會罰分，罰分規則如下表所示。若機器人在自主階段自行通過第一個閘門，該隊將獲得 10 分加分。未在回合時間內越過終點線的機器人，其此項目得分為 0分。\n計分：\n從 100 分開始。每花費 1 秒完成時間扣除 1 分，並扣除下列罰則。若獲得自主階段加分則加上去。分數絕不低於 0 分，也絕不超過 100 分。"},{"table":{"head":["項目","分數"],"rows":[["每花費1 秒完成時間","減 1 分"],["每錯過一個閘門","減 15 分"],["每個繞過而非越過的跨欄","減 10 分"],["每次重置","減 15 分"],["在自主階段通過第一個閘門","加 10 分"]]}}]},{"id":"12.2","kind":"節","title":"舉重 (The Lift)","page":21,"blocks":[{"p":"目標： 將校準過的重物放置在三個不同高度的置物台上。越重的重物放得越高，得分越多。最高可得 120 分。\n場地與佈局：\n在 3.6 m x 3.6 m 的場地內，一個具有 20 公分、40 公分和 60 公分三個平坦層的置物台靠遠端邊緣站立。每層頂部表面約 40 cm x 40 cm。一個容納重物供應（每種質量至少 6 個）的裝載區位於頒獎台前方 1.0 公尺處。起點區在裝載區後方。\n競賽規則：\n機器人從裝載區搬運重物並將其放置在置物台上。若在最後蜂鳴器響起時，重物停留在某層上且由頒獎台而非機器人支撐，即為得分。重物可以堆疊；穩定堆疊中的每個重物皆得分，整個堆疊的分數依其底部重物所在的層數計算。堆疊必須穩定：如果沒有機器人的存在，堆疊中的任何重物會掉落，則整個堆疊不得分。在自主階段放置的重物，其價值為 1.5 倍。\n計分：\n從下表為不同重物數量在不同高度置物台的對應得分表，如果是在自主階段放置的，則乘以 1.5。最高為 120 分。最終分數不會超過 120 分。"},{"table":{"head":["重物","20cm 置物台(x1)","40cm 置物台(x2)","60cm 置物台(x3)"],"rows":[["輕 (1 kg)","5","10","15"],["標準 (2 kg)","10","20","30"],["重 (4 kg)","20","40","60"]]}}]},{"id":"12.3","kind":"節","title":"循環 (The Cycle)","page":23,"blocks":[{"p":"目標： 收集球並透過球門得分。最高可得 140 分。\n場地與佈局：\n在 3.6 m x 3.6 m 的場地內，起始區域對面的場地底邊設有一個開口 40 公分寬放置於地面的正方形得分門，以及一個中心位於 1.0 公尺高、開口直徑 30公分的圓形得分門。球供應區位於距離球門約 1.8 公尺處。起點區位於裝載區。兩個球門皆為穿透式：球完全穿過開口時即計分。\n競賽方式：\n機器人收集球並透過球門得分。球完全穿過球門開口時即計分。機器人的總進球數沒有限制，但此項目的總得分上限維持140 分。球池內只會有25 顆球，使用完畢後不再補球，且拋出的球不可再次撿取並拋射，意即每個隊伍只有最多25 次射球機會。在自主階段得分的球以兩倍分數計分。\n計分：\n分數 = (通過地面得分門球數 x 2) + (通過高得分門球數 x 5)，在自主階段進球者分數以兩倍計分。最高為 140 分。最終分數不會超過 140 分。"}]},{"id":"12.4","kind":"節","title":"射手 (The Marksman)","page":24,"blocks":[{"p":"目標： 盡可能準確地將沙包降落在環形靶上，由一名裝填手一次餵給一個沙包。最高可得 160 分。\n場地與佈局：\n在 3.6 m x 3.6 m 的場地內，地板上放置一個直徑 60 公分、具有五個同心圓的扁平環形靶，其圓心距離禁止跨越區 (No-Cross Zone) 界線 2.5 公尺。此距離過遠，無法透過放置沙包得分，因此必須發射、投擲或滑動沙包。環的分數從靶心向外分別為 20、16、12、8 和 4 分。放有 8 個沙包的裝填區位於禁止跨越區後方，也就是起點區所在位置。\n競賽規則：\n機器人從禁止跨越區後方將沙包投遞到靶上。接觸地板的機器人零件必須留在界線後方；機器人的手臂或發射器可以在空中伸過界線。為了鼓勵駕駛移動，機器人開始回合時最多可持有一個沙包，在人員操作階段，裝填手一次將一個沙包遞給機器人。在自主階段，任何人都不得觸碰機器人或沙包；機器人可自行發射一開始持有的沙包，並從裝填站收集額外的沙包進行發射，全程不得有人力協助。謹慎起見，此項目為規則 7.3-3 的例外，任何發射機構在每次回合開始時必須處於未搭載任何形式能量的狀態；此項目不允許預先拉緊的發射器。在自主階段得分的沙包計算為兩倍。\n計分：\n分數 = 所有得分沙包的環值總和，自主階段的沙包得分以兩倍計分。最高為160 分。最終分數不會超過 160 分。"}]},{"id":"12.5","kind":"節","title":"攀登 (The Ascent)","page":25,"blocks":[{"p":"目標： 攀爬牆壁。在蜂鳴器響起時，機器人握住的高度越高，得分越多；自行攀爬得分高得多。最高可得 180 分。\n場地與佈局：\n在 3.6 m x 3.6 m 的場地內，遠端邊緣立有一面至少 2.2 公尺高的垂直攀岩牆，牆上裝有橫桿 、把手和握桿，底部有緩衝墊。牆上標記三個高度綁帶(Height Bands)：0.5 公尺、1.0 公尺和 1.5 公尺，從地板測量到機器人最低點。當機器人最低點保持在 2.0 公尺或更高且無任何部分接觸地板時，即達到頂峰 (Summit)。起點區位於牆前方的地板上。\n競賽規則：\n每回合前，官方人員會用登山扣將場館的安全繩夾在機器人的錨點（規則 7.4-3）上；安全繩保持鬆弛，不屬於機器人的一部分，不計入高度，且不得用於輔助攀爬。機器人攀爬牆壁且必須由牆壁支撐，而非地板。在最後蜂鳴器響起時由地板起算至機器人穩定維持住之最低位置所屬的最高高度帶計分，蜂鳴器響起時接觸地板的機器人得 0 分。攀爬是唯一的任務；機器人身上不攜帶任何物品。如果在蜂鳴器響起時握住的最高高度帶是在自主階段首次達到的，則攀登分數乘以 1.5。\n計分：\n依蜂鳴器響起時機器人最低點通過的最高高度帶計分，若該高度於自主階段達到則乘以 1.5。最高為 180 分。最終分數不會超過 180 分。"},{"table":{"head":["蜂鳴器響起時握住的最高處","在人員操作階段達到","在自主階段達到 (x1.5)"],"rows":[["高度帶 1 (0.5 m)","30","45"],["高度帶 2 (1.0 m)","60","90"],["高度帶 3 (1.5 m)","90","135"],["頂峰 (2.0 m 或更高)","120","180"]]}}]},{"id":"13","kind":"章","title":"計分、排名與平手判定","page":26,"blocks":[]},{"id":"13-1","kind":"條","title":"","page":26,"blocks":[{"p":"每個項目皆使用其專屬公式產生項目得分（第 12 節），最高不超過該項目的最高分：短跑 100，舉重 120，循環 140，射手 160，攀登 180。任何項目得分皆不得超過其項目最高分；最高分限制是在所有加分與加分乘區使用之後套用。"}]},{"id":"13-2","kind":"條","title":"","page":26,"blocks":[{"p":"隊伍的總得分 (All-Around Score) 是其在五個項目中最佳項目得分的總和，最高 700 分。隊伍將依總得分進行排序。"}]},{"id":"13-3","kind":"條","title":"","page":26,"blocks":[{"p":"平手判定，依序為：(1) 其最佳項目得分較高的隊伍獲勝；若仍平手，比較第二佳的項目得分，以此類推；(2) 若仍平手，「短跑」中最佳完成時間較快者獲勝；(3) 若仍平手，由裁判長擲硬幣決定。"}]},{"id":"13-4","kind":"條","title":"","page":26,"blocks":[{"p":"分數會隨著當日賽程公佈，並在賽站確認（第 6 節）。"}]},{"id":"14","kind":"章","title":"獎項與表彰","page":27,"blocks":[{"p":"本次競賽僅包含設計競賽一項，以下是各排名獎項。"}]},{"id":"14.1","kind":"節","title":"各排名獎項","page":27,"blocks":[{"p":"第一名：新台幣6 萬\n第二名：新台幣3 萬\n第三名：新台幣2 萬\n佳作：新台幣5 千"}]}]</script>
+<script>
+(function(){
+"use strict";
+var RULES = JSON.parse(document.getElementById("rules-data").textContent);
+var $q = document.getElementById("q"), $out = document.getElementById("out");
+document.getElementById("count").textContent = RULES.length;
+
+// ---------- 前處理 ----------
+function norm(s){ return (s||"").normalize("NFKC").toLowerCase().replace(/臺/g,"台"); }
+function seqOf(id){ return id ? id.split(/[.\-]/).map(Number) : []; }
+var SEP = "[\\s.\\-_/、，,·‧．之]+";
+var NUM_ONLY = new RegExp("^\\d{1,2}(" + SEP + "\\d{1,2})*$");
+var NUM_TOKEN = /^\d{1,2}([.\-之]\d{1,2})*$/;
+
+RULES.forEach(function(r, i){
+  r.i = i;
+  r.seq = seqOf(r.id);
+  var t = [r.id, r.title];
+  r.blocks.forEach(function(b){
+    if (b.p) t.push(b.p);
+    else { t.push(b.table.head.join(" ")); b.table.rows.forEach(function(row){ t.push(row.join(" ")); }); }
+  });
+  r.plain = t.join("\n");
+  r.hay = norm(r.plain);
+});
+var byId = {};
+RULES.forEach(function(r){ if (r.id) byId[r.id] = r; });
+
+function parentChain(r){
+  // 條 6.2-1 → 6 / 6.2；條 13-2 → 13；節 12.1 → 12
+  var out = [], s = r.seq;
+  for (var k = 1; k < s.length; k++){
+    var cand = s.slice(0, k);
+    var hit = RULES.find(function(x){ return x.seq.length === k && x.seq.every(function(v, j){ return v === cand[j]; }) && x.kind !== "條"; });
+    if (hit) out.push(hit);
+  }
+  return out;
+}
+
+// 文中引用：「規則 7.3-3」「第 12.1 節」「第 8 節」
+function refsTo(r){
+  if (!r.id) return [];
+  var esc = r.id.replace(/\./g, "\\.");
+  var re = r.kind === "章"
+    ? new RegExp("第\\s*" + esc + "\\s*(與|和|至|、|節)")
+    : new RegExp("(^|[^\\d.\\-])" + esc + "(?![\\d]|\\.\\d|-\\d)");
+  return RULES.filter(function(x){ return x !== r && re.test(x.plain) && !(x.id && x.id.indexOf(r.id) === 0 && x.seq.length > r.seq.length); });
+}
+
+// ---------- 搜尋 ----------
+function parse(qraw){
+  var q = norm(qraw).trim().replace(/^(第|規則|rule)\s*/, "").replace(/\s*(條|節|章)$/, "").trim();
+  if (!q) return null;
+  if (NUM_ONLY.test(q)) return { ids: [q.split(new RegExp(SEP)).map(Number)], words: [] };
+  var ids = [], words = [];
+  q.split(/\s+/).forEach(function(t){
+    t = t.replace(/^(第|規則)/, "").replace(/(條|節|章)$/, "");
+    if (!t) return;
+    if (NUM_TOKEN.test(t)) ids.push(t.split(/[.\-之]/).map(Number));
+    else words.push(t);
+  });
+  return { ids: ids, words: words };
+}
+function startsWith(a, b){ if (b.length > a.length) return false; for (var i = 0; i < b.length; i++) if (a[i] !== b[i]) return false; return true; }
+function eqSeq(a, b){ return a.length === b.length && startsWith(a, b); }
+function label(seq){ return seq.join("."); }
+
+function run(qraw){
+  var P = parse(qraw);
+  if (!P) return renderHome();
+  var html = "";
+  // 單一條號：精確 + 底下的條文 + 引用
+  if (P.ids.length === 1 && !P.words.length){
+    var s = P.ids[0];
+    var exact = RULES.filter(function(r){ return r.id && eqSeq(r.seq, s); });
+    var kids = RULES.filter(function(r){ return r.id && r.seq.length > s.length && startsWith(r.seq, s); });
+    if (!exact.length && !kids.length){
+      var near = null;
+      for (var k = s.length - 1; k > 0 && !near; k--){
+        near = RULES.find(function(r){ return r.id && eqSeq(r.seq, s.slice(0, k)); });
+      }
+      html += '<div class="status">找不到 <b>' + esc(label(s)) + '</b>。' + (near ? "最接近的是：" : "") + '</div>';
+      if (near) html += card(near, [], "hit") + kidsBlock(near);
+      return show(html);
+    }
+    if (exact.length > 1){
+      html += '<div class="note">「' + esc(qraw.trim()) + '」同時對應 ' + exact.map(function(r){ return "<b>" + r.id + "</b>（" + r.kind + "）"; }).join(" 和 ") + "，兩個都列出來。</div>";
+    }
+    exact.forEach(function(r){ html += card(r, [], "hit", true); });
+    if (kids.length){
+      html += '<div class="group">底下的條文（' + kids.length + '）</div>';
+      kids.forEach(function(r){ html += card(r, [], "child"); });
+    }
+    if (!exact.length) html = '<div class="status">沒有 <b>' + esc(label(s)) + '</b> 這一條本身，以下是它底下的條文：</div>' + html;
+    return show(html);
+  }
+  // 關鍵字（可加條號範圍）。數字不是任何條號的開頭時（例如「1.5 倍」的 1.5），當成一般文字
+  P.ids = P.ids.filter(function(s){
+    var real = RULES.some(function(r){ return r.id && startsWith(r.seq, s); });
+    if (!real) P.words.push(s.join("."));
+    return real;
+  });
+  var hits = RULES.filter(function(r){
+    if (P.ids.length && !P.ids.some(function(s){ return r.id && startsWith(r.seq, s); })) return false;
+    return P.words.every(function(w){ return r.hay.indexOf(w) >= 0; });
+  });
+  hits.sort(function(a, b){ return score(b, P.words) - score(a, P.words) || a.i - b.i; });
+  var scope = P.ids.length ? "在 " + P.ids.map(label).join("、") + " 範圍內" : "";
+  html += '<div class="status">' + scope + (P.words.length ? "含「" + esc(P.words.join(" ")) + "」" : "") + "：<b>" + hits.length + "</b> 筆</div>";
+  if (!hits.length) html += '<div class="note">沒有找到。試試換個說法（例如「重物」而不是「啞鈴」——11/28 版已經改稱重物），或直接輸入條號。</div>';
+  var LIMIT = 60;
+  hits.slice(0, LIMIT).forEach(function(r){ html += card(r, P.words, ""); });
+  if (hits.length > LIMIT) html += '<div class="more">只列出前 ' + LIMIT + ' 筆，請再加一個關鍵字縮小範圍。</div>';
+  show(html);
+}
+function score(r, words){
+  var s = 0, t = norm(r.id + " " + r.title);
+  words.forEach(function(w){ if (t.indexOf(w) >= 0) s += 100; s += r.hay.split(w).length - 1; });
+  return s;
+}
+function kidsBlock(r){
+  var kids = RULES.filter(function(x){ return x.id && x.seq.length > r.seq.length && startsWith(x.seq, r.seq); });
+  return kids.map(function(x){ return card(x, [], "child"); }).join("");
+}
+
+// ---------- 輸出 ----------
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function hl(text, words){
+  var h = esc(text);
+  if (!words || !words.length) return h;
+  // 用 NFKC 後的字串定位，原字串長度一致時才標示（全形數字等少數情形略過）
+  var n = norm(text);
+  if (n.length !== text.length) return h;
+  var marks = [];
+  words.forEach(function(w){ var i = 0; while ((i = n.indexOf(w, i)) >= 0){ marks.push([i, i + w.length]); i += w.length; } });
+  if (!marks.length) return h;
+  marks.sort(function(a, b){ return a[0] - b[0]; });
+  var out = "", pos = 0;
+  marks.forEach(function(m){ if (m[0] < pos) return; out += esc(text.slice(pos, m[0])) + "<mark>" + esc(text.slice(m[0], m[1])) + "</mark>"; pos = m[1]; });
+  return out + esc(text.slice(pos));
+}
+var LABEL = /^[一-鿿]{2,8}：$/;
+function bodyHtml(r, words){
+  return r.blocks.map(function(b){
+    if (b.p != null){
+      return b.p.split("\n").map(function(line){
+        return LABEL.test(line) ? '<p class="lb">' + esc(line) + "</p>" : "<p>" + linkify(hl(line, words)) + "</p>";
+      }).join("");
+    }
+    var t = b.table;
+    return '<div class="tw"><table><thead><tr>' + t.head.map(function(h){ return "<th>" + esc(h) + "</th>"; }).join("") +
+      "</tr></thead><tbody>" + t.rows.map(function(row){ return "<tr>" + row.map(function(c){ return "<td>" + linkify(hl(c, words)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+  }).join("");
+}
+// 文中的「規則 7.3-3」「第 12.1 節」變成可點的連結（只動純文字，不動 <mark>）
+function linkify(h){
+  return h.replace(/(規則\s*)(\d{1,2}(?:\.\d{1,2})?-\d{1,2})|(第\s*)(\d{1,2}(?:\.\d{1,2})?(?:-\d{1,2})?)(\s*節)/g, function(m, a, id1, b, id2, c){
+    var id = id1 || id2;
+    if (!byId[id]) return m;
+    return (a || b) + '<a class="pl" href="?q=' + encodeURIComponent(id) + '" data-q="' + id + '" style="color:var(--lnk)">' + id + "</a>" + (c || "");
+  });
+}
+function card(r, words, cls, withRefs){
+  var chain = parentChain(r).map(function(p){ return p.id + " " + p.title; }).join(" › ");
+  var head = '<div class="head">' +
+    (r.id ? '<span class="no">' + esc(r.id) + "</span>" : "") +
+    (r.kind ? '<span class="badge">' + r.kind + "</span>" : "") +
+    (r.title ? '<span class="ttl">' + hl(r.title, words) + "</span>" : "") + "</div>";
+  var meta = '<div class="meta">' + (chain ? "<span>" + esc(chain) + "</span>" : "") +
+    '<a href="../rule-review/rules.html#p' + r.page + '">原文 p.' + r.page + " ↗</a>" +
+    (r.id ? '<button type="button" data-copy="' + esc(r.id) + '">複製連結</button>' : "") + "</div>";
+  var refs = "";
+  if (withRefs){
+    var rs = refsTo(r);
+    if (rs.length) refs = '<div class="refs">文中引用這條的：' + rs.map(function(x){ return '<a href="?q=' + encodeURIComponent(x.id) + '" data-q="' + esc(x.id) + '">' + esc(x.id || x.title) + (x.title ? " " + esc(x.title) : "") + "</a>"; }).join("") + "</div>";
+  }
+  return '<article class="' + cls + '" id="r-' + esc(r.id || r.title) + '">' + head + meta + '<div class="body">' + bodyHtml(r, words) + "</div>" + refs + "</article>";
+}
+function renderHome(){
+  var ex = ["13-2", "13.2", "10.1", "7.1-3", "12.5", "8之3", "閘門", "罰則", "自主階段", "12.4 沙包"];
+  var html = '<div class="chips">' + ex.map(function(e){ return '<a class="chip" href="?q=' + encodeURIComponent(e) + '" data-q="' + esc(e) + '">' + esc(e) + "</a>"; }).join("") + "</div>";
+  html += '<div class="group">全部條文</div><div class="idx">';
+  RULES.forEach(function(r){
+    var short = r.title || firstSentence(r);
+    html += '<a href="?q=' + encodeURIComponent(r.id || r.title) + '" data-q="' + esc(r.id || r.title) + '"' + (r.kind === "章" || !r.id ? ' class="ch"' : "") + '><span class="n">' + esc(r.id) + "</span>" + esc(short) + "</a>";
+  });
+  show(html + "</div>");
+}
+function firstSentence(r){
+  var b = r.blocks[0]; var t = b && b.p ? b.p : "";
+  t = t.split(/[。：；\n]/)[0];
+  return t.length > 18 ? t.slice(0, 18) + "…" : t;
+}
+function show(html){ $out.innerHTML = html; }
+
+// ---------- 互動 ----------
+var timer;
+function go(q, push){
+  $q.value = q;
+  run(q);
+  var url = q ? "?q=" + encodeURIComponent(q) : location.pathname;
+  history[push ? "pushState" : "replaceState"](null, "", url);
+}
+$q.addEventListener("input", function(){
+  clearTimeout(timer);
+  timer = setTimeout(function(){ go($q.value, false); }, 120);
+});
+document.getElementById("clear").addEventListener("click", function(){ go("", true); $q.focus(); });
+document.addEventListener("click", function(e){
+  var a = e.target.closest("[data-q]");
+  if (a && !e.metaKey && !e.ctrlKey){ e.preventDefault(); go(a.getAttribute("data-q"), true); window.scrollTo(0, 0); return; }
+  var c = e.target.closest("[data-copy]");
+  if (c){
+    var url = location.origin + location.pathname + "?q=" + encodeURIComponent(c.getAttribute("data-copy"));
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ c.textContent = "已複製"; }, function(){ prompt("複製這個連結：", url); });
+    setTimeout(function(){ c.textContent = "複製連結"; }, 1500);
+  }
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "/" && document.activeElement !== $q){ e.preventDefault(); $q.focus(); $q.select(); }
+  if (e.key === "Escape" && document.activeElement === $q){ go("", false); }
+});
+window.addEventListener("popstate", function(){ var q = new URLSearchParams(location.search).get("q") || ""; $q.value = q; run(q); });
+var init = new URLSearchParams(location.search).get("q") || decodeURIComponent(location.hash.slice(1)) || "";
+go(init, false);
+})();
+</script>
+</body></html>
