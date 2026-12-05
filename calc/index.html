@@ -93,6 +93,13 @@ table.mx td.na{background:#eee;color:#aaa}
 table.mx .v{font-size:11.5px;color:var(--mut)}
 table.mx.ov{width:100%}
 table.mx.ov td{font-size:13.5px}
+table.mx.tmx{width:100%}
+table.mx.tmx td,table.mx.tmx th{padding:5px 6px}
+table.mx td.pk{cursor:pointer}
+table.mx td.pk:hover{outline:2px solid var(--lnk);outline-offset:-2px}
+table.mx td.pk.on{outline:3px solid var(--lnk);outline-offset:-3px}
+table.mx tr.sumr td,table.mx tr.sumr th{border-top:2px solid var(--ink)}
+table.mx td[style*="#8a1c1c"] .v{color:#f3d6d6}
 details.notes{margin-top:14px;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--soft)}
 details.notes summary{cursor:pointer;font-weight:700}
 details.notes li{margin:4px 0}
@@ -942,7 +949,7 @@ tabs.appendChild(totBtn);
 var tsec = el("section", { "class": "tab", id: "t-total", role: "tabpanel" });
 tsec.innerHTML = '<div class="thead"><h2>總分 All-Around</h2><span class="cap">上限 700 分</span><span class="refs">' + R("13-2") + R("13-3") + Q(38, "罰則順序") + "</span></div>" +
   '<div class="settings"><div class="f"><label for="penOrder">輕微罰則與項目上限的順序<small>規則只說上限在加分後套用，沒說扣分在前還是在後（' + Q(38) + '）。影響所有項目。</small></label><div class="ctl"><select id="penOrder"><option value="capFirst">先套上限再扣分（較保守）</option><option value="penFirst">先扣分再套上限</option></select></div></div></div>' +
-  '<table class="tot" id="tot"></table><p class="what" style="margin-top:10px">各項目的分數取自各自的「得分計算機」。平手時先比最佳單項，再比第二佳，依此類推；再平手比短跑完成時間（13-3）。</p>';
+  '<table class="tot" id="tot"></table><p class="what" style="margin-top:10px">各項目的分數取自各自的「得分計算機」。平手時先比最佳單項，再比第二佳，依此類推；再平手比短跑完成時間（13-3）。</p><div id="totMx"></div>';
 host.appendChild(tsec);
 var po = tsec.querySelector("#penOrder");
 po.value = S.global.penOrder;
@@ -958,7 +965,46 @@ function renderTotal(){
   });
   t.innerHTML = "<tr><th>項目</th><th></th><th style=\"text-align:right\">得分</th><th></th></tr>" + rows + '<tr class="sum"><td>總分</td><td><div class="bar"><i style="width:' + (sum / 7) + '%"></i></div></td><td class="n">' + fmt(sum, 1) + '</td><td class="n" style="color:var(--mut);font-weight:400">/ 700</td></tr>';
   var ts = document.getElementById("tabscore-total"); if (ts) ts.textContent = fmt(sum, 0);
+  renderTotMx();
 }
+
+// 總分得分矩陣：每個項目選一個情境，看組合出來的總分
+var LV = [["cur", "目前輸入"], ["low", "保守"], ["mid", "中等"], ["high", "積極"], ["max", "滿分"]];
+var SCN = {
+  sprint: { low: [50, "不跑自主，30 秒後手動出發，跑 20 秒"], mid: [65, "自主過 G1 停下，手動在 45 秒完成"], high: [85, "全程自主 15 秒，繞過 1 個跨欄"], max: [100, "全程自主 ≤ 10 秒，全部越過"] },
+  lift: { low: [60, "人員：3 個 2 kg → 40 cm"], mid: [100, "人員：4 kg → 60 cm、4 kg → 40 cm"], high: [120, "自主 4 kg → 60 cm（90）＋人員 2 kg → 60 cm"], max: [120, "自主 2 個 4 kg → 60 cm"] },
+  cycle: { low: [75, "人員 25 顆高分門，命中 60%"], mid: [100, "人員 25 顆高分門，命中 80%"], high: [120, "自主 5 顆＋人員 20 顆，命中 80%"], max: [140, "自主 ≥ 3 顆＋其餘全進高分門"] },
+  mark: { low: [64, "8 發平均 8 分，全在人員階段"], mid: [108, "平均 12 分，自主 1 發"], high: [144, "平均 16 分，自主 1 發"], max: [160, "8 發全中 20 分環"] },
+  asc: { low: [30, "人員階段到帶 1"], mid: [90, "人員階段到帶 3"], high: [135, "自主內到帶 3"], max: [180, "自主內到頂峰"] }
+};
+function renderTotMx(){
+  var box = document.getElementById("totMx"); if (!box) return;
+  S.global.mxPick = S.global.mxPick || {};
+  var pick = S.global.mxPick, sums = {}, chosen = 0;
+  LV.forEach(function(l){ sums[l[0]] = 0; });
+  var h = '<div class="panel mxp" style="margin-top:14px"><h3>得分矩陣：各項目情境 × 總分</h3><p class="what">每一列點一格，選這個項目打算拿到的程度，下方會加出組合總分。「目前輸入」取自各項目的得分計算機；其他情境假設沒有罰則，滑過格子可以看假設內容。</p>';
+  h += '<div class="mxw"><table class="mx tmx"><tr><th>項目</th>' + LV.map(function(l){ return "<th>" + l[1] + "</th>"; }).join("") + '<th>選擇</th></tr>';
+  D.forEach(function(d){
+    var p = pick[d.id] || "cur", cur = scoreOut[d.id] ? scoreOut[d.id].score : 0;
+    h += "<tr><th>" + d.name + '<div class="v">上限 ' + d.cap + "</div></th>";
+    LV.forEach(function(l){
+      var v = l[0] === "cur" ? cur : SCN[d.id][l[0]][0], tip = l[0] === "cur" ? "得分計算機目前的分數" : SCN[d.id][l[0]][1];
+      v = Math.min(v, d.cap); sums[l[0]] += v;
+      var cell = heat(v, d.cap, '<div class="v">' + fmt(100 * v / d.cap, 0) + "%</div>");
+      h += cell.replace("<td ", '<td title="' + esc(tip) + '" data-pick="' + d.id + "|" + l[0] + '" class="pk' + (p === l[0] ? " on" : "") + '" ');
+    });
+    var pv = p === "cur" ? cur : Math.min(SCN[d.id][p][0], d.cap); chosen += pv;
+    h += '<td class="n"><b>' + fmt(pv, 1) + "</b></td></tr>";
+  });
+  h += '<tr class="sumr"><th>總分</th>' + LV.map(function(l){ return heat(sums[l[0]], 700, '<div class="v">' + fmt(sums[l[0]] / 7, 0) + "%</div>"); }).join("") + '<td class="n"><b style="font-size:18px;color:var(--acc)">' + fmt(chosen, 1) + "</b></td></tr></table></div>";
+  var gap = 700 - chosen, worst = D.map(function(d){ var p = pick[d.id] || "cur"; var v = p === "cur" ? (scoreOut[d.id] ? scoreOut[d.id].score : 0) : Math.min(SCN[d.id][p][0], d.cap); return [d, d.cap - v]; }).sort(function(a, b){ return b[1] - a[1]; });
+  h += '<p class="what" style="margin-top:6px">組合總分 <b>' + fmt(chosen, 1) + "</b> / 700，離滿分差 " + fmt(gap, 1) + " 分；差最多的是" + worst.slice(0, 2).filter(function(w){ return w[1] > 0; }).map(function(w){ return "「" + w[0].name + "」" + fmt(w[1], 1) + " 分"; }).join("、") + (gap > 0 ? "。" : "（已全部滿分）。") + "</p></div>";
+  box.innerHTML = h;
+}
+document.addEventListener("click", function(e){
+  var c = e.target.closest("td[data-pick]"); if (!c) return;
+  var k = c.dataset.pick.split("|"); S.global.mxPick = S.global.mxPick || {}; S.global.mxPick[k[0]] = k[1]; save(); renderTotMx();
+});
 
 // ======================================================================
 // 得分矩陣
