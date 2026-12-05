@@ -1,7 +1,1053 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>計算機已併入策略規劃器｜ASME 2027</title>
-<meta name="robots" content="noindex">
-<script>location.replace("../planner/" + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=../planner/">
-</head><body style="font-family:sans-serif;padding:24px">得分與循環時間計算機已併入 <a href="../planner/">策略規劃器</a>。</body></html>
+<title>得分與循環時間計算機｜ASME 2027</title>
+<style>
+:root{--ink:#1a1a1a;--mut:#5b5b5b;--acc:#8a1c1c;--lnk:#1f4e8c;--bg:#fff;--soft:#f5f5f2;--line:#ddd;--warn:#8a5a00;
+--c-drive:#1f4e8c;--c-act:#8a1c1c;--c-wait:#c9c9c4;--c-auto:#fff3c4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:15px}
+a{color:var(--lnk)}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;font-size:14px;overflow-x:auto;white-space:nowrap}
+nav.top b{color:var(--acc)}
+nav.top a{text-decoration:none;color:var(--mut)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 80px}
+h1{font-size:26px;margin:22px 0 4px;font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
+.sub{color:var(--mut);font-size:14px;margin-bottom:12px;max-width:760px}
+.tabs{position:sticky;top:43px;z-index:15;background:var(--bg);display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--ink);padding-top:6px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);border-bottom:0;background:var(--soft);padding:7px 14px;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs button .s{font-size:12.5px;opacity:.8;margin-left:4px}
+section.tab{display:none;padding-top:14px}
+section.tab.on{display:block}
+.thead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:8px}
+.thead h2{margin:0;font-size:22px;font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
+.thead .cap{color:var(--mut);font-size:14px}
+.thead .refs{font-size:13.5px}
+.thead .refs a{margin-right:8px;text-decoration:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;background:#fff}
+.panel h3{margin:0 0 2px;font-size:17px}
+.panel .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.panel .ph button{font:inherit;font-size:13px;background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline}
+.panel .what{font-size:13px;color:var(--mut);margin:0 0 8px}
+fieldset{border:0;padding:0;margin:8px 0 0}
+.lg{font-size:13px;font-weight:700;color:var(--mut);margin:12px 0 2px;letter-spacing:.04em}
+.f{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dotted #e6e6e6}
+.f label{font-size:14.5px}
+.f small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35}
+.f .ctl{display:flex;align-items:center;gap:4px;justify-content:flex-end}
+.f input[type=number]{width:86px;font:inherit;font-size:15px;padding:5px 6px;border:1px solid #bbb;border-radius:6px;text-align:right}
+.f select{font:inherit;font-size:14px;padding:5px 6px;border:1px solid #bbb;border-radius:6px;max-width:220px}
+.f input[type=checkbox]{width:20px;height:20px}
+.f .u{font-size:13px;color:var(--mut);min-width:2.2em}
+table.g{border-collapse:collapse;width:100%;margin:6px 0;font-size:14px}
+table.g th,table.g td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+table.g th{background:var(--soft);font-weight:600;font-size:13px}
+table.g td input{width:56px;font:inherit;font-size:15px;padding:3px 4px;border:1px solid #bbb;border-radius:5px;text-align:right}
+table.g td.v{color:var(--mut);font-size:12px}
+.out{margin-top:12px;border-top:2px solid var(--ink);padding-top:10px}
+.big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.big .n{font-size:40px;font-weight:800;color:var(--acc);line-height:1}
+.big .of{color:var(--mut);font-size:15px}
+.big .alt{font-size:13.5px;color:var(--warn)}
+ul.bd{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+ul.bd li{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dotted #eee}
+ul.bd li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.warn{font-size:13.5px;color:var(--warn);background:#fff8e6;border:1px solid #f0d9a0;border-radius:6px;padding:6px 9px;margin:8px 0 0}
+.ok{font-size:13.5px;color:#1f4f2a;background:#eef7ef;border:1px solid #bcdcc1;border-radius:6px;padding:6px 9px;margin:8px 0 0}
+.tl{position:relative;height:34px;margin:24px 0 4px;border:1px solid #bbb;border-radius:4px;background:#fafafa;overflow:visible}
+.tl .auto{position:absolute;top:0;bottom:0;left:0;width:20%;background:var(--c-auto)}
+.tl .seg{position:absolute;top:6px;height:20px}
+.tl .seg.drive{background:var(--c-drive)}
+.tl .seg.act{background:var(--c-act)}
+.tl .seg.wait{background:var(--c-wait)}
+.tl .ev{position:absolute;top:-16px;transform:translateX(-50%);font-size:10.5px;color:var(--ink);white-space:nowrap}
+.tl .ev::after{content:"";position:absolute;left:50%;top:14px;height:22px;border-left:1px solid var(--ink)}
+.tl .ev.dim{color:#888}.tl .ev.dim::after{border-color:#999}
+.tlax{position:relative;height:16px;font-size:11px;color:var(--mut)}
+.tlax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tlax span:first-child{transform:none}
+.tlax span:last-child{transform:translateX(-100%)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--mut);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-2px}
+.duty{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.duty div{background:var(--soft);border-radius:6px;padding:5px 8px;font-size:12.5px;color:var(--mut)}
+.duty b{display:block;font-size:18px;color:var(--ink)}
+.btn{font:inherit;font-size:14px;border:1px solid var(--lnk);color:var(--lnk);background:#f3f6fb;border-radius:8px;padding:6px 12px;cursor:pointer;margin-top:10px}
+.btn:hover{background:#e6edf7}
+table.cmp{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:8px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:3px 6px;text-align:right}
+table.cmp th{background:var(--soft);text-align:center}
+table.cmp td:first-child{text-align:left}
+table.cmp tr.best td{background:#eef7ef;font-weight:700}
+.mxp{margin-bottom:16px;min-width:0}
+.mxg{margin-top:0}
+.mxw{overflow-x:auto}
+table.mx{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin-top:4px}
+table.mx th,table.mx td{border:1px solid #e3e3e3;padding:3px 6px;text-align:center;min-width:30px}
+table.mx th{background:var(--soft);font-weight:600;font-size:12px;white-space:nowrap}
+table.mx td.na{background:#eee;color:#aaa}
+table.mx .v{font-size:11.5px;color:var(--mut)}
+table.mx.ov{width:100%}
+table.mx.ov td{font-size:13.5px}
+details.notes{margin-top:14px;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--soft)}
+details.notes summary{cursor:pointer;font-weight:700}
+details.notes li{margin:4px 0}
+.settings{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0 14px;background:var(--soft)}
+.tot{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.tot th,.tot td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.tot td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.tot tr.sum td{border-top:2px solid var(--ink);font-size:18px}
+.tot a{text-decoration:none}
+.bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--acc)}
+footer{color:var(--mut);font-size:13px;margin-top:40px}
+</style></head><body>
+<nav class="top"><div class="in"><b>ASME 2027</b><a href="./">計算機</a><a href="../rule-search/">條文搜尋</a><a href="../rule-review/">規則疑義整理</a><a href="../rule-review/rules.html">規則原文</a><a href="../rule-review/drawings.html">工程圖</a><a href="../">首頁</a></div></nav>
+<div class="wrap">
+<h1>得分與循環時間計算機</h1>
+<div class="sub">每個項目有兩個計算機。<b>得分計算機</b>照 11/28 版規則的公式、倍率和上限算分。<b>循環時間計算機</b>用 CAD 量出的場地尺寸加上你填的機器人性能，模擬整場 2 分 30 秒的時間軸，算出每段時間占多少（duty cycle）和預估得分，按一下就能帶入得分計算機。所有輸入會存在這台裝置的瀏覽器裡。</div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="sections"></div>
+<footer>非官方工具。計分依 ASME SDC 台灣賽 11/28 版規則與 11/28 場地規格公告；場地座標取自主辦單位提供的 SLDPRT（以 SOLIDWORKS API 量測）。規則沒寫清楚的地方都做成選項並附上疑義條目，正式判定以主辦單位與裁判長為準。</footer>
+</div>
+<script>
+(function(){
+"use strict";
+// ======================================================================
+// 共用
+// ======================================================================
+var AUTO = 30, END = 150;
+var KEY = "asme2027-calc-v1";
+var S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { S = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function el(tag, attrs, html){ var e = document.createElement(tag); if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function fmt(x, d){ if (!isFinite(x)) return "—"; d = d == null ? 1 : d; var v = Math.round(x * Math.pow(10, d)) / Math.pow(10, d); return v.toFixed(d).replace(/\.0+$/, "").replace(/(\.\d*?)0+$/, "$1"); }
+function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
+function R(id){ return '<a href="../rule-search/?q=' + encodeURIComponent(id) + '">' + id + "</a>"; }
+function Q(n, t){ return '<a href="../rule-review/#i' + n + '">疑義 #' + n + (t ? " " + t : "") + "</a>"; }
+
+// 行駛時間：梯形速度曲線（從靜止加速到 v，再減速到 vEnd）
+function profile(d, v, a, vEnd){
+  vEnd = vEnd == null ? 0 : Math.min(vEnd, v);
+  if (d <= 0) return 0;
+  var d1 = v * v / (2 * a), d3 = (v * v - vEnd * vEnd) / (2 * a);
+  if (d1 + d3 <= d) return v / a + (v - vEnd) / a + (d - d1 - d3) / v;
+  if (vEnd * vEnd >= 2 * a * d) return Math.sqrt(2 * d / a);
+  var vp = Math.sqrt(a * d + vEnd * vEnd / 2);
+  return vp / a + (vp - vEnd) / a;
+}
+function drive(d, v, a){ return profile(d, v, a, 0); }
+function hyp(dx, dy){ return Math.sqrt(dx * dx + dy * dy); }
+
+// 罰則與上限的順序（疑義 #38）
+function finalScore(raw, cap, minor, voided){
+  var order = (S.global && S.global.penOrder) || "capFirst";
+  var a = Math.max(0, Math.min(raw, cap) - 10 * minor);          // 先套上限再扣
+  var b = Math.max(0, Math.min(raw - 10 * minor, cap));           // 先扣再套上限
+  if (voided) return { score: 0, alt: null, raw: raw };
+  var s = order === "capFirst" ? a : b, o = order === "capFirst" ? b : a;
+  return { score: s, alt: o !== s ? o : null, raw: raw };
+}
+
+// ======================================================================
+// 表單產生器
+// ======================================================================
+// 欄位：{k, l(標籤), h(說明), t:'num'|'sel'|'chk', d(預設), u(單位), min, max, step, o:[[值,文字]]}
+function ensure(key, fields){
+  S[key] = S[key] || {};
+  fields.forEach(function(f){
+    if (f.t === "grid"){ S[key][f.k] = S[key][f.k] || {}; return; }
+    if (f.t === "legend") return;
+    if (!(f.k in S[key])) S[key][f.k] = f.d;
+  });
+  return S[key];
+}
+function renderFields(host, key, fields, onChange){
+  var st = ensure(key, fields);
+  var fs = el("fieldset");
+  fields.forEach(function(f){
+    if (f.t === "legend"){ fs.appendChild(el("div", { "class": "lg" }, f.l)); return; }
+    if (f.t === "grid"){ fs.appendChild(gridTable(key, f, onChange)); return; }
+    var row = el("div", { "class": "f" });
+    var id = key + "-" + f.k;
+    row.appendChild(el("label", { "for": id }, f.l + (f.h ? "<small>" + f.h + "</small>" : "")));
+    var ctl = el("div", { "class": "ctl" }), inp;
+    if (f.t === "sel"){
+      inp = el("select", { id: id });
+      f.o.forEach(function(o){ var op = el("option", { value: o[0] }, esc(o[1])); if (String(st[f.k]) === String(o[0])) op.selected = true; inp.appendChild(op); });
+      inp.addEventListener("change", function(){ st[f.k] = inp.value; save(); onChange(); });
+    } else if (f.t === "chk"){
+      inp = el("input", { id: id, type: "checkbox" });
+      inp.checked = !!st[f.k];
+      inp.addEventListener("change", function(){ st[f.k] = inp.checked; save(); onChange(); });
+    } else {
+      inp = el("input", { id: id, type: "number", inputmode: "decimal", step: f.step || "any" });
+      if (f.min != null) inp.min = f.min;
+      if (f.max != null) inp.max = f.max;
+      inp.value = st[f.k];
+      inp.addEventListener("input", function(){ var v = parseFloat(inp.value); st[f.k] = isFinite(v) ? v : 0; save(); onChange(); });
+    }
+    ctl.appendChild(inp);
+    if (f.u) ctl.appendChild(el("span", { "class": "u" }, f.u));
+    row.appendChild(ctl);
+    fs.appendChild(row);
+  });
+  host.appendChild(fs);
+}
+function gridTable(key, f, onChange){
+  var st = S[key][f.k];
+  var wrap = el("div");
+  if (f.l) wrap.appendChild(el("div", { "class": "lg" }, f.l));
+  var t = el("table", { "class": "g" });
+  var h = "<tr><th></th>" + f.cols.map(function(c){ return "<th>" + c[1] + "</th>"; }).join("") + "</tr>";
+  t.innerHTML = h;
+  f.rows.forEach(function(r){
+    var tr = el("tr");
+    tr.appendChild(el("th", null, r[1]));
+    f.cols.forEach(function(c){
+      var td = el("td"), k = r[0] + "|" + c[0];
+      var inp = el("input", { type: "number", inputmode: "numeric", min: 0, step: 1, "aria-label": r[1] + " " + c[1] });
+      inp.value = st[k] || 0;
+      inp.dataset.cell = k;
+      inp.addEventListener("input", function(){ var v = parseInt(inp.value, 10); st[k] = isFinite(v) && v > 0 ? v : 0; save(); onChange(); });
+      td.appendChild(inp);
+      if (f.val) td.appendChild(el("div", { "class": "v" }, f.val(r[0], c[0]) + " 分"));
+      tr.appendChild(td);
+    });
+    t.appendChild(tr);
+  });
+  wrap.appendChild(t);
+  return wrap;
+}
+var PEN = [
+  { t: "legend", l: "罰則" },
+  { k: "minor", l: "輕微罰則次數", h: "每次 −10 分（10.1）", t: "num", d: 0, min: 0, step: 1 },
+  { k: "voided", l: "無效回合", h: "例如離開場地、不安全操作（10.1）", t: "chk", d: false }
+];
+
+// 結果區塊
+function scoreBlock(res, cap, lines, warns){
+  var h = '<div class="big"><span class="n">' + fmt(res.score, 1) + '</span><span class="of">/ ' + cap + " 分</span>";
+  if (res.alt != null) h += '<span class="alt">換另一種罰則順序是 ' + fmt(res.alt, 1) + " 分（" + Q(38) + "）</span>";
+  h += "</div>";
+  if (lines && lines.length) h += '<ul class="bd">' + lines.map(function(l){ return "<li><span>" + l[0] + "</span><span>" + l[1] + "</span></li>"; }).join("") + "</ul>";
+  (warns || []).forEach(function(w){ h += '<div class="warn">' + w + "</div>"; });
+  return h;
+}
+
+// 時間軸：segs [{t0,t1,type}]、evs [{t,label,dim}]
+function timeline(segs, evs){
+  var pct = function(t){ return clamp(t, 0, END) / END * 100; };
+  var h = '<div class="tl"><div class="auto"></div>';
+  segs.forEach(function(s){
+    if (s.t1 <= s.t0) return;
+    h += '<div class="seg ' + s.type + '" style="left:' + pct(s.t0) + "%;width:" + (pct(s.t1) - pct(s.t0)) + '%" title="' + esc((s.label || "") + " " + fmt(s.t0) + "–" + fmt(s.t1) + " 秒") + '"></div>';
+  });
+  // 事件標籤太密時只留一部分
+  var last = -99;
+  evs.forEach(function(e){
+    var p = pct(e.t);
+    if (p - last < 5.5 && !e.force) { h += '<div class="ev dim" style="left:' + p + '%"></div>'; return; }
+    last = p;
+    h += '<div class="ev' + (e.dim ? " dim" : "") + '" style="left:' + p + '%">' + esc(e.label) + "</div>";
+  });
+  h += '</div><div class="tlax">' + [[0, "0"], [30, "30 秒（自主結束）"], [60, "60"], [90, "90"], [120, "120"], [150, "150 秒"]].map(function(x){ return '<span style="left:' + pct(x[0]) + '%">' + x[1] + "</span>"; }).join("") + "</div>";
+  h += '<div class="legend"><span><i style="background:var(--c-drive)"></i>移動</span><span><i style="background:var(--c-act)"></i>取放／發射／攀爬</span><span><i style="background:var(--c-wait)"></i>等待</span><span><i style="background:var(--c-auto);border:1px solid #e5d48a"></i>自主階段</span></div>';
+  return h;
+}
+function dutyStats(segs, until){
+  var sum = { drive: 0, act: 0, wait: 0 };
+  segs.forEach(function(s){ var a = Math.min(s.t1, until) - Math.min(s.t0, until); if (a > 0) sum[s.type] += a; });
+  var tot = until;
+  var idle = Math.max(0, tot - sum.drive - sum.act);
+  return '<div class="duty"><div>移動<b>' + fmt(100 * sum.drive / tot, 0) + '%</b>' + fmt(sum.drive) + ' 秒</div><div>取放／發射／攀爬<b>' + fmt(100 * sum.act / tot, 0) + '%</b>' + fmt(sum.act) + ' 秒</div><div>閒置<b>' + fmt(100 * idle / tot, 0) + '%</b>' + fmt(idle) + " 秒</div></div>" +
+    '<div class="what" style="margin-top:4px">占比以 0～' + fmt(until) + " 秒計算" + (until < END ? "（任務完成或達上限的時間）" : "（整個回合）") + "。</div>";
+}
+
+// ======================================================================
+// 各項目
+// ======================================================================
+var D = [];
+
+// ---------------------------------------------------------------- 短跑
+(function(){
+  // 場地（mm，x 由左到右 0–2000，y 由起點牆往終點 0–7900；取自 ASME_12.1_Sprint.SLDPRT）
+  var START = { x: 1000, y: 200 };
+  var GATES = [
+    { name: "閘門 1", y: 1925, x0: 320, x1: 920 },
+    { name: "閘門 2", y: 3575, x0: 1080, x1: 1680 },
+    { name: "閘門 3", y: 5225, x0: 320, x1: 920 },
+    { name: "閘門 4", y: 6875, x0: 1080, x1: 1680 }
+  ];
+  var HURDLES = [
+    { name: "跨欄 1", y: 2875, x0: 1080, x1: 1680, side: "R" },
+    { name: "跨欄 2", y: 5925, x0: 320, x1: 920, side: "L" }
+  ];
+  var FINISH = 7400, TRACK_END = 7900, W_TRACK = 2000;
+
+  var scoreF = [
+    { k: "finished", l: "在 2:30 內完全越過終點線", h: "沒過線這項 0 分（12.1）", t: "chk", d: true },
+    { k: "time", l: "完成時間", h: "從啟動訊號起算", t: "num", d: 18, u: "秒", min: 0, max: 150, step: 0.1 },
+    { k: "round", l: "計時取整", h: "規則沒寫精度（" + Q(22) + "）", t: "sel", d: "ceil", o: [["ceil", "無條件進位到整秒（保守）"], ["round", "四捨五入到整秒"], ["none", "不取整"]] },
+    { k: "miss", l: "錯過閘門", h: "每個 −15；超出膠帶最外緣也算", t: "num", d: 0, min: 0, max: 4, step: 1 },
+    { k: "hurdle", l: "繞過而非越過的跨欄", h: "每個 −10", t: "num", d: 0, min: 0, max: 2, step: 1 },
+    { k: "reset", l: "重置次數", h: "每次 −15", t: "num", d: 0, min: 0, step: 1 },
+    { k: "bonus", l: "自主階段自行通過第一閘門", h: "+10", t: "chk", d: true }
+  ].concat(PEN);
+
+  var dutyF = [
+    { t: "legend", l: "機器人" },
+    { k: "W", l: "車寬（左右）", t: "num", d: 400, u: "mm", min: 100, max: 750 },
+    { k: "L", l: "車長（前後）", h: "完全過線才停表；終點後只剩 500 mm", t: "num", d: 400, u: "mm", min: 100, max: 750 },
+    { k: "v", l: "最高速度", t: "num", d: 1.5, u: "m/s", min: 0.1, step: 0.1 },
+    { k: "a", l: "加減速度", t: "num", d: 2, u: "m/s²", min: 0.1, step: 0.1 },
+    { k: "t90", l: "每轉 90° 多花的時間", h: "繞閘門時的轉向損失", t: "num", d: 0.4, u: "秒", min: 0, step: 0.1 },
+    { t: "legend", l: "策略" },
+    { k: "mode", l: "自主階段", t: "sel", d: "full", o: [["full", "自主跑完全程"], ["gate1", "自主過第一閘門後停，30 秒後手動"], ["none", "不跑自主，30 秒後才出發"]] },
+    { k: "react", l: "手動接手的反應時間", t: "num", d: 0.5, u: "秒", min: 0, step: 0.1 },
+    { k: "hmode", l: "跨欄", t: "sel", d: "best", o: [["best", "自動挑分數最高的走法"], ["over", "兩個都越過"], ["around", "兩個都繞過（各 −10）"]] },
+    { k: "overRule", l: "「越過」的判定", h: "規則沒定義（" + Q(23) + "）", t: "sel", d: "whole", o: [["whole", "整台車寬都在跨欄 60 cm 內"], ["any", "車身任一部分壓過即可"]] },
+    { k: "brake", l: "過線後要在終點區內停下", h: "限制過線速度，免得衝出場地（" + Q(20) + "）", t: "chk", d: true }
+  ];
+
+  function interval(x0, x1, W, over, overRule){
+    if (over === "gate" || (over && overRule === "whole")) return [x0 + W / 2, x1 - W / 2];
+    if (over) return [Math.max(W / 2, x0 - W / 2 + 10), Math.min(W_TRACK - W / 2, x1 + W / 2 - 10)];
+    return null;
+  }
+  function plan(p, h1over, h2over){
+    var W = p.W, cons = [], warns = [];
+    var items = [];
+    GATES.forEach(function(g){ items.push({ y: g.y, iv: interval(g.x0, g.x1, W, "gate"), name: g.name, kind: "gate" }); });
+    HURDLES.forEach(function(h, i){
+      var over = i === 0 ? h1over : h2over, iv;
+      if (over) iv = interval(h.x0, h.x1, W, true, p.overRule);
+      else iv = h.side === "R" ? [W / 2, h.x0 - W / 2] : [h.x1 + W / 2, W_TRACK - W / 2];
+      items.push({ y: h.y, iv: iv, name: h.name + (over ? "（越過）" : "（繞過）"), kind: "hurdle", over: over });
+    });
+    items.sort(function(a, b){ return a.y - b.y; });
+    var bad = items.filter(function(it){ return it.iv[0] > it.iv[1]; });
+    if (bad.length) return { impossible: bad.map(function(b){ return b.name; }).join("、") };
+    var endY = FINISH + p.L / 2;
+    var pts = [START].concat(items.map(function(it){ return { x: (it.iv[0] + it.iv[1]) / 2, y: it.y, it: it }; }), [{ x: 1000, y: endY, fin: true }]);
+    // 最短路徑：反覆把每個點移到前後兩點連線上，再夾回允許範圍
+    for (var iter = 0; iter < 400; iter++){
+      for (var i = 1; i < pts.length; i++){
+        var P = pts[i - 1], N = pts[i + 1], C = pts[i], lo, hi;
+        if (C.fin){ lo = W / 2; hi = W_TRACK - W / 2; C.x = clamp(P.x, lo, hi); continue; }
+        var x = P.x + (N.x - P.x) * (C.y - P.y) / (N.y - P.y);
+        C.x = clamp(x, C.it.iv[0], C.it.iv[1]);
+      }
+    }
+    var L = 0, turn = 0, cum = [0];
+    for (var j = 1; j < pts.length; j++){ L += hyp(pts[j].x - pts[j - 1].x, pts[j].y - pts[j - 1].y); cum.push(L); }
+    for (var k = 1; k < pts.length - 1; k++){
+      var a1 = Math.atan2(pts[k].x - pts[k - 1].x, pts[k].y - pts[k - 1].y), a2 = Math.atan2(pts[k + 1].x - pts[k].x, pts[k + 1].y - pts[k].y);
+      turn += Math.abs(a2 - a1) * 180 / Math.PI;
+    }
+    return { pts: pts, L: L / 1000, turn: turn, cum: cum.map(function(c){ return c / 1000; }), around: (h1over ? 0 : 1) + (h2over ? 0 : 1) };
+  }
+  function roundT(t, mode){ return mode === "ceil" ? Math.ceil(t - 1e-9) : mode === "round" ? Math.round(t) : t; }
+  function evalPlan(p, pl){
+    var room = (TRACK_END - FINISH - p.L) / 1000;
+    var vf = p.v;
+    if (p.brake) vf = room > 0 ? Math.min(p.v, Math.sqrt(2 * p.a * room)) : 0;
+    var tTurn = pl.turn / 90 * p.t90;
+    var tRun = profile(pl.L, p.v, p.a, vf) + tTurn;
+    var s1 = pl.cum[1];                                   // 起點到閘門 1
+    var t1 = (s1 <= p.v * p.v / (2 * p.a) ? Math.sqrt(2 * s1 / p.a) : s1 / p.v + p.v / (2 * p.a)) + (pl.turn > 0 ? 0 : 0);
+    var start = 0, fin, bonus = false, segs = [], tGate1;
+    if (p.mode === "none"){
+      start = AUTO + p.react; fin = start + tRun;
+      segs.push({ t0: 0, t1: start, type: "wait", label: "等待手動" }, { t0: start, t1: fin, type: "drive", label: "行駛" });
+      tGate1 = start + t1;
+    } else if (p.mode === "gate1"){
+      var stop = t1 + p.v / (2 * p.a);
+      var rest = profile(pl.L - s1, p.v, p.a, vf) + tTurn * (1 - s1 / pl.L);
+      var resume = Math.max(stop, AUTO + p.react);
+      fin = resume + rest; tGate1 = t1; bonus = t1 <= AUTO;
+      segs.push({ t0: 0, t1: stop, type: "drive", label: "自主到閘門 1" }, { t0: stop, t1: resume, type: "wait", label: "等手動" }, { t0: resume, t1: fin, type: "drive", label: "手動行駛" });
+    } else {
+      fin = tRun; tGate1 = t1; bonus = t1 <= AUTO;
+      segs.push({ t0: 0, t1: fin, type: "drive", label: "自主行駛" });
+    }
+    var T = roundT(fin, (S.sprintScore && S.sprintScore.round) || "ceil");
+    var raw = fin > END ? 0 : clamp(100 - T - 10 * pl.around + (bonus ? 10 : 0), 0, 100);
+    // 事件時間：依路徑長度比例估
+    var evs = [];
+    pl.pts.forEach(function(pt, i){
+      if (!pt.it && !pt.fin) return;
+      var tt;
+      if (p.mode === "full") tt = fin * pl.cum[i] / pl.L;
+      else if (p.mode === "none") tt = (AUTO + p.react) + tRun * pl.cum[i] / pl.L;
+      else tt = i === 1 ? t1 : (fin - (fin - Math.max(t1 + p.v / (2 * p.a), AUTO + p.react)) * (pl.L - pl.cum[i]) / (pl.L - s1));
+      evs.push({ t: tt, label: pt.fin ? "終點" : pt.it.kind === "gate" ? "G" + pt.it.name.slice(-1) : "H" + pt.it.name.slice(3, 4), force: pt.fin });
+    });
+    return { fin: fin, T: T, raw: raw, bonus: bonus, vf: vf, room: room, segs: segs, evs: evs, tGate1: tGate1 };
+  }
+  function computeDuty(){
+    var p = S.sprintDuty, warns = [];
+    var combos = p.hmode === "best" ? [[true, true], [true, false], [false, true], [false, false]] : p.hmode === "over" ? [[true, true]] : [[false, false]];
+    var rows = combos.map(function(c){
+      var pl = plan(p, c[0], c[1]);
+      if (pl.impossible) return { c: c, impossible: pl.impossible };
+      return { c: c, pl: pl, r: evalPlan(p, pl) };
+    });
+    var ok = rows.filter(function(r){ return !r.impossible; });
+    if (!ok.length) return { html: '<div class="warn">這個車寬過不了：' + esc(rows[0].impossible) + "。閘門開口只有 600 mm，整台車要在膠帶內。</div>" };
+    ok.sort(function(a, b){ return b.r.raw - a.r.raw || a.r.fin - b.r.fin; });
+    var best = ok[0], r = best.r;
+    if (p.W > 600) warns.push("車寬超過閘門開口 600 mm。");
+    if (r.room <= 0) warns.push("車長 " + p.L + " mm ≥ 終點後的 500 mm：車尾完全過線時，車頭已經超出賽道邊界。");
+    else if (p.brake && r.vf < p.v) warns.push("為了在終點後 " + fmt(r.room * 1000, 0) + " mm 內停下，過線速度要壓到 " + fmt(r.vf, 2) + " m/s 以下（最高速 " + p.v + " m/s）。");
+    if (!p.brake){ var need = p.v * p.v / (2 * p.a); if (need > r.room) warns.push("以 " + p.v + " m/s 過線需要 " + fmt(need * 1000, 0) + " mm 煞車，但終點後只剩 " + fmt(r.room * 1000, 0) + " mm，會衝出賽道（" + Q(20) + "）。"); }
+    if (r.fin > END) warns.push("超過 150 秒，這項 0 分。");
+    var lines = [
+      ["路徑長度", fmt(best.pl.L, 2) + " m"],
+      ["累計轉向", fmt(best.pl.turn, 0) + "°"],
+      ["到閘門 1", fmt(r.tGate1) + " 秒" + (r.bonus ? "（自主內，+10）" : "")],
+      ["完成時間", fmt(r.fin, 2) + " 秒 → 計 " + fmt(r.T, 2) + " 秒"],
+      ["跨欄", best.c.map(function(o, i){ return "H" + (i + 1) + (o ? "越過" : "繞過"); }).join("、") + (best.pl.around ? "（−" + 10 * best.pl.around + "）" : "")]
+    ];
+    // 100 − T + 加分 − 跨欄扣分 ≥ 100  →  T ≤ 加分 − 跨欄扣分
+    var tFull = (r.bonus ? 10 : 0) - 10 * best.pl.around;
+    lines.push(["拿滿 100 分需要", tFull > 0 ? "計時 ≤ " + tFull + " 秒" : "這個走法拿不到滿分"]);
+    var h = scoreBlock({ score: r.raw, alt: null }, 100, lines, warns);
+    if (rows.length > 1){
+      h += '<table class="cmp"><tr><th>跨欄 1 / 2</th><th>路徑 m</th><th>完成 秒</th><th>預估分</th></tr>' + rows.map(function(x){
+        if (x.impossible) return "<tr><td>" + (x.c[0] ? "越過" : "繞過") + " / " + (x.c[1] ? "越過" : "繞過") + '</td><td colspan="3">車寬過不了</td></tr>';
+        return "<tr" + (x === best ? ' class="best"' : "") + "><td>" + (x.c[0] ? "越過" : "繞過") + " / " + (x.c[1] ? "越過" : "繞過") + "</td><td>" + fmt(x.pl.L, 2) + "</td><td>" + fmt(x.r.fin, 2) + "</td><td>" + fmt(x.r.raw) + "</td></tr>";
+      }).join("") + "</table>";
+    }
+    h += timeline(r.segs, r.evs) + dutyStats(r.segs, Math.min(END, r.fin));
+    return { html: h, fill: { finished: r.fin <= END, time: Math.round(r.fin * 100) / 100, hurdle: best.pl.around, bonus: r.bonus, miss: 0, reset: 0 } };
+  }
+  function computeScore(){
+    var p = S.sprintScore, warns = [];
+    var T = roundT(p.time, p.round);
+    var raw = !p.finished || p.time > END ? 0 : clamp(100 - T - 15 * p.miss - 10 * p.hurdle - 15 * p.reset + (p.bonus ? 10 : 0), 0, 100);
+    if (p.finished && p.time > END) warns.push("超過 150 秒視為未完成，0 分。");
+    var res = finalScore(raw, 100, p.minor, p.voided);
+    var lines = [["起始", "100"], ["完成時間 " + fmt(T, 2) + " 秒", "−" + fmt(T, 2)]];
+    if (p.miss) lines.push(["錯過閘門 × " + p.miss, "−" + 15 * p.miss]);
+    if (p.hurdle) lines.push(["繞過跨欄 × " + p.hurdle, "−" + 10 * p.hurdle]);
+    if (p.reset) lines.push(["重置 × " + p.reset, "−" + 15 * p.reset]);
+    if (p.bonus) lines.push(["自主通過第一閘門", "+10"]);
+    lines.push(["項目分（0～100 之間）", fmt(raw, 2)]);
+    if (p.minor) lines.push(["輕微罰則 × " + p.minor, "−" + 10 * p.minor]);
+    if (!p.finished) lines = [["未在時限內完全過線", "0"]];
+    return { res: res, html: scoreBlock(res, 100, lines, warns) };
+  }
+  D.push({ id: "sprint", name: "短跑", en: "Sprint", cap: 100, scoreKey: "sprintScore", dutyKey: "sprintDuty", scoreF: scoreF, dutyF: dutyF,
+    computeScore: computeScore, computeDuty: computeDuty,
+    refs: [R("12.1"), R("13-1"), Q(10, "終點緩衝"), Q(22, "計時精度"), Q(23, "跨欄判定")],
+    dutyWhat: "用閘門與跨欄的實際座標算出最短的繞錐路徑，再用梯形速度曲線加上轉向損失算完成時間。設定成「自動挑」時，會比較四種跨欄走法（越過或繞過）各自的分數。",
+    notes: [
+      "閘門中心距起點牆 1925、3575、5225、6875 mm，左右交替；閘門開口 600 mm，整台車要在膠帶範圍內（12.1，11/28 公告）。",
+      "跨欄在 2875 mm（右側）和 5925 mm（左側），各 600 mm 寬。這兩個跨欄剛好擋在最自然的繞錐路線上，「越過」怎麼判定會直接影響 10 分（" + Q(23) + "）。",
+      "終點線後只剩 500 mm 就是賽道盡頭。車長 400 mm 的話，車尾過線時車頭只剩 100 mm 可以煞車。11/28 公告說場地沒有圍牆、只貼膠帶，所以衝出去算不算「離開場地」也還沒確定（" + Q(20) + "）。",
+      "不跑自主的話，要等 30 秒人員操作階段開始才能出發，最多只能拿 70 − 實際行駛秒數。"
+    ] });
+})();
+
+// ---------------------------------------------------------------- 舉重
+(function(){
+  // 場地（mm，x 由左到右 0–3600，y 由起點側 0–3600；取自 ASME_12.2_Lift.SLDPRT）
+  var START = { x: 1800, y: 300 };
+  var LOAD = { 1: 950, 2: 1700, 4: 2550 };       // 1KG / 2KG / 4KG 區中心 x；y 1500–2100
+  var TIER = { 20: 1200, 40: 1800, 60: 2400 };   // 置物台中心 x；y 3100–3500
+  var VAL = { 1: { 20: 5, 40: 10, 60: 15 }, 2: { 20: 10, 40: 20, 60: 30 }, 4: { 20: 20, 40: 40, 60: 60 } };
+  var MASSES = [["1", "輕 1 kg"], ["2", "標準 2 kg"], ["4", "重 4 kg"]];
+  var TIERS = [["20", "20 cm"], ["40", "40 cm"], ["60", "60 cm"]];
+  var val = function(m, t){ return VAL[m][t]; };
+
+  var scoreF = [
+    { t: "grid", k: "auto", l: "自主階段放上的重物數（×1.5）", rows: MASSES, cols: TIERS, val: function(m, t){ return fmt(val(m, t) * 1.5); } },
+    { t: "grid", k: "crew", l: "人員操作階段放上的重物數", rows: MASSES, cols: TIERS, val: val },
+    { t: "legend", l: "說明" }
+  ].concat(PEN);
+
+  var dutyF = [
+    { t: "legend", l: "機器人" },
+    { k: "L", l: "車長", t: "num", d: 400, u: "mm" },
+    { k: "v", l: "最高速度", t: "num", d: 1.0, u: "m/s", step: 0.1 },
+    { k: "a", l: "加減速度", t: "num", d: 1.5, u: "m/s²", step: 0.1 },
+    { k: "turn", l: "每段行程的轉向／對位", t: "num", d: 0.8, u: "秒", step: 0.1 },
+    { k: "grab", l: "夾取一個重物", t: "num", d: 1.5, u: "秒", step: 0.1 },
+    { k: "place", l: "放下並鬆開", t: "num", d: 1.0, u: "秒", step: 0.1 },
+    { k: "lift", l: "升降速度", h: "抬到台面高度的時間另外加", t: "num", d: 0.3, u: "m/s", step: 0.05 },
+    { k: "payload", l: "一次最多搬", t: "num", d: 4, u: "kg", step: 0.5 },
+    { t: "legend", l: "自主階段（每趟 ×1.5）" },
+    { k: "aM", l: "搬哪種", t: "sel", d: "4", o: MASSES },
+    { k: "aT", l: "放哪層", t: "sel", d: "60", o: TIERS },
+    { k: "aN", l: "每趟幾個", t: "num", d: 1, min: 0, step: 1 },
+    { k: "aMax", l: "最多跑幾趟", h: "0 表示自主階段不動", t: "num", d: 1, min: 0, step: 1 },
+    { t: "legend", l: "人員操作階段" },
+    { k: "cM", l: "搬哪種", t: "sel", d: "4", o: MASSES },
+    { k: "cT", l: "放哪層", t: "sel", d: "60", o: TIERS },
+    { k: "cN", l: "每趟幾個", t: "num", d: 1, min: 0, step: 1 },
+    { k: "react", l: "手動接手的反應時間", t: "num", d: 0.5, u: "秒", step: 0.1 }
+  ];
+
+  function computeDuty(){
+    var p = S.liftDuty, warns = [], segs = [], evs = [];
+    var loadPose = function(m){ return { x: LOAD[m], y: 1500 - p.L / 2 }; };
+    var placePose = function(t){ return { x: TIER[t], y: 3100 - p.L / 2 }; };
+    var pos = START, t = 0, pts = 0, raw = 0, capT = null, used = { 1: 0, 2: 0, 4: 0 };
+    var placed = { auto: {}, crew: {} };
+    function trip(m, tier, n, phase, tLimit){
+      var lp = loadPose(m), pp = placePose(tier);
+      var d1 = hyp(lp.x - pos.x, lp.y - pos.y) / 1000, d2 = hyp(pp.x - lp.x, pp.y - lp.y) / 1000;
+      var tA = drive(d1, p.v, p.a) + p.turn, tG = n * p.grab, tB = drive(d2, p.v, p.a) + p.turn, tP = (+tier / 100) / Math.max(p.lift, 0.01) + p.place;
+      var tot = tA + tG + tB + tP;
+      if (t + tot > tLimit) return false;
+      segs.push({ t0: t, t1: t + tA, type: "drive", label: "到裝載區" });
+      segs.push({ t0: t + tA, t1: t + tA + tG, type: "act", label: "夾取" });
+      segs.push({ t0: t + tA + tG, t1: t + tA + tG + tB, type: "drive", label: "到置物台" });
+      segs.push({ t0: t + tA + tG + tB, t1: t + tot, type: "act", label: "抬升放置" });
+      t += tot; pos = pp; used[m] += n;
+      var mult = phase === "auto" ? 1.5 : 1, add = n * VAL[m][tier] * mult;
+      raw += add;
+      var key = m + "|" + tier;
+      placed[phase][key] = (placed[phase][key] || 0) + n;
+      evs.push({ t: t, label: "+" + fmt(add) });
+      if (capT == null && raw >= 120) capT = t;
+      return true;
+    }
+    if (p.aN * +p.aM > p.payload) warns.push("自主階段每趟 " + p.aN + " × " + p.aM + " kg 超過可搬重量 " + p.payload + " kg。");
+    if (p.cN * +p.cM > p.payload) warns.push("人員操作階段每趟 " + p.cN + " × " + p.cM + " kg 超過可搬重量 " + p.payload + " kg。");
+    var aTrips = 0;
+    if (p.aN > 0) while (aTrips < p.aMax && raw < 120 && trip(p.aM, p.aT, p.aN, "auto", AUTO)) aTrips++;
+    var autoEnd = t;
+    var resume = Math.max(t, AUTO + p.react);
+    if (resume > t) segs.push({ t0: t, t1: resume, type: "wait", label: aTrips ? "自主結束，等手動" : "等手動" });
+    t = resume;
+    var cTrips = 0;
+    if (p.cN > 0) while (raw < 120 && trip(p.cM, p.cT, p.cN, "crew", END)) { cTrips++; if (cTrips > 200) break; }
+    var res = finalScore(raw, 120, 0, false);
+    [1, 2, 4].forEach(function(m){ if (used[m] > 6) warns.push(m + " kg 用了 " + used[m] + " 個；規則只保證每種至少 6 個（12.2）。"); });
+    var perTier = {};
+    ["auto", "crew"].forEach(function(ph){ for (var k in placed[ph]){ var tr = k.split("|")[1]; perTier[tr] = (perTier[tr] || 0) + placed[ph][k]; } });
+    for (var tr in perTier) if (perTier[tr] > 2) warns.push(tr + " cm 台上會有 " + perTier[tr] + " 個重物；台面只有 400 × 400 mm，超過 2 個大概要堆疊，整疊必須在沒有機器人時也穩（" + Q(44) + "）。");
+    if (aTrips === 0 && p.aMax > 0 && p.aN > 0) warns.push("自主階段 30 秒內連一趟都跑不完。");
+    var lines = [
+      ["自主階段", aTrips + " 趟，" + fmt(aTrips * p.aN) + " 個 " + p.aM + " kg → " + p.aT + " cm"],
+      ["人員操作階段", cTrips + " 趟，" + fmt(cTrips * p.cN) + " 個 " + p.cM + " kg → " + p.cT + " cm"],
+      ["原始分數", fmt(raw)],
+      ["達到 120 分上限", capT == null ? "沒有達到" : fmt(capT) + " 秒"]
+    ];
+    var h = scoreBlock(res, 120, lines, warns) + timeline(segs, evs) + dutyStats(segs, capT != null ? capT : Math.max(t, autoEnd) || END);
+    var fill = { auto: placed.auto, crew: placed.crew };
+    return { html: h, fill: fill };
+  }
+  function computeScore(){
+    var p = S.liftScore, raw = 0, lines = [], n = 0;
+    ["auto", "crew"].forEach(function(ph){
+      MASSES.forEach(function(m){ TIERS.forEach(function(t){
+        var c = p[ph][m[0] + "|" + t[0]] || 0; if (!c) return;
+        var v = c * val(m[0], t[0]) * (ph === "auto" ? 1.5 : 1); raw += v; n += c;
+        lines.push([(ph === "auto" ? "自主 " : "") + m[1] + " × " + c + " → " + t[1], "+" + fmt(v)]);
+      }); });
+    });
+    var res = finalScore(raw, 120, p.minor, p.voided);
+    lines.push(["原始分數", fmt(raw)]);
+    if (p.minor) lines.push(["輕微罰則 × " + p.minor, "−" + 10 * p.minor]);
+    var warns = [];
+    if (raw > 120) warns.push("超過上限 120 分，多出的 " + fmt(raw - 120) + " 分不計（13-1）。");
+    return { res: res, html: scoreBlock(res, 120, lines, warns) };
+  }
+  D.push({ id: "lift", name: "舉重", en: "Lift", cap: 120, scoreKey: "liftScore", dutyKey: "liftDuty", scoreF: scoreF, dutyF: dutyF,
+    computeScore: computeScore, computeDuty: computeDuty, fillGrid: true,
+    refs: [R("12.2"), R("13-1"), Q(8, "4 kg 寶特瓶"), Q(16, "跨台"), Q(43, "自主 1.5 倍"), Q(44, "堆疊穩定")],
+    dutyWhat: "從起點區出發，在裝載區（1 kg、2 kg、4 kg 三區分開）和三個置物台之間往返。每一趟都要放到台上才算完成，自主階段的趟數要在 30 秒內放完才有 1.5 倍。",
+    notes: [
+      "置物台是三個分開的 400 × 400 台，高度 200／400／600 mm，中心 x = 1200／1800／2400，距離遠端邊界 100 mm。",
+      "裝載區分三區：1 kg 區中心 x = 950（寬 450）、2 kg 區 x = 1700、4 kg 區 x = 2550（各寬 650），y = 1500～2100；4 kg 區正對 60 cm 台。",
+      "起點區中心 (1800, 300)，在裝載區後方 1.0 m。",
+      "最快的 120 分是兩個 4 kg 放上 60 cm 台；自主階段放一個 4 kg 到 60 cm 台就有 90 分。",
+      "11/28 版把啞鈴改成 2 公升寶特瓶裝水或沙，但 2 L 裝沙最多約 3.2 kg，4 kg 怎麼做還沒說明（" + Q(8) + "）。"
+    ] });
+})();
+
+// ---------------------------------------------------------------- 循環
+(function(){
+  var BALLS = 25;
+  var scoreF = [
+    { t: "grid", k: "g", l: "進球數", rows: [["auto", "自主階段（×2）"], ["crew", "人員操作階段"]], cols: [["low", "低分門 2 分"], ["high", "高分門 5 分"]] }
+  ].concat(PEN);
+  var dutyF = [
+    { t: "legend", l: "機器人" },
+    { k: "L", l: "車長", t: "num", d: 400, u: "mm" },
+    { k: "v", l: "最高速度", t: "num", d: 1.2, u: "m/s", step: 0.1 },
+    { k: "a", l: "加減速度", t: "num", d: 1.5, u: "m/s²", step: 0.1 },
+    { k: "pick", l: "撿一顆球", t: "num", d: 0.8, u: "秒", step: 0.1 },
+    { k: "cap", l: "一次最多裝幾顆", h: "11/28 已取消三顆球的限制", t: "num", d: 5, min: 1, max: 25, step: 1 },
+    { k: "ds", l: "球池到發射點", h: "0 = 在球池邊直接發射（離球門約 1.8～2.2 m）", t: "num", d: 0, u: "m", step: 0.1 },
+    { k: "shot", l: "發射一顆", t: "num", d: 0.6, u: "秒", step: 0.1 },
+    { k: "turn", l: "每段行程的轉向／瞄準", t: "num", d: 0.8, u: "秒", step: 0.1 },
+    { t: "legend", l: "自主階段（×2）" },
+    { k: "aG", l: "射哪個門", t: "sel", d: "high", o: [["high", "高分門（5 分）"], ["low", "低分門（2 分）"]] },
+    { k: "aAcc", l: "命中率", t: "num", d: 60, u: "%", min: 0, max: 100 },
+    { k: "aMax", l: "最多用幾顆", h: "0 表示自主階段不動", t: "num", d: 25, min: 0, max: 25, step: 1 },
+    { t: "legend", l: "人員操作階段" },
+    { k: "cG", l: "射哪個門", t: "sel", d: "high", o: [["high", "高分門（5 分）"], ["low", "低分門（2 分）"]] },
+    { k: "cAcc", l: "命中率", t: "num", d: 70, u: "%", min: 0, max: 100 },
+    { k: "react", l: "手動接手的反應時間", t: "num", d: 0.5, u: "秒", step: 0.1 }
+  ];
+  function computeDuty(){
+    var p = S.cycleDuty, warns = [], segs = [], evs = [];
+    var left = BALLS, t = 0, raw = 0, capT = null, at = "start";
+    var hits = { auto: { low: 0, high: 0 }, crew: { low: 0, high: 0 } }, shots = { auto: 0, crew: 0 };
+    var d0 = Math.max(0, 900 - p.L / 2) / 1000;   // 起點區中心 y=300 到球池前緣 y=1200
+    function load(phase, tLimit, maxBalls){
+      var n = Math.min(p.cap, left, maxBalls);
+      if (n <= 0) return false;
+      var go = at === "start" ? drive(d0, p.v, p.a) + p.turn : at === "spot" && p.ds > 0 ? drive(p.ds, p.v, p.a) + p.turn : 0;
+      var tPick = n * p.pick, tTo = p.ds > 0 ? drive(p.ds, p.v, p.a) + p.turn : p.turn;
+      var need = go + tPick + tTo + p.shot;               // 至少要能射出第一顆
+      if (t + need > tLimit) return false;
+      if (go) segs.push({ t0: t, t1: t + go, type: "drive", label: "到球池" });
+      t += go;
+      segs.push({ t0: t, t1: t + tPick, type: "act", label: "撿球" }); t += tPick;
+      segs.push({ t0: t, t1: t + tTo, type: p.ds > 0 ? "drive" : "act", label: "到發射點／瞄準" }); t += tTo;
+      at = "spot";
+      var g = phase === "auto" ? p.aG : p.cG, acc = (phase === "auto" ? p.aAcc : p.cAcc) / 100, val = g === "high" ? 5 : 2, mult = phase === "auto" ? 2 : 1;
+      var fired = 0, t0 = t;
+      while (fired < n && t + p.shot <= tLimit){ t += p.shot; fired++; raw += acc * val * mult; hits[phase][g] += acc; if (capT == null && raw >= 140) capT = t; }
+      segs.push({ t0: t0, t1: t, type: "act", label: "發射" });
+      shots[phase] += fired; left -= fired;
+      evs.push({ t: t, label: "+" + fmt(fired * acc * val * mult) });
+      return fired > 0 && fired === n;
+    }
+    if (p.aMax > 0) while (left > 0 && shots.auto < p.aMax && raw < 140 && load("auto", AUTO, p.aMax - shots.auto)) {}
+    var resume = Math.max(t, AUTO + p.react);
+    if (resume > t) segs.push({ t0: t, t1: resume, type: "wait", label: "等手動" });
+    t = resume;
+    var guard = 0;
+    while (left > 0 && raw < 140 && guard++ < 50){ if (!load("crew", END, 99)) break; }
+    var res = finalScore(raw, 140, 0, false);
+    var maxAll = Math.min(140, shots.auto * (p.aG === "high" ? 10 : 4) + shots.crew * (p.cG === "high" ? 5 : 2));
+    if (left > 0 && raw < 140) warns.push("時間到還剩 " + left + " 顆球沒用。");
+    if (shots.auto === 0 && p.aMax > 0) warns.push("自主階段 30 秒內一顆都射不出去。");
+    var lines = [
+      ["自主階段射出", shots.auto + " 顆 → 期望命中 " + fmt(hits.auto[p.aG], 1) + " 顆" + (p.aG === "high" ? "高分門" : "低分門")],
+      ["人員操作階段射出", shots.crew + " 顆 → 期望命中 " + fmt(hits.crew[p.cG], 1) + " 顆" + (p.cG === "high" ? "高分門" : "低分門")],
+      ["期望分數", fmt(raw)],
+      ["每顆都進的話", fmt(maxAll) + " 分"],
+      ["達到 140 分上限", capT == null ? "沒有達到" : fmt(capT) + " 秒"]
+    ];
+    var h = scoreBlock(res, 140, lines, warns) + timeline(segs, evs) + dutyStats(segs, capT != null ? capT : Math.max(t, AUTO) );
+    return { html: h, fill: { g: { "auto|low": Math.round(hits.auto.low), "auto|high": Math.round(hits.auto.high), "crew|low": Math.round(hits.crew.low), "crew|high": Math.round(hits.crew.high) } } };
+  }
+  function computeScore(){
+    var p = S.cycleScore, g = p.g, warns = [];
+    var al = g["auto|low"] || 0, ah = g["auto|high"] || 0, cl = g["crew|low"] || 0, ch = g["crew|high"] || 0;
+    var raw = 2 * (2 * al + 5 * ah) + 2 * cl + 5 * ch;
+    var tot = al + ah + cl + ch;
+    if (tot > BALLS) warns.push("總共 " + tot + " 顆進球，但球池只有 25 顆，拋出的球不能再撿（12.3、" + Q(45) + "）。");
+    if (raw > 140) warns.push("超過上限 140 分，多出的 " + fmt(raw - 140) + " 分不計。");
+    var res = finalScore(raw, 140, p.minor, p.voided);
+    var lines = [];
+    if (al) lines.push(["自主 低分門 × " + al, "+" + 4 * al]);
+    if (ah) lines.push(["自主 高分門 × " + ah, "+" + 10 * ah]);
+    if (cl) lines.push(["低分門 × " + cl, "+" + 2 * cl]);
+    if (ch) lines.push(["高分門 × " + ch, "+" + 5 * ch]);
+    lines.push(["原始分數", fmt(raw)], ["用掉的球（至少）", tot + " / 25"]);
+    if (p.minor) lines.push(["輕微罰則 × " + p.minor, "−" + 10 * p.minor]);
+    return { res: res, html: scoreBlock(res, 140, lines, warns) };
+  }
+  D.push({ id: "cycle", name: "循環", en: "Cycle", cap: 140, scoreKey: "cycleScore", dutyKey: "cycleDuty", scoreF: scoreF, dutyF: dutyF,
+    computeScore: computeScore, computeDuty: computeDuty, fillGrid: true,
+    refs: [R("12.3"), R("13-1"), Q(45, "不可再撿"), Q(46, "滿分靠自主"), Q(47, "送球過門")],
+    dutyWhat: "球池只有 25 顆，射出去就沒了（不論進不進）。模擬每一輪「到球池 → 撿 n 顆 → 到發射點 → 連射」，命中率用期望值計算。",
+    notes: [
+      "只有 25 顆球：只靠人員操作階段，最多 25 × 5 = 125 分，拿不到 140。要滿分，至少要在自主階段進 3 顆高分門（3 × 10 + 22 × 5 = 140），或者全部在自主階段打進 14 顆高分門（" + Q(46) + "）。",
+      "球池 1600 × 400 mm，在場地中央、起點區前方 700 mm；球池遠端到球門約 1.8～1.9 m。",
+      "高分門圓心高 1000 mm、開口 Ø300，在左側（x = 1190）；低分門 400 × 400 在右側（x = 2390），後方邊界有缺口，穿過的球會離開場地。",
+      "11/28 已刪除「一次最多控制三顆球」的限制。"
+    ] });
+})();
+
+// ---------------------------------------------------------------- 射手
+(function(){
+  var RINGS = [["20", "20 分（Ø100）"], ["16", "16 分（Ø220）"], ["12", "12 分（Ø360）"], ["8", "8 分（Ø480）"], ["4", "4 分（Ø600）"]];
+  var scoreF = [
+    { t: "grid", k: "g", l: "各環的沙包數", rows: RINGS, cols: [["auto", "自主（×2）"], ["crew", "人員操作"]] },
+    { k: "bags", l: "可用的沙包總數", h: "開賽預載的 1 個算不算在 8 個裡（" + Q(51) + "）", t: "sel", d: "8", o: [["8", "8 個（預載也算在內）"], ["9", "9 個（8 個 + 預載 1 個）"]] }
+  ].concat(PEN);
+  var dutyF = [
+    { t: "legend", l: "準度（每一發落在各環的機率）" },
+    { k: "p20", l: "20 分環", t: "num", d: 10, u: "%", min: 0, max: 100 },
+    { k: "p16", l: "16 分環", t: "num", d: 25, u: "%", min: 0, max: 100 },
+    { k: "p12", l: "12 分環", t: "num", d: 30, u: "%", min: 0, max: 100 },
+    { k: "p8", l: "8 分環", t: "num", d: 20, u: "%", min: 0, max: 100 },
+    { k: "p4", l: "4 分環", t: "num", d: 10, u: "%", min: 0, max: 100 },
+    { t: "legend", l: "自主階段（×2）" },
+    { k: "pre", l: "開賽預載 1 個並在自主發射", t: "chk", d: true },
+    { k: "aim", l: "瞄準＋發射一發", h: "含發射機構從零能量蓄能（12.4 不准預先拉緊）", t: "num", d: 3, u: "秒", step: 0.1 },
+    { k: "aCollect", l: "自主階段自己去裝填區拿沙包", t: "chk", d: false },
+    { k: "dLoad", l: "到裝填區的距離", t: "num", d: 0.9, u: "m", step: 0.1 },
+    { k: "pickBag", l: "自己撿一個沙包", t: "num", d: 2.5, u: "秒", step: 0.1 },
+    { k: "v", l: "最高速度", t: "num", d: 1.0, u: "m/s", step: 0.1 },
+    { k: "a", l: "加減速度", t: "num", d: 1.5, u: "m/s²", step: 0.1 },
+    { t: "legend", l: "人員操作階段（裝填手一次遞一個）" },
+    { k: "hand", l: "裝填手遞交", t: "num", d: 3, u: "秒", step: 0.1 },
+    { k: "dMove", l: "每發之間移動", h: "規則沒有要求移動（" + Q(50) + "）", t: "num", d: 0, u: "m", step: 0.1 },
+    { k: "bags", l: "可用的沙包總數", h: Q(51), t: "sel", d: "8", o: [["8", "8 個（預載也算在內）"], ["9", "9 個（8 個 + 預載 1 個）"]] },
+    { k: "react", l: "手動接手的反應時間", t: "num", d: 0.5, u: "秒", step: 0.1 }
+  ];
+  function ev(p){
+    var probs = [[20, p.p20], [16, p.p16], [12, p.p12], [8, p.p8], [4, p.p4]];
+    var sum = probs.reduce(function(s, x){ return s + x[1]; }, 0);
+    return { probs: probs, sum: sum, e: probs.reduce(function(s, x){ return s + x[0] * x[1] / 100; }, 0) };
+  }
+  function computeDuty(){
+    var p = S.markDuty, warns = [], segs = [], evs = [];
+    var E = ev(p), total = +p.bags, left = total, t = 0, raw = 0, capT = null, n = { auto: 0, crew: 0 };
+    if (E.sum > 100) warns.push("各環機率加起來 " + E.sum + "%，超過 100%。");
+    function fire(phase){
+      var add = E.e * (phase === "auto" ? 2 : 1);
+      segs.push({ t0: t, t1: t + p.aim, type: "act", label: "瞄準發射" }); t += p.aim;
+      raw += add; n[phase]++; left--;
+      evs.push({ t: t, label: "+" + fmt(add) });
+      if (capT == null && raw >= 160) capT = t;
+    }
+    if (p.pre && left > 0 && p.aim <= AUTO) fire("auto");
+    if (p.aCollect){
+      var leg = drive(p.dLoad, p.v, p.a);
+      while (left > 0 && t + leg + p.pickBag + leg + p.aim <= AUTO){
+        segs.push({ t0: t, t1: t + leg, type: "drive", label: "到裝填區" }); t += leg;
+        segs.push({ t0: t, t1: t + p.pickBag, type: "act", label: "撿沙包" }); t += p.pickBag;
+        segs.push({ t0: t, t1: t + leg, type: "drive", label: "回發射點" }); t += leg;
+        fire("auto");
+      }
+    }
+    var resume = Math.max(t, AUTO + p.react);
+    if (resume > t) segs.push({ t0: t, t1: resume, type: "wait", label: "等手動" });
+    t = resume;
+    var mv = p.dMove > 0 ? drive(p.dMove, p.v, p.a) : 0;
+    while (left > 0 && raw < 160 && t + p.hand + mv + p.aim <= END){
+      segs.push({ t0: t, t1: t + p.hand, type: "act", label: "裝填手遞交" }); t += p.hand;
+      if (mv){ segs.push({ t0: t, t1: t + mv, type: "drive", label: "移動" }); t += mv; }
+      fire("crew");
+    }
+    if (left > 0 && raw < 160) warns.push("時間到還有 " + left + " 個沙包沒射。");
+    var res = finalScore(raw, 160, 0, false);
+    var lines = [
+      ["每發期望分", fmt(E.e, 2) + " 分（命中靶 " + fmt(E.sum, 0) + "%）"],
+      ["自主階段", n.auto + " 發（×2）"],
+      ["人員操作階段", n.crew + " 發"],
+      ["期望分數", fmt(raw)],
+      ["全部 20 分環的話", fmt(Math.min(160, n.auto * 40 + n.crew * 20)) + " 分"],
+      ["達到 160 分上限", capT == null ? "沒有達到" : fmt(capT) + " 秒"]
+    ];
+    // 帶入：依機率分配到各環（最大餘數法）
+    function split(cnt){
+      var out = {}, rem = [], used = 0;
+      E.probs.forEach(function(x){ var q = cnt * x[1] / 100; out[x[0]] = Math.floor(q); used += Math.floor(q); rem.push([x[0], q - Math.floor(q)]); });
+      var hitN = Math.round(cnt * Math.min(E.sum, 100) / 100);
+      rem.sort(function(a, b){ return b[1] - a[1]; });
+      for (var i = 0; used < hitN && i < rem.length; i++){ out[rem[i][0]]++; used++; }
+      return out;
+    }
+    var sa = split(n.auto), sc = split(n.crew), g = {};
+    RINGS.forEach(function(r){ g[r[0] + "|auto"] = sa[r[0]] || 0; g[r[0] + "|crew"] = sc[r[0]] || 0; });
+    var h = scoreBlock(res, 160, lines, warns) + timeline(segs, evs) + dutyStats(segs, capT != null ? capT : Math.max(t, AUTO));
+    return { html: h, fill: { g: g, bags: p.bags } };
+  }
+  function computeScore(){
+    var p = S.markScore, raw = 0, cnt = 0, lines = [], warns = [];
+    RINGS.forEach(function(r){
+      var a = p.g[r[0] + "|auto"] || 0, c = p.g[r[0] + "|crew"] || 0;
+      if (a){ raw += a * r[0] * 2; lines.push(["自主 " + r[0] + " 分環 × " + a, "+" + a * r[0] * 2]); }
+      if (c){ raw += c * r[0]; lines.push([r[0] + " 分環 × " + c, "+" + c * r[0]]); }
+      cnt += a + c;
+    });
+    if (cnt > +p.bags) warns.push("落在靶上的沙包共 " + cnt + " 個，超過可用的 " + p.bags + " 個。");
+    if (raw > 160) warns.push("超過上限 160 分，多出的 " + fmt(raw - 160) + " 分不計。");
+    lines.push(["原始分數", fmt(raw)]);
+    if (p.minor) lines.push(["輕微罰則 × " + p.minor, "−" + 10 * p.minor]);
+    var res = finalScore(raw, 160, p.minor, p.voided);
+    return { res: res, html: scoreBlock(res, 160, lines, warns) };
+  }
+  D.push({ id: "mark", name: "射手", en: "Marksman", cap: 160, scoreKey: "markScore", dutyKey: "markDuty", scoreF: scoreF, dutyF: dutyF,
+    computeScore: computeScore, computeDuty: computeDuty, fillGrid: true,
+    refs: [R("12.4"), R("13-1"), Q(48, "壓線判定"), Q(50, "裝填手"), Q(51, "預載")],
+    dutyWhat: "自主階段發射預載的那一個（也可以選擇自己去裝填區拿），人員操作階段由裝填手一次遞一個。每發的分數用你填的各環機率算期望值。",
+    notes: [
+      "靶心距離禁止跨越線 2.5 m；各環直徑 Ø100／220／360／480／600 只在工程圖上有（12.4 文字只寫外徑 60 cm）。",
+      "10 × 10 cm 方沙包「超過一半在環內」才算該環：沙包中心落在靶心 ≤ 約 39 mm 才是 20 分（CAD 實算）。",
+      "裝填區（900 × 700）在起點區（2700 × 700）左側，兩塊相鄰；停在交界上就能讓裝填手直接遞，離靶約 2.66 m（" + Q(50) + "）。",
+      "8 個沙包全部打在 20 分環剛好 160 分；自主階段每發加倍，所以自主打中 1 發 20 分環就等於人員操作階段的 2 發。"
+    ] });
+})();
+
+// ---------------------------------------------------------------- 攀登
+(function(){
+  var BANDS = [["0", "沒到 0.5 m／碰地"], ["1", "高度帶 1（0.5 m）"], ["2", "高度帶 2（1.0 m）"], ["3", "高度帶 3（1.5 m）"], ["4", "頂峰（2.0 m 以上）"]];
+  var PTS = [0, 30, 60, 90, 120];
+  var RUNG = function(k){ return 337.5 + 250 * k; };     // 中央梯子 10 根，頂面高度（CAD）
+  var scoreF = [
+    { k: "band", l: "蜂鳴器響時的最高高度帶", h: "以機器人最低點計，且沒有碰地", t: "sel", d: "3", o: BANDS },
+    { k: "auto", l: "這個高度帶是在自主階段首次達到的", h: "×1.5（" + Q(39) + "）", t: "chk", d: false }
+  ].concat(PEN);
+  var dutyF = [
+    { t: "legend", l: "機器人" },
+    { k: "dWall", l: "起點區到牆", t: "num", d: 0.6, u: "m", step: 0.1 },
+    { k: "v", l: "最高速度", t: "num", d: 1.0, u: "m/s", step: 0.1 },
+    { k: "a", l: "加減速度", t: "num", d: 1.5, u: "m/s²", step: 0.1 },
+    { k: "attach", l: "對位並勾上第一根", t: "num", d: 3, u: "秒", step: 0.1 },
+    { k: "reach", l: "站在地上時，夾爪最高能勾到", h: "決定從第幾根開始（第 1 根頂面 337.5 mm）", t: "num", d: 650, u: "mm" },
+    { k: "hang", l: "掛著時，橫桿頂面到機器人最低點", h: "機器人吊在橫桿下方的長度", t: "num", d: 450, u: "mm" },
+    { k: "rung", l: "每往上換一根橫桿（250 mm）", t: "num", d: 4, u: "秒", step: 0.1 },
+    { k: "top", l: "爬到第幾根就停", h: "1～10，10 是最上面那根（2587.5 mm）", t: "num", d: 10, min: 1, max: 10, step: 1 },
+    { t: "legend", l: "規則假設" },
+    { k: "mat", l: "緩衝墊厚度", h: "如果高度從墊子頂面量（" + Q(40) + "）", t: "num", d: 0, u: "mm" },
+    { k: "auto", l: "在自主階段爬", t: "chk", d: true },
+    { k: "react", l: "手動接手的反應時間", t: "num", d: 0.5, u: "秒", step: 0.1 }
+  ];
+  function bandOf(low){ return low >= 2000 ? 4 : low >= 1500 ? 3 : low >= 1000 ? 2 : low >= 500 ? 1 : 0; }
+  function computeDuty(){
+    var p = S.ascDuty, warns = [], segs = [], evs = [];
+    var k0 = -1;
+    for (var k = 0; k < 10; k++) if (RUNG(k) <= p.reach) k0 = k;
+    if (k0 < 0) return { html: '<div class="warn">站在地上勾不到第一根橫桿（頂面 337.5 mm）。把「夾爪最高能勾到」調高。</div>' };
+    var t = 0;
+    if (!p.auto){ segs.push({ t0: 0, t1: AUTO + p.react, type: "wait", label: "等手動" }); t = AUTO + p.react; }
+    var tD = drive(p.dWall, p.v, p.a);
+    segs.push({ t0: t, t1: t + tD, type: "drive", label: "到牆邊" }); t += tD;
+    segs.push({ t0: t, t1: t + p.attach, type: "act", label: "勾第一根" }); t += p.attach;
+    var topK = clamp(Math.round(p.top) - 1, k0, 9);
+    var bandT = [null, null, null, null, null], k = k0, finalBand = 0, rows = [];
+    function at(k){ var low = RUNG(k) - p.hang - p.mat; return { low: low, band: low > 0 ? bandOf(low) : 0 }; }
+    var st = at(k);
+    rows.push([k + 1, RUNG(k), st.low, t]);
+    for (var b = 1; b <= st.band; b++) if (bandT[b] == null) bandT[b] = t;
+    finalBand = st.band;
+    while (k < topK && t + p.rung <= END){
+      segs.push({ t0: t, t1: t + p.rung, type: "act", label: "換橫桿" }); t += p.rung; k++;
+      st = at(k); rows.push([k + 1, RUNG(k), st.low, t]);
+      for (var b2 = 1; b2 <= st.band; b2++) if (bandT[b2] == null){ bandT[b2] = t; evs.push({ t: t, label: b2 === 4 ? "頂峰" : "帶" + b2 }); }
+      finalBand = st.band;
+    }
+    var autoMult = p.auto && finalBand > 0 && bandT[finalBand] != null && bandT[finalBand] <= AUTO;
+    var raw = PTS[finalBand] * (autoMult ? 1.5 : 1);
+    var res = finalScore(raw, 180, 0, false);
+    if (RUNG(9) - p.hang - p.mat < 2000) warns.push("掛在最上面那根（2587.5 mm）時最低點只到 " + fmt(RUNG(9) - p.hang - p.mat, 0) + " mm，到不了頂峰。吊掛長度要 ≤ " + fmt(587.5 - p.mat, 0) + " mm，或改用平台路線（見下方說明）。");
+    if (p.auto && finalBand > 0 && !autoMult){
+      var need = bandT[finalBand] - AUTO;
+      var steps = rows.length - 1;
+      warns.push("最後的高度帶在 " + fmt(bandT[finalBand]) + " 秒才達到，超過自主 30 秒，沒有 1.5 倍。" + (steps > 0 ? "每根要快到 " + fmt(Math.max(0, p.rung - need / steps), 2) + " 秒以內才來得及。" : ""));
+    }
+    // 每個可能的停點各算一次分數：自主內達到較低的高度帶，可能比人員階段才到更高的帶還多分
+    var stops = rows.map(function(rw){
+      var b = rw[2] > 0 ? bandOf(rw[2]) : 0;
+      var am = p.auto && b > 0 && bandT[b] != null && bandT[b] <= AUTO;
+      return { rung: rw[0], band: b, auto: am, pts: PTS[b] * (am ? 1.5 : 1) };
+    });
+    var bestStop = stops.reduce(function(a, s){ return s.pts > a.pts ? s : a; }, stops[0]);
+    if (bestStop.pts > raw){
+      warns.push("停在第 " + bestStop.rung + " 根（" + BANDS[bestStop.band][1] + (bestStop.auto ? "，自主內達成 ×1.5" : "") + "）有 " + fmt(bestStop.pts) + " 分，比爬到第 " + rows[rows.length - 1][0] + " 根的 " + fmt(raw) + " 分還多。");
+    }
+    var lines = [
+      ["從第幾根開始", "第 " + (k0 + 1) + " 根（" + RUNG(k0) + " mm）"],
+      ["停在", "第 " + rows[rows.length - 1][0] + " 根，最低點 " + fmt(rows[rows.length - 1][2], 0) + " mm"],
+      ["最終", BANDS[finalBand][1] + (autoMult ? "，自主達成 ×1.5" : "")]
+    ];
+    for (var bb = 1; bb <= 4; bb++) lines.push([BANDS[bb][1] + " 達到時間", bandT[bb] == null ? "—" : fmt(bandT[bb]) + " 秒" + (bandT[bb] <= AUTO && p.auto ? "（自主內）" : "")]);
+    var h = scoreBlock(res, 180, lines, warns) + timeline(segs, evs) + dutyStats(segs, Math.max(t, AUTO));
+    return { html: h, fill: { band: String(finalBand), auto: autoMult } };
+  }
+  function computeScore(){
+    var p = S.ascScore, b = +p.band;
+    var raw = PTS[b] * (p.auto && b > 0 ? 1.5 : 1);
+    var res = finalScore(raw, 180, p.minor, p.voided);
+    var lines = [[BANDS[b][1], PTS[b] + (p.auto && b > 0 ? " × 1.5" : "")], ["原始分數", fmt(raw)]];
+    if (p.minor) lines.push(["輕微罰則 × " + p.minor, "−" + 10 * p.minor]);
+    return { res: res, html: scoreBlock(res, 180, lines, []) };
+  }
+  D.push({ id: "asc", name: "攀登", en: "Ascent", cap: 180, scoreKey: "ascScore", dutyKey: "ascDuty", scoreF: scoreF, dutyF: dutyF,
+    computeScore: computeScore, computeDuty: computeDuty,
+    refs: [R("12.5"), R("13-1"), Q(18, "握點配置"), Q(39, "掉落重爬"), Q(40, "平台與緩衝墊"), Q(42, "穩定維持")],
+    dutyWhat: "以牆中央那座梯子計算：10 根橫桿，間距 250 mm，頂面高度 337.5～2587.5 mm（CAD 量測）。最低點 = 橫桿頂面 − 吊掛長度（− 緩衝墊厚度）。",
+    notes: [
+      "牆上除了中央梯子，還有 14 個 400 × 550 的平台（頂面 130～1980 mm）。站在平台上算不算「由牆壁支撐」，規則沒寫（" + Q(40) + "）。",
+      "1980 mm 的平台正上方 337.5 mm 處有一根橫桿：站上平台、勾住橫桿、把自己抬高 20 mm，最低點就到 2000 mm（頂峰）。",
+      "要掛在最上面那根就拿到頂峰，機器人吊在橫桿下方的長度要 ≤ 587.5 mm。",
+      "頂峰在自主階段達成是 180 分，等於五個項目裡單項最高分。"
+    ] });
+})();
+
+// ======================================================================
+// 版面
+// ======================================================================
+var tabs = document.getElementById("tabs"), host = document.getElementById("sections");
+var scoreOut = {};
+
+S.global = S.global || { penOrder: "capFirst" };
+
+D.forEach(function(d){
+  var b = el("button", { role: "tab", "aria-selected": "false", "data-tab": d.id }, d.name + ' <span class="s" id="tabscore-' + d.id + '"></span>');
+  tabs.appendChild(b);
+  var sec = el("section", { "class": "tab", id: "t-" + d.id, role: "tabpanel" });
+  sec.innerHTML = '<div class="thead"><h2>' + d.name + " " + d.en + '</h2><span class="cap">上限 ' + d.cap + ' 分</span><span class="refs">' + d.refs.join("") + "</span></div>";
+  var grid = el("div", { "class": "grid" });
+  var ps = el("div", { "class": "panel" }), pd = el("div", { "class": "panel" });
+  ps.innerHTML = '<div class="ph"><h3>得分計算機</h3><button type="button" data-reset="' + d.scoreKey + '">重設</button></div><p class="what">填入實際（或預期）的結果，照規則公式算分。</p>';
+  pd.innerHTML = '<div class="ph"><h3>循環時間計算機</h3><button type="button" data-reset="' + d.dutyKey + '">重設</button></div><p class="what">' + d.dutyWhat + "</p>";
+  var so = el("div", { "class": "out" }), dout = el("div", { "class": "out" });
+  var redraw = function(){
+    var r = d.computeScore(); so.innerHTML = r.html; scoreOut[d.id] = r.res;
+    document.getElementById("tabscore-" + d.id).textContent = fmt(r.res.score, 0);
+    var x = d.computeDuty(); dout.innerHTML = x.html;
+    d._fill = x.fill;
+    renderTotal();
+  };
+  d.redraw = redraw;
+  var sf = el("div"), df = el("div");
+  ps.appendChild(sf); ps.appendChild(so);
+  pd.appendChild(df); pd.appendChild(dout);
+  var btn = el("button", { type: "button", "class": "btn" }, "把這個估算帶入得分計算機 →");
+  btn.addEventListener("click", function(){
+    if (!d._fill) return;
+    var st = S[d.scoreKey];
+    Object.keys(d._fill).forEach(function(k){
+      var v = d._fill[k];
+      if (v && typeof v === "object"){ st[k] = {}; Object.keys(v).forEach(function(c){ if (v[c]) st[k][c] = v[c]; }); }
+      else st[k] = v;
+    });
+    // 循環 grid 是單一表
+    save(); rebuild(d); btn.textContent = "已帶入 ✓"; setTimeout(function(){ btn.textContent = "把這個估算帶入得分計算機 →"; }, 1500);
+    if (window.innerWidth < 900) ps.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  pd.appendChild(btn);
+  if (d.fillGrid && d.id !== "lift") pd.appendChild(el("p", { "class": "what", style: "margin-top:6px" }, "帶入時，期望命中數會四捨五入成整數個，所以得分計算機的分數可能和這裡的期望值差幾分。"));
+  d.build = function(){ sf.innerHTML = ""; df.innerHTML = ""; renderFields(sf, d.scoreKey, d.scoreF.filter(function(f){ return !(f.t === "legend" && f.l === "說明"); }), redraw); renderFields(df, d.dutyKey, d.dutyF, redraw); redraw(); };
+  grid.appendChild(ps); grid.appendChild(pd);
+  sec.appendChild(grid);
+  sec.appendChild(el("details", { "class": "notes" }, "<summary>場地數據與規則重點</summary><ul>" + d.notes.map(function(n){ return "<li>" + n + "</li>"; }).join("") + "</ul>"));
+  host.appendChild(sec);
+});
+function rebuild(d){ d.build(); }
+
+// 總分頁
+var totBtn = el("button", { role: "tab", "aria-selected": "false", "data-tab": "total" }, '總分 <span class="s" id="tabscore-total"></span>');
+tabs.appendChild(totBtn);
+var tsec = el("section", { "class": "tab", id: "t-total", role: "tabpanel" });
+tsec.innerHTML = '<div class="thead"><h2>總分 All-Around</h2><span class="cap">上限 700 分</span><span class="refs">' + R("13-2") + R("13-3") + Q(38, "罰則順序") + "</span></div>" +
+  '<div class="settings"><div class="f"><label for="penOrder">輕微罰則與項目上限的順序<small>規則只說上限在加分後套用，沒說扣分在前還是在後（' + Q(38) + '）。影響所有項目。</small></label><div class="ctl"><select id="penOrder"><option value="capFirst">先套上限再扣分（較保守）</option><option value="penFirst">先扣分再套上限</option></select></div></div></div>' +
+  '<table class="tot" id="tot"></table><p class="what" style="margin-top:10px">各項目的分數取自各自的「得分計算機」。平手時先比最佳單項，再比第二佳，依此類推；再平手比短跑完成時間（13-3）。</p>';
+host.appendChild(tsec);
+var po = tsec.querySelector("#penOrder");
+po.value = S.global.penOrder;
+po.addEventListener("change", function(){ S.global.penOrder = po.value; save(); D.forEach(function(d){ d.redraw(); }); });
+
+function renderTotal(){
+  var t = document.getElementById("tot"); if (!t) return;
+  var sum = 0, rows = "";
+  D.forEach(function(d){
+    var r = scoreOut[d.id]; if (!r) return;
+    sum += r.score;
+    rows += '<tr><td><a href="#' + d.id + '" data-go="' + d.id + '">' + d.name + " " + d.en + '</a></td><td><div class="bar"><i style="width:' + (100 * r.score / d.cap) + '%"></i></div></td><td class="n">' + fmt(r.score, 1) + '</td><td class="n" style="color:var(--mut);font-weight:400">/ ' + d.cap + "</td></tr>";
+  });
+  t.innerHTML = "<tr><th>項目</th><th></th><th style=\"text-align:right\">得分</th><th></th></tr>" + rows + '<tr class="sum"><td>總分</td><td><div class="bar"><i style="width:' + (sum / 7) + '%"></i></div></td><td class="n">' + fmt(sum, 1) + '</td><td class="n" style="color:var(--mut);font-weight:400">/ 700</td></tr>';
+  var ts = document.getElementById("tabscore-total"); if (ts) ts.textContent = fmt(sum, 0);
+}
+
+// ======================================================================
+// 得分矩陣
+// ======================================================================
+var mBtn = el("button", { role: "tab", "aria-selected": "false", "data-tab": "matrix" }, "得分矩陣");
+tabs.insertBefore(mBtn, totBtn);
+var msec = el("section", { "class": "tab", id: "t-matrix", role: "tabpanel" });
+host.insertBefore(msec, tsec);
+function heat(v, cap, extra){
+  if (v == null) return '<td class="na">—</td>';
+  var full = v >= cap, a = 0.04 + 0.36 * Math.max(0, v) / cap;
+  return '<td style="background:rgba(138,28,28,' + a.toFixed(3) + ')' + (full ? ";font-weight:700;color:#fff;background:#8a1c1c" : "") + '">' + fmt(Math.min(v, cap), 1) + (extra || "") + "</td>";
+}
+function mtable(corner, cols, rows){
+  return '<div class="mxw"><table class="mx"><tr><th>' + corner + "</th>" + cols.map(function(c){ return "<th>" + c + "</th>"; }).join("") + "</tr>" +
+    rows.map(function(r){ return "<tr><th>" + r[0] + "</th>" + r[1].join("") + "</tr>"; }).join("") + "</table></div>";
+}
+function renderMatrix(){
+  var bags = (S.global && S.global.mxBags) || 8;
+  var h = '<div class="thead"><h2>得分矩陣 Scoring Matrix</h2><span class="cap">照 11/28 版規則公式；深紅底＝已達項目上限</span><span class="refs">' + R("12") + R("13-1") + "</span></div>";
+  // 總覽
+  h += '<div class="panel mxp"><h3>總覽：每個得分元素值多少</h3><p class="what">「最少需要」是只靠該元素、全部命中時拿到項目上限所需的數量。</p>';
+  h += '<div class="mxw"><table class="mx ov"><tr><th>項目</th><th>得分元素</th><th>人員操作</th><th>自主階段</th><th>上限</th><th>最少需要（人員／自主）</th></tr>';
+  var ov = [
+    ["短跑", "起始 100 − 秒數；自主過 G1 +10", "—", "+10", 100, "計時 ≤ 10 秒（含 +10）"],
+    ["舉重", "4 kg → 60 cm", 60, 90, 120, "2 個／2 個"],
+    ["舉重", "2 kg → 60 cm 或 4 kg → 40 cm", 30 + "／" + 40, 45 + "／" + 60, 120, "4／3 個；3／2 個"],
+    ["循環", "高分門一顆", 5, 10, 140, "28 顆（球只有 25）／14 顆"],
+    ["循環", "低分門一顆", 2, 4, 140, "70 顆／35 顆（都超過 25）"],
+    ["射手", "20 分環一個", 20, 40, 160, "8 個／4 個"],
+    ["攀登", "頂峰（2.0 m）", 120, 180, 180, "—／自主內到頂峰"]
+  ];
+  ov.forEach(function(r){ h += "<tr><td>" + r[0] + '</td><td style="text-align:left">' + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td><td>" + r[4] + "</td><td>" + r[5] + "</td></tr>"; });
+  h += "</table></div></div>";
+
+  h += '<div class="grid mxg">';
+  // 短跑
+  var times = [5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 60, 90, 120];
+  var sc = [["自主過 G1<br>全越過", 10], ["沒有自主加分", 0], ["繞 1 跨欄", 0], ["繞 2 跨欄", -10], ["錯過 1 閘門", -5], ["重置 1 次", -5]];
+  h += '<div class="panel mxp"><h3>短跑：完成時間 × 狀況</h3><p class="what">分數 = 100 − 秒數 − 15×錯過閘門 − 10×繞過跨欄 − 15×重置 ＋ 10（自主過 G1）。除「沒有自主加分」外都假設有 +10。不跑自主的話要 30 秒後才出發，計時從啟動訊號算（' + Q(22) + "）。</p>";
+  h += mtable("秒數", sc.map(function(s){ return s[0]; }), times.map(function(t){ return [t + " 秒", sc.map(function(s, i){ var adj = i === 0 ? 10 : i === 1 ? 0 : i === 2 ? 0 : s[1]; return heat(clamp(100 - t + adj, 0, 100), 100); })]; }));
+  h += "</div>";
+  // 舉重
+  var M = [[1, "1 kg"], [2, "2 kg"], [4, "4 kg"]], T = [[20, "20 cm"], [40, "40 cm"], [60, "60 cm"]], V = { 1: { 20: 5, 40: 10, 60: 15 }, 2: { 20: 10, 40: 20, 60: 30 }, 4: { 20: 20, 40: 40, 60: 60 } };
+  h += '<div class="panel mxp"><h3>舉重：重物 × 置物台</h3><p class="what">每格：人員操作分／自主分（×1.5），下排是只放這種到 120 分要幾個（人員／自主）。每種重物保證至少 6 個（12.2）。</p>';
+  h += mtable("", T.map(function(t){ return t[1]; }), M.map(function(m){ return [m[1], T.map(function(t){ var v = V[m[0]][t[0]]; return '<td style="background:rgba(138,28,28,' + (0.04 + 0.36 * v / 60).toFixed(3) + ')"><b>' + v + "</b>／" + fmt(v * 1.5) + '<div class="v">' + Math.ceil(120 / v) + "／" + Math.ceil(120 / (v * 1.5)) + " 個</div></td>"; })]; }));
+  h += '<p class="what" style="margin-top:6px">自主放 1 個 4 kg 到 60 cm（90）＋人員再放 1 個 20 分以上的組合，就到 120。</p></div>';
+  // 循環
+  var cols = [], rows = [];
+  for (var c = 0; c <= 25; c++) cols.push(c);
+  for (var a = 0; a <= 14; a++){ var cells = []; for (var c2 = 0; c2 <= 25; c2++) cells.push(a + c2 > 25 ? '<td class="na"></td>' : heat(10 * a + 5 * c2, 140)); rows.push([a, cells]); }
+  h += '</div><div class="panel mxp"><h3>循環：自主進高分門 × 人員進高分門</h3><p class="what">列 = 自主階段進高分門的顆數（每顆 10），欄 = 人員操作階段進高分門的顆數（每顆 5）。總共只有 25 顆球，射出後不能再撿（' + Q(45) + "），灰格是球不夠。只靠人員操作最多 125；要 140 至少要自主進 3 顆（" + Q(46) + "）。</p>";
+  h += mtable("自主＼人員", cols, rows) + "</div>";
+  h += '<div class="grid mxg">';
+  // 射手
+  var rings = [20, 16, 12, 8, 4], ac = [];
+  for (var k = 0; k <= bags; k++) ac.push(k);
+  h += '<div class="panel mxp"><h3>射手：每發平均分 × 自主發數</h3><p class="what">共 <select id="mxBags"><option value="8">8</option><option value="9">9</option></select> 個沙包（預載算不算在內見 ' + Q(51) + "），列 = 每發平均落點分數，欄 = 其中幾發在自主階段射（×2），其餘人員操作射。</p>";
+  h += mtable("平均＼自主", ac.map(function(x){ return x + " 發"; }), rings.map(function(rv){ return [rv + " 分", ac.map(function(x){ return heat(rv * (2 * x + (bags - x)), 160); })]; }));
+  h += "</div>";
+  // 攀登
+  var B = [["帶 1（0.5 m）", 30], ["帶 2（1.0 m）", 60], ["帶 3（1.5 m）", 90], ["頂峰（2.0 m）", 120]];
+  h += '<div class="panel mxp"><h3>攀登：高度帶 × 達成階段</h3><p class="what">以蜂鳴器響時機器人最低點所在的高度帶計分；該帶在自主階段首次達成 ×1.5（' + Q(39) + "）。所以自主內停在帶 3（135）比人員階段才到頂峰（120）多。</p>";
+  h += mtable("高度帶", ["人員操作達成", "自主階段達成"], B.map(function(b){ return [b[0], [heat(b[1], 180), heat(b[1] * 1.5, 180)]]; }));
+  h += "</div></div>";
+  msec.innerHTML = h;
+  var sb = msec.querySelector("#mxBags"); sb.value = String(bags);
+  sb.addEventListener("change", function(){ S.global.mxBags = +sb.value; save(); renderMatrix(); });
+}
+renderMatrix();
+
+// 分頁切換（#sprint、#lift…）
+function show(id){
+  var ok = id === "total" || id === "matrix" || D.some(function(d){ return d.id === id; });
+  if (!ok) id = D[0].id;
+  tabs.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === id ? "true" : "false"); });
+  host.querySelectorAll("section.tab").forEach(function(s){ s.classList.toggle("on", s.id === "t-" + id); });
+  if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id);
+}
+tabs.addEventListener("click", function(e){ var b = e.target.closest("button[data-tab]"); if (b) show(b.dataset.tab); });
+document.addEventListener("click", function(e){
+  var g = e.target.closest("[data-go]"); if (g){ e.preventDefault(); show(g.dataset.go); window.scrollTo(0, 0); return; }
+  var r = e.target.closest("[data-reset]");
+  if (r){ delete S[r.dataset.reset]; save(); D.forEach(function(d){ if (d.scoreKey === r.dataset.reset || d.dutyKey === r.dataset.reset) d.build(); }); }
+});
+window.addEventListener("hashchange", function(){ show(location.hash.slice(1)); });
+
+D.forEach(function(d){ d.build(); });
+show(location.hash.slice(1) || "sprint");
+})();
+</script>
+</body></html>
